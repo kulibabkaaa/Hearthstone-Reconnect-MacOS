@@ -68,7 +68,7 @@ struct LocalizationTests {
     text.replacingOccurrences(of: #"%(\d+\$)?(@|lld)"#, with: "\u{FFFC}", options: .regularExpression)
   }
 
-  /// Placeholders in the order of the values they stand for.
+  /// Each placeholder with the number of the value it stands for, like "2@", in the order of the values.
   private static func placeholders(_ text: String) throws -> [String] {
     let pattern = try NSRegularExpression(pattern: #"%(?:(\d+)\$)?(@|lld)"#)
     var next = 0
@@ -77,7 +77,7 @@ struct LocalizationTests {
       let position = Range(match.range(at: 1), in: text).flatMap { Int(text[$0]) } ?? next
       return (position, Range(match.range(at: 2), in: text).map { String(text[$0]) } ?? "")
     }
-    return found.sorted { $0.0 < $1.0 }.map(\.1)
+    return found.sorted { $0.0 < $1.0 }.map { "\($0.0)\($0.1)" }
   }
 
   @Test("Every text in the code is in the catalogue, and the catalogue has nothing else")
@@ -98,6 +98,17 @@ struct LocalizationTests {
         for language in Self.languages {
           let text = entry.texts[language] ?? ""
           #expect(!text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, "no \(language): \(key)")
+        }
+      }
+    }
+  }
+
+  @Test("No translation is the English text left as it was")
+  func nothingIsLeftInEnglish() throws {
+    for name in ["Localizable", "InfoPlist"] {
+      for (key, entry) in try Self.catalogue(name) {
+        for language in Self.languages {
+          #expect(entry.texts[language] != entry.texts["en"] ?? key, "\(language): \(key)")
         }
       }
     }

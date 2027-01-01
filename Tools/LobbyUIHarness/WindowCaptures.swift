@@ -311,7 +311,11 @@ final class WindowCaptures {
   }
   private func writePNG(of view: NSView?, _ name: String) {
     guard let view else { return report(name, "nothing to draw") }
-    try? OverlayLayoutDiagnostics.writePNG(of: view, to: directory.appendingPathComponent(name + ".png"))
+    let url = directory.appendingPathComponent(name + ".png")
+    do { try OverlayLayoutDiagnostics.writePNG(of: view, to: url) }
+    catch { return report(name, "couldn't write the picture: \(error)") }
+    // It gives up without an error when a view can't be drawn.
+    if !FileManager.default.fileExists(atPath: url.path) { report(name, "no picture was written") }
   }
 
   // MARK: - Pictures
