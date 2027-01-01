@@ -2,17 +2,17 @@
 
 HS Reconnect uses TelemetryDeck to measure active installations and whether the
 reconnect and lobby-info features are used. This analytics collection is always
-on. It sends app-session, successful-reconnect, lobby-overlay-displayed, and
+on. It sends app-session, reconnect-count, lobby-overlay-displayed, and
 extension-check-failed events together with a randomly generated installation
 identifier that is hashed before transmission. TelemetryDeck also receives standard technical
 details supplied by its macOS SDK, such as the app version, macOS version,
 device model and architecture, display size, language, region, and time zone.
-The successful-reconnect event also records which control started the
-reconnect: the shortcut, the Reconnect button, the main window, or the menu bar
-menu. If macOS repeatedly fails to report whether the network extension is on,
-the extension-check-failed event is sent once for that run of failures. It
-records only whether the check timed out or failed, and for a failure the
-general error source and Apple's numeric error code.
+Successful reconnects are counted on your Mac. The counts are sent at most once
+an hour, one for each control used: the shortcut, the Reconnect button, the main
+window, or the menu bar menu. If macOS repeatedly fails to report whether the
+network extension is on, the extension-check-failed event is sent once for that
+run of failures. It records only whether the check timed out or failed, and for
+a failure the general error source and Apple's numeric error code.
 
 Analytics never includes player names, BattleTags, MMR, lobby identifiers,
 Blizzard account details, game traffic, logs, file paths, or captured game

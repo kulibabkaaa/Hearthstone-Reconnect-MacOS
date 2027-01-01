@@ -223,8 +223,8 @@ final class AutoLaunchController {
         try service.unregister()
       } catch {
         DiagnosticLog.error(
-        .loginItem,
-          "Couldn't unregister the helper for repair: \(error.localizedDescription)"
+          .loginItem,
+          "Couldn't unregister the helper for repair: \(ErrorLogText.describe(error))"
         )
       }
     }
@@ -257,7 +257,7 @@ final class AutoLaunchController {
     } catch {
       DiagnosticLog.error(
         .loginItem,
-        "Couldn't register the helper again: \(error.localizedDescription)"
+        "Couldn't register the helper again: \(ErrorLogText.describe(error))"
       )
     }
   }

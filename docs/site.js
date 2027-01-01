@@ -1,6 +1,8 @@
 (() => {
   "use strict";
   const config = window.HS_SITE || {};
+  // File paths in the config count from this script's folder, so they also work on /zh/ and /ru/.
+  const siteRoot = document.currentScript.src;
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const header = document.querySelector(".site-header");
 
@@ -198,14 +200,16 @@
     let userPaused = false;
     let onScreen = false;
     const syncButton = () => {
-      toggle.textContent = video.paused ? "Play" : "Pause";
+      // The page holds the words, so each language brings its own.
+      const words = toggle.dataset;
+      toggle.textContent = video.paused ? words.play : words.pause;
       toggle.setAttribute(
         "aria-label",
-        `${video.paused ? "Play" : "Pause"} ${slot.dataset.media} video`,
+        video.paused ? words.playLabel : words.pauseLabel,
       );
     };
     const play = () => video.play().catch(syncButton);
-    video.src = source;
+    video.src = new URL(source, siteRoot).href;
     video.preload = "metadata";
     video.addEventListener("loadeddata", () => {
       slot.classList.add("has-video");

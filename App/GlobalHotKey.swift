@@ -22,31 +22,32 @@ func displayModifiers(from flags: NSEvent.ModifierFlags) -> String {
 func shortcutValidationMessage(
   keyCode: UInt32,
   modifiers: UInt32
-) -> String? {
+) -> ShortcutFeedback? {
   let allowed =
     UInt32(cmdKey) | UInt32(shiftKey) | UInt32(optionKey)
     | UInt32(controlKey)
 
   guard modifiers != 0, modifiers & ~allowed == 0 else {
-    return "Add Command, Shift, Option, or Control."
+    return .needsModifier
   }
   guard keyCode <= UInt32(UInt16.max) else {
-    return "That key can't be used. Choose another one."
+    return .unusableKey
   }
   if keyCode == UInt32(kVK_ANSI_Q), modifiers == UInt32(cmdKey) {
-    return "Choose a shortcut other than Command-Q."
+    return .reservedForQuit
   }
   return nil
 }
 
+/// The key's name as it is saved, always in English; `ShortcutDisplay` translates it when it is shown.
 func keyName(for event: NSEvent) -> String {
   if event.keyCode == UInt16(kVK_Space) {
-    return "Space"
+    return ShortcutDisplay.spaceKeyName
   }
   if let value = event.charactersIgnoringModifiers, !value.isEmpty {
     return value.uppercased()
   }
-  return "Key \(event.keyCode)"
+  return ShortcutDisplay.numberedKeyName(Int(event.keyCode))
 }
 
 struct StoredShortcut {

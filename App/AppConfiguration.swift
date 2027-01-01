@@ -36,6 +36,8 @@ enum DefaultsKey {
   static let proxyConfigurationPermissionWasDenied =
     "proxyConfiguration.permissionWasDenied"
   static let lastReconnectAt = "reconnect.lastAt"
+  /// Reconnects not reported to analytics yet (see `ReconnectTally`).
+  static let reconnectTally = "reconnect.tally"
   static let lobbyEnabled = "lobby.enabled"
   static let lobbyAccessVerified = "lobby.accessVerified"
   static let lobbyOpacity = "lobby.opacity"

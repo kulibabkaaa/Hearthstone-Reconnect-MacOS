@@ -32,8 +32,8 @@ fail() {
   || fail "the installer preinstall script is missing"
 [[ -f "${project_dir}/Documentation/Images/hs-reconnect-window-rounded.png" ]] \
   || fail "the public app screenshot is missing"
-[[ -f "${project_dir}/RELEASE_NOTES_2.2.1.md" ]] \
-  || fail "the 2.2.1 release notes are missing"
+[[ -f "${project_dir}/RELEASE_NOTES_2.2.2.md" ]] \
+  || fail "the 2.2.2 release notes are missing"
 [[ -f "${project_dir}/SECURITY.md" ]] \
   || fail "the lobby helper security notes are missing"
 if [[ -d "${project_dir}/Vendor/HearthMirror" ]]; then
@@ -61,7 +61,7 @@ version="$(
 )"
 
 [[ -n "${version}" ]] || fail "the release version is missing"
-[[ "${version}" == "2.2.1" ]] || fail "the update release must use version 2.2.1"
+[[ "${version}" == "2.2.2" ]] || fail "the update release must use version 2.2.2"
 
 bug_report_endpoint="$(
   /usr/bin/awk '
@@ -80,6 +80,9 @@ readme_download_url="releases/latest/download/HS-Reconnect-${version}.dmg"
 /usr/bin/head -n 40 "${project_dir}/README.md" \
   | /usr/bin/grep -Fq "${readme_download_url}" \
   || fail "the README must put the current direct download near the top"
+
+/usr/bin/python3 "${project_dir}/Tests/ReleaseContract/check-translations.py" "${project_dir}" \
+  || fail "the Chinese or Russian pages or READMEs are out of step (see above)"
 
 /usr/bin/grep -Fq \
   'Documentation/Images/hs-reconnect-window-rounded.png' \

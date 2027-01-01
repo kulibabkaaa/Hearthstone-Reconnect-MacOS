@@ -10,6 +10,7 @@ final class HarnessDelegate: NSObject, NSApplicationDelegate {
   private var settings: SettingsWindowController!
   private var bugReport: BugReportWindowController?
   private var whatsNew: WhatsNewPresenter?
+  private var windowCaptures: WindowCaptures?
   private var reconnectPresses = 0
 
   func applicationDidFinishLaunching(_ notification: Notification) {
@@ -27,7 +28,7 @@ final class HarnessDelegate: NSObject, NSApplicationDelegate {
 #if DEBUG
       if ProcessInfo.processInfo.arguments.contains("--sending-preview"), let form = bugReport {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [self] in
-          form.showSendingStateForPreview()
+          form.showPreview(.sending)
           guard let path = argument("capture"), let window = form.window else { return }
           DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
             WhatsNewDiagnostics.capture(host: window, to: path)
@@ -87,14 +88,16 @@ final class HarnessDelegate: NSObject, NSApplicationDelegate {
       settings.refresh()
     }
     if firstRun {
-      settings.setStatus("Reconnect needs approval for its network extension and proxy. Choose Set Up Reconnect to begin.")
+      settings.setStatus(.setupNeeded)
       settings.setReconnectSetupAction(.beginReconnectSetup)
-      settings.setLobbyStatus("Waiting for Hearthstone")
+      settings.setLobbyStatus(.waitingForHearthstone)
     } else {
-      settings.setStatus("Diagnostic harness — reconnect actions are disabled.")
-      settings.setLobbyStatus("Sample lobby preview")
+      settings.setStatus(.ready)
+      settings.setLobbyStatus(.positioningSample)
     }
     settings.showWindow(nil); settings.window?.makeKeyAndOrderFront(nil)
+    // The window says what the real app says, so its title says what it is.
+    settings.window?.title = "HS Reconnect UI harness"
     NSApp.activate(ignoringOtherApps: true)
     if let windowCapturePath, let view = settings.window?.contentView {
       DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
@@ -109,6 +112,17 @@ final class HarnessDelegate: NSObject, NSApplicationDelegate {
       return
     }
     if firstRun { return }
+    if let directory = argument("window-captures") {
+      let captures = WindowCaptures(directory: URL(fileURLWithPath: directory, isDirectory: true),
+        settings: settings, lobby: overlay, button: button, includesMenus: arguments.contains("--menus"),
+        sampleDiagnostics: { Self.sampleDiagnostics() })
+      windowCaptures = captures
+      captures.run { problems in
+        print(problems == 0 ? "PASS: every text fits" : "FAIL: \(problems) texts don't fit")
+        exit(problems == 0 ? 0 : 1)
+      }
+      return
+    }
     if arguments.contains("--whats-new") { runWhatsNew(); return }
     if arguments.contains("--reconnect-button") || arguments.contains("--both-blocks") {
       runOverlayBlocks(withLobby: arguments.contains("--both-blocks"))
@@ -139,8 +153,8 @@ final class HarnessDelegate: NSObject, NSApplicationDelegate {
   private func runWhatsNew() {
     guard let host = settings.window else { return }
     // What the window says once setup is done, the moment the spotlight appears.
-    settings.setStatus("Ready. Start a Battlegrounds game.")
-    settings.setLobbyStatus("Waiting for a Solo match")
+    settings.setStatus(.ready)
+    settings.setLobbyStatus(.waitingForSoloMatch)
     settings.setReconnectEnabled(true)
     if arguments.contains("--self-test") {
       DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [self] in
@@ -309,7 +323,7 @@ final class HarnessDelegate: NSObject, NSApplicationDelegate {
   /// A realistic diagnostics file, so the bug form's switch and preview can be checked without Hearthstone.
   private static func sampleDiagnostics() -> String {
     BugReportDiagnostics.render(BugReportDiagnosticsInput(
-      appVersion: "2.2.0", buildNumber: "51", macOSVersion: ProcessInfo.processInfo.operatingSystemVersionString,
+      appVersion: "2.2.0", buildNumber: "51", macOSVersion: MacOSVersionText.current,
       architecture: "arm64", extensionState: "enabled", proxyState: "connected, ready", trackerRecoveryEnabled: false,
       hearthstoneRunning: true, logFolderName: "Hearthstone_2026_11_15_18_00_00",
       battleNetLogFolderName: "Hearthstone_2026_11_15_18_00_00",
@@ -345,5 +359,19 @@ setvbuf(stdout, nil, _IONBF, 0)
 let app = NSApplication.shared
 let delegate = HarnessDelegate()
 app.setActivationPolicy(.regular)
+// Runs that only take pictures stay out of sight; what is being tested or looked at needs real windows.
+let harnessArguments = ProcessInfo.processInfo.arguments
+if harnessArguments.contains(where: { $0.hasPrefix("--capture") || $0.hasPrefix("--window-captures") }),
+  !harnessArguments.contains("--self-test"), !harnessArguments.contains("--fullscreen-test") {
+  OutOfSight.turnOn(for: app)
+}
+// The app's own icon in the window header. macOS rounds an app's icon by itself; one set by hand is rounded here.
+if let icon = Bundle.main.image(forResource: "AppIcon") {
+  app.applicationIconImage = NSImage(size: NSSize(width: 256, height: 256), flipped: false) { rect in
+    NSBezierPath(roundedRect: rect, xRadius: rect.width * 0.2237, yRadius: rect.height * 0.2237).addClip()
+    icon.draw(in: rect)
+    return true
+  }
+}
 app.delegate = delegate
 app.run()

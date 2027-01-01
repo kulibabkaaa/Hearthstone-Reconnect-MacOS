@@ -352,15 +352,18 @@ final class OverlayLayoutSession {
     hintPanel.orderFrontRegardless()
   }
   private func buildHint() {
+    let label = NSTextField(labelWithString: String(localized: "Layout mode · Enter saves · Esc cancels"))
+    label.font = .systemFont(ofSize: 12, weight: .medium)
+    label.textColor = .white
+    label.alignment = .center
+    // At least the usual 330 pt, and wider when a translation needs it.
+    let textWidth = max(314, ceil(label.intrinsicContentSize.width))
+    hintPanel.setContentSize(NSSize(width: textWidth + 16, height: 32))
+    label.frame = NSRect(x: 8, y: 8, width: textWidth, height: 17)
     let view = NSView(frame: NSRect(origin: .zero, size: hintPanel.frame.size))
     view.wantsLayer = true
     view.layer?.backgroundColor = NSColor(calibratedWhite: 0.12, alpha: 0.95).cgColor
     view.layer?.cornerRadius = 8
-    let label = NSTextField(labelWithString: "Layout mode · Enter saves · Esc cancels")
-    label.font = .systemFont(ofSize: 12, weight: .medium)
-    label.textColor = .white
-    label.alignment = .center
-    label.frame = NSRect(x: 8, y: 8, width: 314, height: 17)
     view.addSubview(label)
     hintPanel.contentView = view
     hintPanel.ignoresMouseEvents = true

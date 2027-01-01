@@ -105,23 +105,29 @@ final class WhatsNewPresenter {
 /// isn't ours, so the catch is said here rather than left for the user to find.
 struct WhatsNewContent {
   struct Row { let symbol: String; let title: String; let detail: String }
-  let title = "What's New in HS Reconnect"
+  let title = String(localized: "What's New in HS Reconnect")
   let rows: [Row]
   /// The last row's text, by whether the card sits below the highlighted switch.
-  static let switchAbove = "It's off until you turn it on. Use the highlighted switch above."
-  static let switchHighlighted = "It's off until you turn it on. Use the highlighted switch."
-  static let switchElsewhere = "It's off until you turn it on, under Reconnect Now."
+  static let switchAbove =
+    String(localized: "It's off until you turn it on. Use the highlighted switch above.")
+  static let switchHighlighted =
+    String(localized: "It's off until you turn it on. Use the highlighted switch.")
+  static let switchElsewhere = String(localized: "It's off until you turn it on, under Reconnect Now.")
 
   static let current = WhatsNewContent(rows: [
-    Row(symbol: "arrow.triangle.2.circlepath", title: "\(TrackerRecovery.trackerName) survives a reconnect",
-      detail: "It used to lose the match when Hearthstone reconnects. Now its panels and Bob's Buddy come back "
-        + "a moment later."),
-    Row(symbol: "text.badge.plus", title: "How it works",
-      detail: "Right after a reconnect, HS Reconnect adds one line to Hearthstone's loading log. "
-        + "\(TrackerRecovery.trackerName) reads it and picks the match back up."),
-    Row(symbol: "exclamationmark.triangle", title: "What it can't do",
-      detail: "Opponent boards \(TrackerRecovery.trackerName) saved before the reconnect stay lost."),
-    Row(symbol: "switch.2", title: "Use \(TrackerRecovery.trackerName)? Turn it on", detail: switchAbove),
+    Row(symbol: "arrow.triangle.2.circlepath", title: String(localized: "HSTracker survives a reconnect"),
+      detail: String(localized: """
+        It used to lose the match when Hearthstone reconnects. Now its panels and Bob's Buddy come back a moment \
+        later.
+        """)),
+    Row(symbol: "text.badge.plus", title: String(localized: "How it works"),
+      detail: String(localized: """
+        Right after a reconnect, HS Reconnect adds one line to Hearthstone's loading log. HSTracker reads it and \
+        picks the match back up.
+        """)),
+    Row(symbol: "exclamationmark.triangle", title: String(localized: "What it can't do"),
+      detail: String(localized: "Opponent boards HSTracker saved before the reconnect stay lost.")),
+    Row(symbol: "switch.2", title: String(localized: "Use HSTracker? Turn it on"), detail: switchAbove),
   ])
 }
 
@@ -194,8 +200,6 @@ final class WhatsNewVeilView: NSView {
 /// Dims the main window except the "Keep HSTracker working" row, which gets a blue ring and stays clickable.
 /// A What's New card sits below that row, and an arrow runs from its "Turn it on" row up to the switch.
 final class WhatsNewSpotlightView: NSView {
-  /// The switch the spotlight finds by its accessibility label (set in `SettingsWindowController`).
-  static let targetAccessibilityLabel = SettingsWindowController.trackerRecoveryAccessibilityLabel
   /// Room between the ring and the card below it.
   private static let gapBelowSpotlight: CGFloat = 12
   private static let arrowLane: CGFloat = 64
@@ -266,14 +270,14 @@ final class WhatsNewSpotlightView: NSView {
     body.spacing = 10
     body.setCustomSpacing(12, after: title)
     body.translatesAutoresizingMaskIntoConstraints = false
-    let done = NSButton(title: "Done", target: self, action: #selector(done))
+    let done = NSButton(title: String(localized: "Done"), target: self, action: #selector(done))
     done.bezelStyle = .rounded
     done.controlSize = .large
     // Only marks Done as the default (blue) button. The presenter's key monitor is what actually maps Return to it,
     // because Reconnect Now in the window behind answers Return too.
     done.keyEquivalent = "\r"
     done.font = .systemFont(ofSize: NSFont.systemFontSize(for: .large), weight: .semibold)
-    done.setAccessibilityHelp("Closes What's New")
+    done.setAccessibilityHelp(String(localized: "Closes What's New"))
     done.translatesAutoresizingMaskIntoConstraints = false
     doneButton = done
     card.addSubview(body)
@@ -326,9 +330,10 @@ final class WhatsNewSpotlightView: NSView {
     return convert(row.bounds, from: row).insetBy(dx: -8, dy: -6)
   }
 
+  /// The "Keep HSTracker working" switch, found by its identifier (set in `SettingsWindowController`).
   static func findTarget(in view: NSView?) -> NSView? {
     guard let view, !(view is WhatsNewSpotlightView) else { return nil }
-    if view.accessibilityLabel() == targetAccessibilityLabel { return view }
+    if view.identifier == SettingsWindowController.trackerRecoverySwitchIdentifier { return view }
     for subview in view.subviews { if let found = findTarget(in: subview) { return found } }
     return nil
   }

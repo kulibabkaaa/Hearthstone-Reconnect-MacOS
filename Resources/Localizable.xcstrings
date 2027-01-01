@@ -1,0 +1,4392 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ text file" : {
+      "comment" : "Bug report: %@ is a size like 12 KB.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текстовый файл, %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "文本文件，%@"
+          }
+        }
+      }
+    },
+    "%lld images attached." : {
+      "comment" : "Bug report: next to the buttons, 2 to 5.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавлено изображений: %lld."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已添加 %lld 张图片。"
+          }
+        }
+      }
+    },
+    "AVG %@" : {
+      "comment" : "Overlay, lobby block: the lobby's average rating, next to the title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "СР. %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "均分 %@"
+          }
+        }
+      }
+    },
+    "Add Command, Shift, Option, or Control." : {
+      "comment" : "Shortcut recording: error; a single key isn't enough.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавьте Command, Shift, Option или Control."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请加上 Command、Shift、Option 或 Control 键。"
+          }
+        }
+      }
+    },
+    "Add Images…" : {
+      "comment" : "Bug report: button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "添加图片…"
+          }
+        }
+      }
+    },
+    "Adds HS Reconnect's recent log and only the game-connection lines from Hearthstone's logs, so the problem can be found without asking you for files. Game keys, BattleTags and account IDs are blanked." : {
+      "comment" : "Bug report: explains the switch.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавляет недавний журнал HS Reconnect и только строки о соединении из журналов Hearthstone, чтобы мы могли найти причину, не запрашивая у вас файлы. Ключи подключения, BattleTag и ID аккаунтов скрыты."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "附上 HS Reconnect 的近期日志，炉石传说日志则只附上与游戏连接有关的行，这样无需再向你要文件就能查明问题。游戏密钥、战网昵称和账号 ID 都会被隐去。"
+          }
+        }
+      }
+    },
+    "Allow Proxy Configuration" : {
+      "comment" : "Main window, setup button: macOS asks again.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить конфигурацию прокси"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "允许代理配置"
+          }
+        }
+      }
+    },
+    "Allow proxy configuration" : {
+      "comment" : "Main window, status title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешите конфигурацию прокси"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "允许代理配置"
+          }
+        }
+      }
+    },
+    "Allow the reconnect proxy configuration" : {
+      "comment" : "VoiceOver: the setup button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить конфигурацию прокси для переподключения"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "允许重连所需的代理配置"
+          }
+        }
+      }
+    },
+    "Applies to lobby info and the Reconnect button over Hearthstone." : {
+      "comment" : "Main window, tooltip: opacity.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Действует на информацию о лобби и кнопку переподключения поверх Hearthstone."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "应用于炉石传说画面上的对局信息和重连按钮。"
+          }
+        }
+      }
+    },
+    "Approve removing HS Reconnect in System Settings, then return here." : {
+      "comment" : "Main window, status line: macOS asks to approve removing the extension.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подтвердите удаление HS Reconnect в Системных настройках и вернитесь сюда."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请在“系统设置”中批准移除 HS Reconnect，然后返回此处。"
+          }
+        }
+      }
+    },
+    "Approve the reconnect extension" : {
+      "comment" : "Main window, status title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешите расширение"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "允许重连扩展"
+          }
+        }
+      }
+    },
+    "Attach images" : {
+      "comment" : "Bug report, tooltip: Add Images.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить изображения"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "添加图片"
+          }
+        }
+      }
+    },
+    "Attached image: %@" : {
+      "comment" : "VoiceOver: %@ is a file name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавленное изображение: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已添加的图片：%@"
+          }
+        }
+      }
+    },
+    "Attention needed" : {
+      "comment" : "Main window, status title: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Требуется внимание"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "需要处理"
+          }
+        }
+      }
+    },
+    "Automatic opening couldn't be changed. Please try again." : {
+      "comment" : "Main window, status line and Settings page: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось изменить автоматическое открытие. Попробуйте ещё раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法更改自动打开设置，请重试。"
+          }
+        }
+      }
+    },
+    "Automatic opening couldn't be set up. Try again in Settings." : {
+      "comment" : "Main window, status line: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось настроить автоматическое открытие. Попробуйте ещё раз в настройках."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法设置自动打开，请在设置中重试。"
+          }
+        }
+      }
+    },
+    "Automatic opening is off." : {
+      "comment" : "Main window, status line and Settings page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автоматическое открытие выключено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已关闭自动打开。"
+          }
+        }
+      }
+    },
+    "Automatically check for updates" : {
+      "comment" : "Settings page: checkbox under the Updates heading. Keep it short: a button shares the row.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверять автоматически"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "自动检查更新"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "comment" : "Settings page: button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назад"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "返回"
+          }
+        }
+      }
+    },
+    "Back to main view" : {
+      "comment" : "VoiceOver: button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вернуться в главное окно"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "返回主界面"
+          }
+        }
+      }
+    },
+    "Bringing HSTracker back…" : {
+      "comment" : "Main window, HSTracker line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возвращаем HSTracker…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在恢复 HSTracker…"
+          }
+        }
+      }
+    },
+    "Brings HSTracker's panels and Bob's Buddy back after a reconnect by adding one line to Hearthstone's loading log. Opponent boards from before the reconnect stay lost." : {
+      "comment" : "Main window, Reconnect card: explains the switch. Bob's Buddy is HSTracker's combat odds panel, named as in HSTracker.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возвращает панели HSTracker и «Приятеля Боба» после переподключения: добавляет одну строку в журнал загрузки Hearthstone. Столы соперников, увиденные до переподключения, не вернутся."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重连后，自动在炉石传说的加载日志中添加一行，恢复 HSTracker 的面板和“鲍勃之友”。重连前记录的对手阵容无法恢复。"
+          }
+        }
+      }
+    },
+    "Bug description" : {
+      "comment" : "VoiceOver: text field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Описание ошибки"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "问题描述"
+          }
+        }
+      }
+    },
+    "Bug report status" : {
+      "comment" : "VoiceOver: the message next to the buttons.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Состояние отчёта"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "问题报告状态"
+          }
+        }
+      }
+    },
+    "Bug reporting is not configured yet." : {
+      "comment" : "Bug report: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправка отчётов пока не настроена."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "问题报告功能尚未配置。"
+          }
+        }
+      }
+    },
+    "Cached ratings" : {
+      "comment" : "Main window, lobby line: saved earlier, not fresh yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показаны сохранённые рейтинги"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "显示的是已缓存的分数"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "comment" : "Uninstall alert and bug report: button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отменить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "取消"
+          }
+        }
+      }
+    },
+    "Change overlay positioning shortcut" : {
+      "comment" : "VoiceOver: shortcut button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменить сочетание для перемещения оверлеев"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "更改布局快捷键"
+          }
+        }
+      }
+    },
+    "Change reconnect shortcut" : {
+      "comment" : "VoiceOver: shortcut button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменить сочетание для переподключения"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "更改重连快捷键"
+          }
+        }
+      }
+    },
+    "Check for Updates…" : {
+      "comment" : "Menus and Settings page: button and menu item.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить обновления…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "检查更新…"
+          }
+        }
+      }
+    },
+    "Checking the reconnect extension…" : {
+      "comment" : "Main window, status line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверка расширения HS Reconnect…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在检查重连扩展…"
+          }
+        }
+      }
+    },
+    "Choose" : {
+      "comment" : "Bug report, file dialog: button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "选取"
+          }
+        }
+      }
+    },
+    "Choose Images" : {
+      "comment" : "Bug report, file dialog: title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбор изображений"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "选取图片"
+          }
+        }
+      }
+    },
+    "Choose a shortcut other than Command-Q." : {
+      "comment" : "Shortcut recording: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Command-Q использовать нельзя. Выберите другое сочетание."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请选择 Command-Q 以外的快捷键。"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "comment" : "Bug report: button after sending.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрыть"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "关闭"
+          }
+        }
+      }
+    },
+    "Closes What's New" : {
+      "comment" : "VoiceOver: hint for the Done button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрывает «Что нового»"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "关闭“新功能”"
+          }
+        }
+      }
+    },
+    "Collecting…" : {
+      "comment" : "Bug report: gathering the logs.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Собираем…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在收集…"
+          }
+        }
+      }
+    },
+    "Command Center for Hearthstone Battlegrounds" : {
+      "comment" : "Main window, header: the line under the app's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Командный центр для Полей сражений Hearthstone"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "炉石传说酒馆战棋指挥中心"
+          }
+        }
+      }
+    },
+    "Completely remove the app, reconnect extension, and saved settings. macOS may require a restart." : {
+      "comment" : "Settings page: explanation.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Полностью удаляет приложение, расширение и сохранённые настройки. Может потребоваться перезагрузка Mac."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "彻底移除 App、重连扩展和已保存的设置。macOS 可能会要求重新启动。"
+          }
+        }
+      }
+    },
+    "Couldn't write to Hearthstone's log." : {
+      "comment" : "Main window, HSTracker line: a problem.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось записать в журнал Hearthstone."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法写入炉石传说的日志。"
+          }
+        }
+      }
+    },
+    "Current ratings unavailable; retrying…" : {
+      "comment" : "Main window, lobby line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рейтинги пока недоступны, пробуем снова…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "暂时无法获取分数，正在重试…"
+          }
+        }
+      }
+    },
+    "Describe what went wrong and what you expected instead." : {
+      "comment" : "Bug report.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опишите, что пошло не так и чего вы ожидали."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请描述出了什么问题，以及你原本期望的结果。"
+          }
+        }
+      }
+    },
+    "Diagnostic logs status" : {
+      "comment" : "VoiceOver: the size next to the logs switch.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Состояние журналов диагностики"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "诊断日志状态"
+          }
+        }
+      }
+    },
+    "Diagnostic logs that will be sent" : {
+      "comment" : "VoiceOver: the text in the logs sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Журналы диагностики, которые будут отправлены"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "将要发送的诊断日志"
+          }
+        }
+      }
+    },
+    "Dock visibility couldn't be changed. Please try again." : {
+      "comment" : "Main window, status line and Settings page: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось изменить отображение в Dock. Попробуйте ещё раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法更改程序坞显示设置，请重试。"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "comment" : "What's New and bug report: button that closes it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "完成"
+          }
+        }
+      }
+    },
+    "Done!" : {
+      "comment" : "Main window, Overlays card: Reset Layout says this for a moment.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已重置！"
+          }
+        }
+      }
+    },
+    "Drop images here" : {
+      "comment" : "Bug report: while images are dragged over the text field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перетащите изображения сюда"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "将图片拖放到此处"
+          }
+        }
+      }
+    },
+    "Dropped Image" : {
+      "comment" : "Bug report: name of an image dragged in.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изображение"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "拖入的图片"
+          }
+        }
+      }
+    },
+    "Email for reply" : {
+      "comment" : "Bug report: heading.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email для ответа"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "接收回复的邮箱"
+          }
+        }
+      }
+    },
+    "Email for reply, required" : {
+      "comment" : "VoiceOver: text field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email для ответа, обязательно"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "接收回复的邮箱，必填"
+          }
+        }
+      }
+    },
+    "Enable an overlay to position it" : {
+      "comment" : "Main window, lobby line: layout mode was asked for with both overlays off.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включите оверлей, чтобы переместить его"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请先开启悬浮窗，再调整位置"
+          }
+        }
+      }
+    },
+    "Enable lobby info first" : {
+      "comment" : "Main window, lobby line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сначала включите информацию о лобби"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请先开启对局信息"
+          }
+        }
+      }
+    },
+    "Enable the reconnect extension" : {
+      "comment" : "Main window, status title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включите расширение"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "启用重连扩展"
+          }
+        }
+      }
+    },
+    "Enter a valid email address." : {
+      "comment" : "Bug report: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите правильный адрес email."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请输入有效的邮箱地址。"
+          }
+        }
+      }
+    },
+    "Enter at least %lld characters." : {
+      "comment" : "Bug report: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Опишите подробнее. Минимум символов: %lld."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请至少输入 %lld 个字符。"
+          }
+        }
+      }
+    },
+    "Enter your email so we can reply." : {
+      "comment" : "Bug report: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Укажите email, чтобы мы могли ответить."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请输入邮箱，以便我们回复你。"
+          }
+        }
+      }
+    },
+    "Extension approval was cancelled. Click below, then approve the macOS prompt." : {
+      "comment" : "Main window, status line: a button follows below.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расширение не разрешено. Нажмите кнопку ниже и подтвердите запрос macOS."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "扩展授权已取消。请点击下方按钮，然后按 macOS 的提示授权。"
+          }
+        }
+      }
+    },
+    "General" : {
+      "comment" : "Settings page: heading.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Основные"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "通用"
+          }
+        }
+      }
+    },
+    "Getting lobby info ready…" : {
+      "comment" : "Main window, lobby line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подготовка информации о лобби…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在准备对局信息…"
+          }
+        }
+      }
+    },
+    "Getting ready…" : {
+      "comment" : "Main window, status line: setup is running.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подготовка…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在准备…"
+          }
+        }
+      }
+    },
+    "HS Reconnect couldn't be uninstalled. Please try again." : {
+      "comment" : "Main window, status line: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось удалить HS Reconnect. Попробуйте ещё раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法卸载 HS Reconnect，请重试。"
+          }
+        }
+      }
+    },
+    "HS Reconnect couldn't begin uninstalling. Please try again." : {
+      "comment" : "Main window, status line: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось начать удаление HS Reconnect. Попробуйте ещё раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法开始卸载 HS Reconnect，请重试。"
+          }
+        }
+      }
+    },
+    "HS Reconnect is hidden from the Dock. Use the menu bar icon to open it." : {
+      "comment" : "Main window, status line and Settings page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HS Reconnect скрыт из Dock. Открывайте его через значок в строке меню."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "HS Reconnect 已从程序坞中隐藏。请点击菜单栏图标打开。"
+          }
+        }
+      }
+    },
+    "HS Reconnect is shown in the Dock." : {
+      "comment" : "Main window, status line and Settings page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HS Reconnect показывается в Dock."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "HS Reconnect 现在会显示在程序坞中。"
+          }
+        }
+      }
+    },
+    "HS Reconnect will open with Hearthstone." : {
+      "comment" : "Main window, status line and Settings page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HS Reconnect будет открываться вместе с Hearthstone."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "HS Reconnect 将随炉石传说一起打开。"
+          }
+        }
+      }
+    },
+    "HSTracker didn't respond after the last reconnect." : {
+      "comment" : "Main window, HSTracker line: a problem.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HSTracker не отреагировал после последнего переподключения."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "上次重连后，HSTracker 没有响应。"
+          }
+        }
+      }
+    },
+    "HSTracker handled the last reconnect itself. Nothing was added." : {
+      "comment" : "Main window, HSTracker line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HSTracker сам справился с последним переподключением. Ничего не добавлено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "上次重连后，HSTracker 已自行恢复，无需写入日志。"
+          }
+        }
+      }
+    },
+    "HSTracker isn't running." : {
+      "comment" : "Main window, HSTracker line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HSTracker не запущен."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "HSTracker 未运行。"
+          }
+        }
+      }
+    },
+    "HSTracker recovery status" : {
+      "comment" : "VoiceOver: the line under that switch.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Состояние восстановления HSTracker"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "HSTracker 恢复状态"
+          }
+        }
+      }
+    },
+    "HSTracker survives a reconnect" : {
+      "comment" : "What's New: heading.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HSTracker не теряет матч"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重连后，HSTracker 照常工作"
+          }
+        }
+      }
+    },
+    "How it works" : {
+      "comment" : "What's New: heading.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как это работает"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "工作原理"
+          }
+        }
+      }
+    },
+    "Image attached." : {
+      "comment" : "Bug report: next to the buttons.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изображение добавлено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已添加图片。"
+          }
+        }
+      }
+    },
+    "Image removed — %lld remaining." : {
+      "comment" : "Bug report: next to the buttons.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изображение удалено. Осталось: %lld."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已移除图片，还剩 %lld 张。"
+          }
+        }
+      }
+    },
+    "Image removed." : {
+      "comment" : "Bug report: next to the buttons.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изображение удалено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已移除图片。"
+          }
+        }
+      }
+    },
+    "Images" : {
+      "comment" : "Bug report: heading.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изображения"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "图片"
+          }
+        }
+      }
+    },
+    "Include diagnostic logs" : {
+      "comment" : "Bug report: heading next to a switch.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приложить журналы"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "附上诊断日志"
+          }
+        }
+      }
+    },
+    "It used to lose the match when Hearthstone reconnects. Now its panels and Bob's Buddy come back a moment later." : {
+      "comment" : "What's New: It is HSTracker.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Раньше при переподключении он терял матч. Теперь его панели и «Приятель Боба» возвращаются через мгновение."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "以前炉石传说重连后，HSTracker 会停止跟踪当前对局。现在，它的面板和“鲍勃之友”很快就会恢复。"
+          }
+        }
+      }
+    },
+    "It's off until you turn it on, under Reconnect Now." : {
+      "comment" : "What's New: when the switch isn't on screen; Reconnect Now is the button's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По умолчанию выключено. Переключатель под кнопкой «Переподключиться»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此选项默认关闭，位于“立即重连”按钮下方。"
+          }
+        }
+      }
+    },
+    "It's off until you turn it on. Use the highlighted switch above." : {
+      "comment" : "What's New: an arrow points up at the switch.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По умолчанию выключено. Переключатель выделен выше."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此选项默认关闭，请打开上方高亮的开关。"
+          }
+        }
+      }
+    },
+    "It's off until you turn it on. Use the highlighted switch." : {
+      "comment" : "What's New: when the switch isn't above the text.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По умолчанию выключено. Переключатель выделен."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此选项默认关闭，请打开高亮的开关。"
+          }
+        }
+      }
+    },
+    "Keep HSTracker working" : {
+      "comment" : "Main window, Reconnect card: switch. HSTracker is another app's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поддерживать работу HSTracker"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "保持 HSTracker 正常工作"
+          }
+        }
+      }
+    },
+    "Keep HSTracker working after a reconnect" : {
+      "comment" : "VoiceOver: switch.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поддерживать работу HSTracker после переподключения"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重连后保持 HSTracker 正常工作"
+          }
+        }
+      }
+    },
+    "Keep the description under %@ characters." : {
+      "comment" : "Bug report: error; %@ is 4000.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сократите описание. Максимум символов: %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "描述请勿超过 %@ 个字符。"
+          }
+        }
+      }
+    },
+    "Key %lld" : {
+      "comment" : "Shortcut recording: a key without a letter, by its number.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Клавиша %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "按键 %lld"
+          }
+        }
+      }
+    },
+    "Language" : {
+      "comment" : "Settings page: label of the language menu.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Язык"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "语言"
+          }
+        }
+      }
+    },
+    "Last reconnect: HSTracker was back in %@ s." : {
+      "comment" : "Main window, HSTracker line: seconds with one decimal, like 0.8.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последнее переподключение: HSTracker вернулся через %@ с."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "上次重连：HSTracker 在 %@ 秒后恢复。"
+          }
+        }
+      }
+    },
+    "Later" : {
+      "comment" : "Language alert: button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Позже"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "稍后"
+          }
+        }
+      }
+    },
+    "Layout mode · Enter saves · Esc cancels" : {
+      "comment" : "Overlay, layout mode: the bar at the top of the game while overlays are moved.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перемещение оверлеев · Enter: сохранить · Esc: отменить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "布局模式 · Enter 保存 · Esc 取消"
+          }
+        }
+      }
+    },
+    "Layout reset" : {
+      "comment" : "VoiceOver: the same button, just after it was pressed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расположение сброшено"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "布局已重置"
+          }
+        }
+      }
+    },
+    "Line added, but HSTracker didn't confirm it." : {
+      "comment" : "Main window, HSTracker line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Строка добавлена, но HSTracker этого не подтвердил."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已添加日志行，但 HSTracker 未确认。"
+          }
+        }
+      }
+    },
+    "Loading ratings…" : {
+      "comment" : "Main window, lobby line: the players' public ratings.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка рейтингов…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在加载分数…"
+          }
+        }
+      }
+    },
+    "Lobby access needs approval" : {
+      "comment" : "Main window, lobby line: macOS has to allow reading the lobby; Retry Setup follows.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нужно разрешить чтение лобби"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "需要授权才能读取对局信息"
+          }
+        }
+      }
+    },
+    "Lobby capture could not start" : {
+      "comment" : "Main window, lobby line: the reader tries again by itself.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтение лобби не началось"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "未能开始读取对局信息"
+          }
+        }
+      }
+    },
+    "Lobby capture couldn't start" : {
+      "comment" : "Main window, lobby line: the reader gave up; Retry Setup follows.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось начать чтение лобби"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法开始读取对局信息"
+          }
+        }
+      }
+    },
+    "Lobby capture helper is missing" : {
+      "comment" : "Main window, lobby line: part of the app is missing.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не найден модуль чтения лобби"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "缺少对局信息读取组件"
+          }
+        }
+      }
+    },
+    "Lobby capture returned invalid data" : {
+      "comment" : "Main window, lobby line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Получены неверные данные о лобби"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "读取到的对局数据无效"
+          }
+        }
+      }
+    },
+    "Lobby info" : {
+      "comment" : "Main window, Overlays card: switch for the block with the players' ratings.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Информация о лобби"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "对局信息"
+          }
+        }
+      }
+    },
+    "Lobby info disabled" : {
+      "comment" : "Main window, lobby line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Информация о лобби выключена"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "对局信息已关闭"
+          }
+        }
+      }
+    },
+    "Lobby info restored" : {
+      "comment" : "Main window, lobby line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Информация о лобби восстановлена"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "对局信息已恢复"
+          }
+        }
+      }
+    },
+    "Lobby info supports Solo" : {
+      "comment" : "Main window, lobby line: a Duos match is running; only Solo is supported.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Информация о лобби есть только в одиночном режиме"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "对局信息仅支持单人模式"
+          }
+        }
+      }
+    },
+    "Lobby info. %@" : {
+      "comment" : "VoiceOver: the lobby block; %@ is the list of player names.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Информация о лобби. %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "对局信息。%@"
+          }
+        }
+      }
+    },
+    "Lobby names unavailable after reconnect" : {
+      "comment" : "Main window, lobby line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "После переподключения имена игроков недоступны"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重连后无法获取玩家名称"
+          }
+        }
+      }
+    },
+    "Lobby ratings ready" : {
+      "comment" : "Main window, lobby line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рейтинги лобби загружены"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "玩家分数已就绪"
+          }
+        }
+      }
+    },
+    "Maximum of 5 images attached" : {
+      "comment" : "Bug report, tooltip: Add Images is off.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавлено 5 изображений, это максимум"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "最多 5 张图片，已达上限"
+          }
+        }
+      }
+    },
+    "Minimum %lld characters" : {
+      "comment" : "Bug report: under the text field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Минимум символов: %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "至少 %lld 个字符"
+          }
+        }
+      }
+    },
+    "Move HS Reconnect to Applications, then open it again." : {
+      "comment" : "Main window, status line: error; Applications is the folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переместите HS Reconnect в папку «Программы» и откройте снова."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请将 HS Reconnect 移到“应用程序”文件夹，然后重新打开。"
+          }
+        }
+      }
+    },
+    "Moves and resizes lobby info and the Reconnect button over Hearthstone." : {
+      "comment" : "Main window, tooltip: position shortcut.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перемещает информацию о лобби и кнопку переподключения поверх Hearthstone и меняет их размер."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "移动炉石传说画面上的对局信息和重连按钮，并调整大小。"
+          }
+        }
+      }
+    },
+    "No images selected" : {
+      "comment" : "Bug report.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изображения не выбраны"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "未选择图片"
+          }
+        }
+      }
+    },
+    "Not included" : {
+      "comment" : "Bug report: the logs switch is off.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не приложены"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "未附上"
+          }
+        }
+      }
+    },
+    "Opacity" : {
+      "comment" : "Main window, Overlays card: slider, 100% is solid.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Непрозрачность"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "不透明度"
+          }
+        }
+      }
+    },
+    "Open HS Reconnect with Hearthstone" : {
+      "comment" : "Settings page: checkbox.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открывать HS Reconnect вместе с Hearthstone"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "随炉石传说一起打开 HS Reconnect"
+          }
+        }
+      }
+    },
+    "Open Hearthstone to position the overlay" : {
+      "comment" : "Main window, lobby line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Откройте Hearthstone, чтобы переместить оверлей"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请先打开炉石传说，再调整悬浮窗位置"
+          }
+        }
+      }
+    },
+    "Open Network Extension Settings" : {
+      "comment" : "Main window, setup button: opens System Settings.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть настройки сетевых расширений"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开网络扩展设置"
+          }
+        }
+      }
+    },
+    "Open Network Extensions to enable HS Reconnect" : {
+      "comment" : "VoiceOver: the setup button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть сетевые расширения, чтобы включить HS Reconnect"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开网络扩展设置以启用 HS Reconnect"
+          }
+        }
+      }
+    },
+    "Open Window" : {
+      "comment" : "Menu bar menu: opens the main window.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть окно"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开主窗口"
+          }
+        }
+      }
+    },
+    "Open settings" : {
+      "comment" : "VoiceOver: button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть настройки"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开设置"
+          }
+        }
+      }
+    },
+    "Open the installed copy from Applications, then try again." : {
+      "comment" : "Main window, status line: error while uninstalling a copy that runs from another folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Откройте HS Reconnect из папки «Программы» и попробуйте ещё раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请从“应用程序”文件夹打开已安装的 HS Reconnect，然后重试。"
+          }
+        }
+      }
+    },
+    "Opponent %lld" : {
+      "comment" : "Overlay, lobby block: other rows in the layout-mode sample, 2 to 8.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Игрок %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "对手 %lld"
+          }
+        }
+      }
+    },
+    "Opponent boards HSTracker saved before the reconnect stay lost." : {
+      "comment" : "What's New.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Столы соперников, сохранённые до переподключения, не вернутся."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "HSTracker 在重连前保存的对手阵容无法恢复。"
+          }
+        }
+      }
+    },
+    "Optional" : {
+      "comment" : "Bug report: small label next to a heading.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Необязательно"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "可选"
+          }
+        }
+      }
+    },
+    "Overlay opacity" : {
+      "comment" : "VoiceOver: slider.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Непрозрачность оверлеев"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "悬浮窗不透明度"
+          }
+        }
+      }
+    },
+    "Overlays" : {
+      "comment" : "Main window, Overlays card: title. What floats over the game.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оверлеи"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "悬浮窗"
+          }
+        }
+      }
+    },
+    "Pasted Image" : {
+      "comment" : "Bug report: name of an image pasted from the clipboard.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Из буфера"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "粘贴的图片"
+          }
+        }
+      }
+    },
+    "Please wait %lld seconds and try again." : {
+      "comment" : "Main window, status line: the cooldown after a reconnect, at most 5 seconds.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подождите %lld с и попробуйте снова."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请等待 %lld 秒后重试。"
+          }
+        }
+      }
+    },
+    "Position shortcut" : {
+      "comment" : "Main window, Overlays card: the keys that start moving the overlays.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перемещение оверлеев"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "布局快捷键"
+          }
+        }
+      }
+    },
+    "Position shortcut changed to %@." : {
+      "comment" : "Shortcut recording: %@ is like Cmd+Shift+L.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новое сочетание для перемещения оверлеев: %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "布局快捷键已改为 %@。"
+          }
+        }
+      }
+    },
+    "Position shortcut is already in use. Choose another one." : {
+      "comment" : "Main window, lobby line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сочетание для перемещения оверлеев уже занято. Выберите другое."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "布局快捷键已被占用，请换一个。"
+          }
+        }
+      }
+    },
+    "Positioning sample lobby overlay" : {
+      "comment" : "Main window, lobby line: layout mode shows a sample outside a match.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перемещение оверлея с примером лобби"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在用示例调整悬浮窗位置"
+          }
+        }
+      }
+    },
+    "Preparing the local proxy…" : {
+      "comment" : "Main window, status line: at launch.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подготовка локального прокси…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在准备本地代理…"
+          }
+        }
+      }
+    },
+    "Preparing to uninstall HS Reconnect…" : {
+      "comment" : "Main window, status line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подготовка к удалению HS Reconnect…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在准备卸载 HS Reconnect…"
+          }
+        }
+      }
+    },
+    "Press shortcut…" : {
+      "comment" : "Shortcut recording: shown on the button while it waits for keys.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите клавиши…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请按快捷键…"
+          }
+        }
+      }
+    },
+    "Privacy" : {
+      "comment" : "VoiceOver: the lock icon next to the privacy note.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Конфиденциальность"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "隐私"
+          }
+        }
+      }
+    },
+    "Proxy permission was denied. Click below, then choose Allow." : {
+      "comment" : "Main window, status line: Allow is the button in the macOS prompt.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прокси не разрешён. Нажмите кнопку ниже и выберите «Разрешить»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "代理权限被拒绝。请点击下方按钮，然后选择“允许”。"
+          }
+        }
+      }
+    },
+    "Puts lobby info and the Reconnect button back in their default spots." : {
+      "comment" : "Main window, tooltip: Reset Layout.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возвращает информацию о лобби и кнопку переподключения на исходные места."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "将对局信息和重连按钮恢复到默认位置。"
+          }
+        }
+      }
+    },
+    "Quit" : {
+      "comment" : "Menu bar menu: quits the app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "退出"
+          }
+        }
+      }
+    },
+    "Quit HS Reconnect" : {
+      "comment" : "App menu: quits the app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершить HS Reconnect"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "退出 HS Reconnect"
+          }
+        }
+      }
+    },
+    "Ratings unavailable for this region" : {
+      "comment" : "Main window, lobby line: the app has no leaderboard for it, for example for the China server.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для этого региона рейтинги недоступны"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "暂不支持该服务器的分数"
+          }
+        }
+      }
+    },
+    "Ready for your next reconnect." : {
+      "comment" : "Main window, HSTracker line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово к следующему переподключению."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已就绪，等待下次重连。"
+          }
+        }
+      }
+    },
+    "Ready to reconnect" : {
+      "comment" : "Main window, status title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово к переподключению"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "可以重连"
+          }
+        }
+      }
+    },
+    "Ready. Start a Battlegrounds game." : {
+      "comment" : "Main window, status line: everything works, no match yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Всё готово. Начните матч на Полях сражений."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已就绪，可以开始酒馆战棋对局了。"
+          }
+        }
+      }
+    },
+    "Recommended" : {
+      "comment" : "Bug report: small label next to a heading.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рекомендуем"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "推荐"
+          }
+        }
+      }
+    },
+    "Reconnect Now" : {
+      "comment" : "Main window, Reconnect card: the main button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переподключиться"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "立即重连"
+          }
+        }
+      }
+    },
+    "Reconnect button" : {
+      "comment" : "Main window, Overlays card: switch for the button over the game.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кнопка переподключения"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重连按钮"
+          }
+        }
+      }
+    },
+    "Reconnect couldn't be completed. Please try again." : {
+      "comment" : "Main window, status line: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось переподключиться. Попробуйте ещё раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重连未能完成，请重试。"
+          }
+        }
+      }
+    },
+    "Reconnect is already in progress." : {
+      "comment" : "Main window, status line: a reconnect was asked for twice.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переподключение уже выполняется."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重连正在进行中。"
+          }
+        }
+      }
+    },
+    "Reconnect is off. Open Network Extension Settings and turn on HS Reconnect. If the list opens instead, choose By Category, then Network Extensions." : {
+      "comment" : "Main window, status line: names the button below it and, in quotes, the labels macOS shows in System Settings.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переподключение выключено. Откройте настройки сетевых расширений и включите HS Reconnect. Если откроется общий список, выберите «По категории», затем «Сетевые расширения»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重连未启用。请打开网络扩展设置并启用 HS Reconnect。如果打开的是扩展列表，请选择“按类别”，再选择“网络扩展”。"
+          }
+        }
+      }
+    },
+    "Reconnect needs approval for its network extension and proxy. Choose Set Up Reconnect to begin." : {
+      "comment" : "Main window, status line: names the Set Up Reconnect button below it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для переподключения нужно разрешить сетевое расширение и прокси. Нажмите «Настроить переподключение», чтобы начать."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重连需要你允许网络扩展和代理配置。请点击“设置重连”开始。"
+          }
+        }
+      }
+    },
+    "Reconnect needs attention" : {
+      "comment" : "Main window, status title: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переподключение требует внимания"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重连需要处理"
+          }
+        }
+      }
+    },
+    "Reconnect needs proxy approval. Choose Set Up Reconnect to continue." : {
+      "comment" : "Main window, status line: names the Set Up Reconnect button below it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для переподключения осталось разрешить прокси. Нажмите «Настроить переподключение», чтобы продолжить."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重连还需要你允许代理配置。请点击“设置重连”继续。"
+          }
+        }
+      }
+    },
+    "Reconnect now" : {
+      "comment" : "VoiceOver: the main button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переподключиться сейчас"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "立即重连"
+          }
+        }
+      }
+    },
+    "Reconnect setup didn't finish. Click below to try again." : {
+      "comment" : "Main window, status line: error; a button follows below.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройка переподключения не завершена. Нажмите кнопку ниже, чтобы попробовать ещё раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重连设置未完成。请点击下方按钮重试。"
+          }
+        }
+      }
+    },
+    "Reconnect status" : {
+      "comment" : "Main window, status title: bold heading, also read by VoiceOver.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Состояние переподключения"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重连状态"
+          }
+        }
+      }
+    },
+    "Reconnect status couldn't be checked. If this keeps happening, restart your Mac." : {
+      "comment" : "Main window, status line: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось проверить состояние переподключения. Если это повторяется, перезагрузите Mac."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法检查重连状态。如果反复出现，请重新启动 Mac。"
+          }
+        }
+      }
+    },
+    "Reconnect triggered." : {
+      "comment" : "Main window, status line: the connection was closed, Hearthstone is rejoining.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переподключение запущено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已触发重连。"
+          }
+        }
+      }
+    },
+    "Reconnecting…" : {
+      "comment" : "Main window, status line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переподключение…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在重连…"
+          }
+        }
+      }
+    },
+    "Remove %@" : {
+      "comment" : "Bug report, tooltip: %@ is an image's file name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить «%@»"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "移除 %@"
+          }
+        }
+      }
+    },
+    "Remove HS Reconnect" : {
+      "comment" : "Settings page: heading.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удаление HS Reconnect"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "移除 HS Reconnect"
+          }
+        }
+      }
+    },
+    "Report a Bug" : {
+      "comment" : "Bug report: window title and heading.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сообщить об ошибке"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "报告问题"
+          }
+        }
+      }
+    },
+    "Report a Bug…" : {
+      "comment" : "Main window, footer: button, opens the bug report.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сообщить об ошибке…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "报告问题…"
+          }
+        }
+      }
+    },
+    "Report sent" : {
+      "comment" : "VoiceOver: the check mark after sending.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отчёт отправлен"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "报告已发送"
+          }
+        }
+      }
+    },
+    "Report sent. Thank you!" : {
+      "comment" : "Bug report: after sending.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отчёт отправлен. Спасибо!"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "报告已发送，谢谢！"
+          }
+        }
+      }
+    },
+    "Required" : {
+      "comment" : "Bug report: small label next to a heading.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обязательно"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "必填"
+          }
+        }
+      }
+    },
+    "Reset Layout" : {
+      "comment" : "Main window, Overlays card: button, puts the overlays back.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сбросить расположение"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重置布局"
+          }
+        }
+      }
+    },
+    "Reset overlay layout" : {
+      "comment" : "VoiceOver: button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сбросить расположение оверлеев"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重置悬浮窗布局"
+          }
+        }
+      }
+    },
+    "Restart HS Reconnect to change the language?" : {
+      "comment" : "Language alert: title. Shown in the language that was just chosen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перезапустить HS Reconnect, чтобы сменить язык?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "要重新启动 HS Reconnect 以切换语言吗？"
+          }
+        }
+      }
+    },
+    "Restart Now" : {
+      "comment" : "Language alert: button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перезапустить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "立即重新启动"
+          }
+        }
+      }
+    },
+    "Restart the current Battlegrounds connection." : {
+      "comment" : "Main window, Reconnect card: what the button does.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перезапускает соединение с текущим матчем."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重新建立当前酒馆战棋对局的连接。"
+          }
+        }
+      }
+    },
+    "Restart your Mac to finish updating the reconnect extension." : {
+      "comment" : "Main window, status line: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перезагрузите Mac, чтобы завершить обновление расширения HS Reconnect."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请重新启动 Mac，以完成重连扩展的更新。"
+          }
+        }
+      }
+    },
+    "Restarting lobby capture…" : {
+      "comment" : "Main window, lobby line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перезапуск чтения лобби…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在重新读取对局信息…"
+          }
+        }
+      }
+    },
+    "Restoring lobby info…" : {
+      "comment" : "Main window, lobby line: after Hearthstone restarted during a match.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановление информации о лобби…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在恢复对局信息…"
+          }
+        }
+      }
+    },
+    "Retry Setup" : {
+      "comment" : "Main window, Overlays card: button next to the lobby line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重试"
+          }
+        }
+      }
+    },
+    "Retrying lobby setup…" : {
+      "comment" : "Main window, lobby line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторяем настройку лобби…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在重新准备对局信息…"
+          }
+        }
+      }
+    },
+    "Right after a reconnect, HS Reconnect adds one line to Hearthstone's loading log. HSTracker reads it and picks the match back up." : {
+      "comment" : "What's New.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сразу после переподключения HS Reconnect добавляет строку в журнал загрузки Hearthstone. HSTracker читает её и снова видит матч."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重连后，HS Reconnect 会立即在炉石传说的加载日志中添加一行。HSTracker 读到它，就会继续跟踪对局。"
+          }
+        }
+      }
+    },
+    "Send Another Report" : {
+      "comment" : "Bug report: button after sending.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправить ещё один"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "再提交一份报告"
+          }
+        }
+      }
+    },
+    "Sending report" : {
+      "comment" : "VoiceOver: announced while it sends.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправляем отчёт"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在发送报告"
+          }
+        }
+      }
+    },
+    "Sending report…" : {
+      "comment" : "Bug report: next to the button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправляем отчёт…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在发送报告…"
+          }
+        }
+      }
+    },
+    "Sending…" : {
+      "comment" : "Bug report: the same button while it sends.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправка…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在发送…"
+          }
+        }
+      }
+    },
+    "Sends your description, email, app/macOS versions, and any images you add. Never include passwords or account details." : {
+      "comment" : "Bug report: privacy note.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправляются описание, email, версии приложения и macOS и добавленные изображения. Не указывайте пароли и данные аккаунтов."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "将发送你的描述、邮箱、App 和 macOS 版本，以及你添加的图片。请勿填写密码或账号信息。"
+          }
+        }
+      }
+    },
+    "Sends your description, email, app/macOS versions, any images you add, and diagnostic logs if switched on. Never include passwords or account details." : {
+      "comment" : "Bug report: privacy note.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправляются описание, email, версии приложения и macOS, добавленные изображения и журналы, если они включены. Не указывайте пароли и данные аккаунтов."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "将发送你的描述、邮箱、App 和 macOS 版本、你添加的图片，以及诊断日志（如已开启）。请勿填写密码或账号信息。"
+          }
+        }
+      }
+    },
+    "Set Up Reconnect" : {
+      "comment" : "Main window, setup button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настроить переподключение"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "设置重连"
+          }
+        }
+      }
+    },
+    "Set up reconnect" : {
+      "comment" : "Main window, status title: setup is needed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройте переподключение"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "设置重连"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "comment" : "Settings page: window title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "设置"
+          }
+        }
+      }
+    },
+    "Settings…" : {
+      "comment" : "Main window, footer: button, opens the Settings page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "设置…"
+          }
+        }
+      }
+    },
+    "Shortcut change cancelled." : {
+      "comment" : "Shortcut recording.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменение сочетания отменено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已取消更改快捷键。"
+          }
+        }
+      }
+    },
+    "Shortcut changed to %@." : {
+      "comment" : "Shortcut recording: %@ is like Cmd+Shift+W.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новое сочетание клавиш: %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "快捷键已改为 %@。"
+          }
+        }
+      }
+    },
+    "Show HS Reconnect in Dock" : {
+      "comment" : "Settings page: checkbox.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать HS Reconnect в Dock"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在程序坞中显示 HS Reconnect"
+          }
+        }
+      }
+    },
+    "Show Reconnect button over Hearthstone" : {
+      "comment" : "VoiceOver: switch.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать кнопку переподключения поверх Hearthstone"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在炉石传说画面上显示重连按钮"
+          }
+        }
+      }
+    },
+    "Show What's Included…" : {
+      "comment" : "Bug report: button, opens the text that will be sent.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать содержимое…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "查看附带内容…"
+          }
+        }
+      }
+    },
+    "Show lobby info" : {
+      "comment" : "VoiceOver: switch.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать информацию о лобби"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "显示对局信息"
+          }
+        }
+      }
+    },
+    "Space" : {
+      "comment" : "Shortcut recording: the space bar, as in Cmd+Shift+Space.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пробел"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "空格"
+          }
+        }
+      }
+    },
+    "Start a Battlegrounds game and try again." : {
+      "comment" : "Main window, status line: no match was found.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начните матч на Полях сражений и попробуйте снова."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请先开始一局酒馆战棋，然后重试。"
+          }
+        }
+      }
+    },
+    "Start reconnect extension and proxy approval" : {
+      "comment" : "VoiceOver: the setup button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начать выдачу разрешений для расширения и прокси"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "开始授权重连扩展和代理"
+          }
+        }
+      }
+    },
+    "Status" : {
+      "comment" : "VoiceOver: the message at the bottom of the Settings page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Состояние"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "状态"
+          }
+        }
+      }
+    },
+    "Submit Report" : {
+      "comment" : "Bug report: button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "提交报告"
+          }
+        }
+      }
+    },
+    "System Default" : {
+      "comment" : "Settings page, language menu: first item, the app follows the Mac's language.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как в системе"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "跟随系统"
+          }
+        }
+      }
+    },
+    "That key can't be used. Choose another one." : {
+      "comment" : "Shortcut recording: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эту клавишу нельзя использовать. Выберите другую."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法使用这个按键，请换一个。"
+          }
+        }
+      }
+    },
+    "That shortcut is already in use. Choose another one." : {
+      "comment" : "Shortcut recording: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это сочетание клавиш уже занято. Выберите другое."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "该快捷键已被占用，请换一个。"
+          }
+        }
+      }
+    },
+    "The image could not be attached. Choose a supported image no larger than 25 MB." : {
+      "comment" : "Bug report: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось добавить изображение. Выберите файл в подходящем формате, не больше 25 МБ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法添加这张图片。请选择受支持且不超过 25 MB 的图片。"
+          }
+        }
+      }
+    },
+    "The language changes when you open HS Reconnect again." : {
+      "comment" : "Settings page: the line at the bottom, after the restart was put off.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Язык сменится, когда вы снова откроете HS Reconnect."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "下次打开 HS Reconnect 时会切换语言。"
+          }
+        }
+      }
+    },
+    "The local proxy is still getting ready." : {
+      "comment" : "Main window, status line: a reconnect was asked for too early.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Локальный прокси ещё не готов."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "本地代理仍在准备中。"
+          }
+        }
+      }
+    },
+    "The report could not be prepared. Please try again." : {
+      "comment" : "Bug report: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось подготовить отчёт. Попробуйте ещё раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "无法生成报告，请重试。"
+          }
+        }
+      }
+    },
+    "The report could not be sent. Check your connection and try again." : {
+      "comment" : "Bug report: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось отправить отчёт. Проверьте подключение к интернету и попробуйте ещё раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "报告发送失败。请检查网络连接后重试。"
+          }
+        }
+      }
+    },
+    "The switch is off, so this is not attached. Turn it on to attach this exact text (%@)." : {
+      "comment" : "Bug report, logs sheet: %@ is a size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переключатель выключен, поэтому текст не приложен. Включите его, чтобы приложить этот текст без изменений (%@)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "开关已关闭，因此不会附上。打开开关即可原样附上以下文本（%@）。"
+          }
+        }
+      }
+    },
+    "This exact text is attached to your report as %@ (%@)." : {
+      "comment" : "Bug report, logs sheet: file name, then size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This exact text is attached to your report as %1$@ (%2$@)."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот текст будет приложен к отчёту без изменений: файл %1$@ (%2$@)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "以下文本会原样附在报告中，文件名为 %1$@（%2$@）。"
+          }
+        }
+      }
+    },
+    "This removes the app, reconnect extension, settings, and Desktop shortcut. To reinstall or update, run the installer instead. macOS may require a restart after full removal." : {
+      "comment" : "Uninstall alert: explanation.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Будут удалены приложение, расширение, настройки и значок на рабочем столе. Чтобы переустановить или обновить HS Reconnect, просто запустите установщик. После полного удаления может потребоваться перезагрузка Mac."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "这将移除 App、重连扩展、设置和桌面快捷方式。如需重新安装或更新，请直接运行安装包。完全移除后，macOS 可能会要求重新启动。"
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "comment" : "Main window, setup button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попробовать ещё раз"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重试"
+          }
+        }
+      }
+    },
+    "Try Extension Approval Again" : {
+      "comment" : "Main window, setup button: macOS asks again.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запросить разрешение ещё раз"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重新请求扩展授权"
+          }
+        }
+      }
+    },
+    "Try reconnect extension approval again" : {
+      "comment" : "VoiceOver: the setup button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ещё раз запросить разрешение для расширения"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重新请求重连扩展授权"
+          }
+        }
+      }
+    },
+    "Try reconnect setup again" : {
+      "comment" : "VoiceOver: the setup button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ещё раз настроить переподключение"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重新进行重连设置"
+          }
+        }
+      }
+    },
+    "Uninstall" : {
+      "comment" : "Uninstall alert: the button that uninstalls.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "卸载"
+          }
+        }
+      }
+    },
+    "Uninstall HS Reconnect" : {
+      "comment" : "VoiceOver: button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить HS Reconnect"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "卸载 HS Reconnect"
+          }
+        }
+      }
+    },
+    "Uninstall HS Reconnect?" : {
+      "comment" : "Uninstall alert: title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить HS Reconnect?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "要卸载 HS Reconnect 吗？"
+          }
+        }
+      }
+    },
+    "Uninstall HS Reconnect…" : {
+      "comment" : "Settings page: button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить HS Reconnect…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "卸载 HS Reconnect…"
+          }
+        }
+      }
+    },
+    "Uninstalling HS Reconnect…" : {
+      "comment" : "Main window, status line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удаление HS Reconnect…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在卸载 HS Reconnect…"
+          }
+        }
+      }
+    },
+    "Uninstalling…" : {
+      "comment" : "Settings page: the same button while it works.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удаление…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在卸载…"
+          }
+        }
+      }
+    },
+    "Updates" : {
+      "comment" : "Settings page: heading.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновления"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "更新"
+          }
+        }
+      }
+    },
+    "Use HSTracker? Turn it on" : {
+      "comment" : "What's New: heading.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пользуетесь HSTracker? Включите опцию"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在用 HSTracker？请打开此选项"
+          }
+        }
+      }
+    },
+    "Waiting for Hearthstone" : {
+      "comment" : "Main window, lobby line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ожидание Hearthstone"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "等待炉石传说启动"
+          }
+        }
+      }
+    },
+    "Waiting for a Solo match" : {
+      "comment" : "Main window, lobby line: Solo is the Battlegrounds mode, not Duos.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ожидание матча в одиночном режиме"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "等待单人对局开始"
+          }
+        }
+      }
+    },
+    "Waiting for lobby details…" : {
+      "comment" : "Main window, lobby line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ожидание данных о лобби…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "正在等待对局信息…"
+          }
+        }
+      }
+    },
+    "What happened?" : {
+      "comment" : "Bug report: heading.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Что случилось?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "发生了什么？"
+          }
+        }
+      }
+    },
+    "What it can't do" : {
+      "comment" : "What's New: heading.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ограничение"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "功能限制"
+          }
+        }
+      }
+    },
+    "What's Included" : {
+      "comment" : "VoiceOver: title of the logs sheet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Что будет отправлено"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "附带内容"
+          }
+        }
+      }
+    },
+    "What's New in HS Reconnect" : {
+      "comment" : "What's New: title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Что нового в HS Reconnect"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "HS Reconnect 新功能"
+          }
+        }
+      }
+    },
+    "What's included" : {
+      "comment" : "Bug report, logs sheet: heading.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Что будет отправлено"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "附带内容"
+          }
+        }
+      }
+    },
+    "You can attach up to 5 images." : {
+      "comment" : "Bug report: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Можно добавить не больше 5 изображений."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "最多可添加 5 张图片。"
+          }
+        }
+      }
+    },
+    "Your player" : {
+      "comment" : "Overlay, lobby block: your own row in the layout-mode sample.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你"
+          }
+        }
+      }
+    },
+    "card.reconnect" : {
+      "comment" : "Main window, Reconnect card: title. A noun.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconnect"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переподключение"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重连"
+          }
+        }
+      }
+    },
+    "macOS couldn’t activate the reconnect extension. Reinstall the latest verified installer. If this continues, report a bug." : {
+      "comment" : "Main window, status line: error.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS не удалось включить расширение HS Reconnect. Переустановите приложение из последнего официального установщика. Если не поможет, сообщите об ошибке."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "macOS 无法启用重连扩展。请用最新的官方安装包重新安装。如果问题依旧，请报告问题。"
+          }
+        }
+      }
+    },
+    "menu.reconnect" : {
+      "comment" : "Menu bar menu: starts a reconnect. A verb.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconnect"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переподключиться"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重连"
+          }
+        }
+      }
+    },
+    "overlay.lobbyTitle" : {
+      "comment" : "Overlay, lobby block: title, at most 70 points wide.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lobby info"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лобби"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "对局信息"
+          }
+        }
+      }
+    },
+    "overlayButton.cooldown" : {
+      "comment" : "Overlay, Reconnect button: seconds left, 5 to 1. Room for about 9 letters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wait %llds…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ждите %lld с"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "等待 %lld 秒"
+          }
+        }
+      }
+    },
+    "overlayButton.failed" : {
+      "comment" : "Overlay, Reconnect button: shown for 2 seconds; a click tries again. Room for about 9 letters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ещё раз"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "请重试"
+          }
+        }
+      }
+    },
+    "overlayButton.noGameFound" : {
+      "comment" : "Overlay, Reconnect button: shown for 2 seconds. Room for about 9 letters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No game found"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет матча"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "未找到对局"
+          }
+        }
+      }
+    },
+    "overlayButton.ready" : {
+      "comment" : "Overlay, Reconnect button: a click reconnects. Room for about 9 letters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconnect"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Реконнект"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重连"
+          }
+        }
+      }
+    },
+    "overlayButton.reconnecting" : {
+      "comment" : "Overlay, Reconnect button. Room for about 9 letters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconnecting…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Реконнект…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "重连中…"
+          }
+        }
+      }
+    },
+    "overlayButton.succeeded" : {
+      "comment" : "Overlay, Reconnect button: shown for 2 seconds with a check mark. Room for about 9 letters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconnected"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Успешно"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "已重连"
+          }
+        }
+      }
+    },
+    "overlayButton.unavailable" : {
+      "comment" : "Overlay, Reconnect button: setup isn't done. Room for about 9 letters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not ready"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не готово"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "未就绪"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

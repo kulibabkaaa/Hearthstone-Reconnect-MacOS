@@ -84,7 +84,7 @@ public enum ReconnectCooldownDisplay {
   }
 }
 
-/// What the main window says about a reconnect request. The texts are the ones the app always used.
+/// What the main window says about a reconnect request.
 public enum ReconnectStatusMessage: Equatable, Sendable {
   case proxyNotReady
   case alreadyRunning
@@ -98,14 +98,14 @@ public enum ReconnectStatusMessage: Equatable, Sendable {
 
   public var text: String {
     switch self {
-    case .proxyNotReady: "The local proxy is still getting ready."
-    case .alreadyRunning: "Reconnect is already in progress."
-    case .cooldown(let seconds): "Please wait \(seconds) seconds and try again."
-    case .reconnecting: "Reconnecting…"
-    case .missingGame: "Start a Battlegrounds game and try again."
-    case .checkingExtension: "Checking the reconnect extension…"
-    case .failed: "Reconnect couldn't be completed. Please try again."
-    case .triggered: "Reconnect triggered."
+    case .proxyNotReady: String(localized: "The local proxy is still getting ready.")
+    case .alreadyRunning: String(localized: "Reconnect is already in progress.")
+    case .cooldown(let seconds): String(localized: "Please wait \(seconds) seconds and try again.")
+    case .reconnecting: String(localized: "Reconnecting…")
+    case .missingGame: String(localized: "Start a Battlegrounds game and try again.")
+    case .checkingExtension: String(localized: "Checking the reconnect extension…")
+    case .failed: String(localized: "Reconnect couldn't be completed. Please try again.")
+    case .triggered: String(localized: "Reconnect triggered.")
     }
   }
 
@@ -142,7 +142,7 @@ public enum ReconnectCompletion: Equatable, Sendable {
 /// What the app does after one step of a reconnect attempt, in this order: record the closed flow, send the
 /// button event (or just redraw), set the main-window status, refresh the extension state, update availability.
 public struct ReconnectAttemptEffects: Equatable, Sendable {
-  /// Stamp `lastReconnectAt` with the current time and send the success analytics signal.
+  /// Stamp `lastReconnectAt` with the current time and count the reconnect for analytics.
   public var recordsFlowClosed = false
   /// Event for `ReconnectButtonModel`, applied with the same time as the stamp.
   public var buttonEvent: ReconnectButtonEvent?

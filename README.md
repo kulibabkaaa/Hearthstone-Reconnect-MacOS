@@ -5,6 +5,10 @@
 <h1 align="center">HS Reconnect and lobby ratings for Mac</h1>
 
 <p align="center">
+  English · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.ru.md">Русский</a>
+</p>
+
+<p align="center">
   Reconnect to Hearthstone Battlegrounds with a shortcut or one click. See Solo lobby ratings in a movable overlay.
 </p>
 
@@ -13,7 +17,7 @@
 </p>
 
 <h3 align="center">
-  <a href="https://github.com/kulibabkaaa/Hearthstone-Reconnect-MacOS/releases/latest/download/HS-Reconnect-2.2.1.dmg">Download HS Reconnect</a>
+  <a href="https://github.com/kulibabkaaa/Hearthstone-Reconnect-MacOS/releases/latest/download/HS-Reconnect-2.2.2.dmg">Download HS Reconnect</a>
   &nbsp;·&nbsp;
   <a href="https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/">Visit the website</a>
 </h3>
@@ -29,12 +33,13 @@
 - **Lobby ratings:** See player names, public leaderboard ranks and ratings, and an estimated Solo lobby average.
 - **Layout mode:** Press **Command-Shift-L** to move or resize the lobby overlay and the Reconnect button. Press Enter to save or Esc to cancel.
 - **Stay ready:** Open with Hearthstone and keep the app in the menu bar, the Dock, or both.
+- **Languages:** English, Simplified Chinese, and Russian. The app follows your Mac, or choose one under **Language** in Settings.
 
 HS Reconnect requires **macOS 13 or later** and the **native Mac version of Hearthstone**. It supports Apple silicon and Intel Macs.
 
 ## Install
 
-1. [Download the DMG](https://github.com/kulibabkaaa/Hearthstone-Reconnect-MacOS/releases/latest/download/HS-Reconnect-2.2.1.dmg), open it, and run **Install HS Reconnect.pkg** inside.
+1. [Download the DMG](https://github.com/kulibabkaaa/Hearthstone-Reconnect-MacOS/releases/latest/download/HS-Reconnect-2.2.2.dmg), open it, and run **Install HS Reconnect.pkg** inside.
 2. Open HS Reconnect and choose **Set Up Reconnect**. Follow the app's directions to allow its Network Extension and proxy configuration in macOS.
 3. To use lobby info, open Hearthstone and approve the macOS prompts when they appear. If you cancel, the app offers a retry.
 

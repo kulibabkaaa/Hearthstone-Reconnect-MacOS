@@ -147,15 +147,15 @@ struct ReconnectButtonVisibilityTests {
 
 @Suite("Reconnect telemetry")
 struct ReconnectTelemetryTests {
-  @Test("the success signal carries only the source, under reconnect.source")
-  func successParameters() {
+  @Test("a reconnect count carries only the source, under reconnect.source")
+  func countParameters() {
     #expect(ReconnectTelemetry.sourceParameter == "reconnect.source")
     let expected: [ReconnectSource: String] = [
       .shortcut: "shortcut", .overlayButton: "overlayButton", .mainWindow: "mainWindow", .menu: "menu",
     ]
     #expect(Set(ReconnectSource.allCases) == Set(expected.keys))
     for (source, value) in expected {
-      #expect(ReconnectTelemetry.successParameters(source: source) == ["reconnect.source": value])
+      #expect(ReconnectTelemetry.countParameters(source: source) == ["reconnect.source": value])
     }
   }
 }
