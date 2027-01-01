@@ -5,6 +5,10 @@
 <h1 align="center">HS Reconnect and lobby ratings for Mac</h1>
 
 <p align="center">
+  English · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.ru.md">Русский</a>
+</p>
+
+<p align="center">
   Reconnect to Hearthstone Battlegrounds with a shortcut or one click. See Solo lobby ratings in a movable overlay.
 </p>
 

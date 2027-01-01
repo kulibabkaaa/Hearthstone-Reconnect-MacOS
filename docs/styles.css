@@ -360,6 +360,50 @@ h1 {
   width: 21px;
   height: 24px;
 }
+/* Chinese has no use for tightened letters, and its lines need more air. */
+:lang(zh-Hans) {
+  font-family:
+    Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+}
+:lang(zh-Hans) :is(h1, h2, p, summary, strong, span, a) {
+  letter-spacing: 0;
+}
+:lang(zh-Hans) :is(h1, h2) {
+  line-height: 1.2;
+  /* Break headlines after punctuation, never inside a word. */
+  word-break: keep-all;
+}
+:lang(zh-Hans) .hero-summary {
+  line-height: 1.6;
+}
+.languages {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 12px;
+}
+.languages a {
+  min-height: 36px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: 0;
+  transition:
+    color var(--motion-fast) var(--ease-out),
+    background var(--motion-fast) var(--ease-out);
+}
+.languages a:hover {
+  color: var(--text);
+  background: oklch(0.7 0.025 255 / 0.1);
+}
+.languages a[aria-current="page"] {
+  color: var(--text);
+}
+
 .compatibility {
   display: flex;
   flex-wrap: wrap;
@@ -1062,6 +1106,15 @@ details.is-closing .faq-answer {
     margin-top: 64px;
   }
 }
+/* Russian words are longer: the footer columns size themselves, and the header menu gives way earlier. */
+@media (min-width: 561px) and (max-width: 800px) {
+  :lang(ru) .footer-inner {
+    grid-template-columns: 1fr auto auto;
+  }
+  :lang(ru) .header-inner nav {
+    display: none;
+  }
+}
 @media (max-width: 560px) {
   .section-width {
     width: calc(100% - 32px);
@@ -1110,6 +1163,10 @@ details.is-closing .faq-answer {
     line-height: 1.06;
     letter-spacing: -1.8px;
     max-width: 360px;
+  }
+  /* "Знайте своё лобби." stays on one line. */
+  :lang(ru) h1 {
+    font-size: 37px;
   }
   .hero-summary {
     font-size: 17px;

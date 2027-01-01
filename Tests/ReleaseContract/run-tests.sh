@@ -81,6 +81,9 @@ readme_download_url="releases/latest/download/HS-Reconnect-${version}.dmg"
   | /usr/bin/grep -Fq "${readme_download_url}" \
   || fail "the README must put the current direct download near the top"
 
+/usr/bin/python3 "${project_dir}/Tests/ReleaseContract/check-translations.py" "${project_dir}" \
+  || fail "the Chinese or Russian pages or READMEs are out of step (see above)"
+
 /usr/bin/grep -Fq \
   'Documentation/Images/hs-reconnect-window-rounded.png' \
   "${project_dir}/README.md" \
