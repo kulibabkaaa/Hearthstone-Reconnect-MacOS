@@ -6,10 +6,10 @@
     <description>Signed updates for HS Reconnect.</description>
     <language>en</language>
     <item>
-      <title>Version 2.2.1</title>
-      <pubDate>Mon, 16 Nov 2026 00:27:54 +0000</pubDate>
-      <sparkle:version>52</sparkle:version>
-      <sparkle:shortVersionString>2.2.1</sparkle:shortVersionString>
+      <title>Version 2.2.2</title>
+      <pubDate>Fri, 01 Jan 2027 21:29:12 +0000</pubDate>
+      <sparkle:version>53</sparkle:version>
+      <sparkle:shortVersionString>2.2.2</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
       <description><![CDATA[<!DOCTYPE html>
 <html lang="en">
@@ -48,30 +48,24 @@
 </style>
 </head>
 <body>
-<h1>HS Reconnect 2.2.1</h1>
-<p>Reconnect is more reliable, and lobby info now runs on HS Reconnect's own code.</p>
+<h1>HS Reconnect 2.2.2</h1>
+<p>HS Reconnect is now also available in Simplified Chinese and Russian.</p>
 <p><strong>Added</strong></p>
 <ul>
-  <li>Bug reports can include logs, with personal details removed. You can check them before sending, or turn them off.</li>
-  <li>A spinner while a bug report is sending.</li>
+  <li>Simplified Chinese and Russian. The app follows your Mac, or you can choose the language in Settings.</li>
 </ul>
 <p><strong>Changed</strong></p>
 <ul>
-  <li>The Reconnect button no longer asks for Developer Tools access.</li>
-  <li>Lobby info now runs on HS Reconnect's own code. It still asks for Developer Tools access.</li>
-  <li>Uses about half as much CPU while Hearthstone is in the menus.</li>
-  <li>Recognises more Battlegrounds modes, and should pick up new ones.</li>
+  <li>Reconnects are counted on your Mac, and the counts are sent at most once an hour instead of one event for each reconnect.</li>
 </ul>
 <p><strong>Fixed</strong></p>
 <ul>
-  <li>Reconnect no longer says "No game found" after some matches.</li>
-  <li>The lobby overlay no longer blinks during a reconnect.</li>
-  <li>Bug reports show the right Battle.net region.</li>
+  <li>A long error message no longer stretches the bug report window.</li>
 </ul>
 <p class="small-print">Requires macOS 13 or later and the native macOS version of Hearthstone. Supports Apple silicon and Intel Macs. Version 2.0.0 and later can install this update from the app. For earlier versions, run the new installer over the old app. The app is unofficial and is not affiliated with Blizzard Entertainment.</p>
 </body>
 </html>]]></description>
-      <enclosure url="https://github.com/kulibabkaaa/Hearthstone-Reconnect-MacOS/releases/download/v2.2.1/HS-Reconnect-2.2.1.zip" type="application/octet-stream" sparkle:edSignature="fVSJMXMPinY7pJ0nh9y9Sw52R95SZnwBZYAO32oBhsgfxVewsjDe7xorOANNpH0s96vgVhzVVQhv2KnpeagMAA==" length="4404261" />
+      <enclosure url="https://github.com/kulibabkaaa/Hearthstone-Reconnect-MacOS/releases/download/v2.2.2/HS-Reconnect-2.2.2.zip" type="application/octet-stream" sparkle:edSignature="fhnOjQ6tYYqCaEfgosdpyUZc9k8nsFKi9UeNFoX0oif41kjLE7FRjYYvyHWoEpqCctgtiZvdFwKUG3HtQbaLCg==" length="4484379" />
     </item>
   </channel>
 </rss>
