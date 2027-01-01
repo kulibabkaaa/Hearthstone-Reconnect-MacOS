@@ -444,7 +444,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
     }
   }
 
-  /// Found by Sparkle's own identifiers: it translates the window's and the button's titles.
+  /// Found by Sparkle's own identifiers, because it translates the window's and the button's titles. Checked with
+  /// Sparkle 2.10.0; check again when its version changes.
   private func hideSparkleSkipButton() {
     for window in NSApp.windows where window.identifier?.rawValue == "SUUpdateAlert" {
       guard let contentView = window.contentView else { continue }
@@ -455,7 +456,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
   @discardableResult
   private func hideSparkleSkipButton(in view: NSView) -> Bool {
     if let button = view as? NSButton,
-       button.accessibilityIdentifier() == "SPUUserUpdateChoiceSkip"
+       button.cell?.accessibilityIdentifier() == "SPUUserUpdateChoiceSkip"
+         || button.action == NSSelectorFromString("skipThisVersion:")
     {
       button.isHidden = true
       return true
