@@ -806,7 +806,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
     }
   }
 
-  /// `source` goes with the success signal only, including a success that arrives after the timeout.
+  /// `source` is counted with a success only, including a success that arrives after the timeout.
   private func runReconnect(source: ReconnectSource) {
     let remaining = ReconnectCooldown.remaining(
       lastReconnectAt: UserDefaults.standard.double(
@@ -903,10 +903,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
     // The button's cooldown starts from the same stamp the shortcut's cooldown reads.
     let now = Date().timeIntervalSince1970
     if effects.recordsFlowClosed {
-      analyticsController.signal(
-        .reconnectSucceeded,
-        parameters: source.map { ReconnectTelemetry.successParameters(source: $0) } ?? [:]
-      )
+      if let source { analyticsController.countReconnect(source, at: now) }
       UserDefaults.standard.set(now, forKey: DefaultsKey.lastReconnectAt)
       trackerRecovery.reconnectDidCloseFlow()
     }

@@ -142,7 +142,7 @@ public enum ReconnectCompletion: Equatable, Sendable {
 /// What the app does after one step of a reconnect attempt, in this order: record the closed flow, send the
 /// button event (or just redraw), set the main-window status, refresh the extension state, update availability.
 public struct ReconnectAttemptEffects: Equatable, Sendable {
-  /// Stamp `lastReconnectAt` with the current time and send the success analytics signal.
+  /// Stamp `lastReconnectAt` with the current time and count the reconnect for analytics.
   public var recordsFlowClosed = false
   /// Event for `ReconnectButtonModel`, applied with the same time as the stamp.
   public var buttonEvent: ReconnectButtonEvent?
