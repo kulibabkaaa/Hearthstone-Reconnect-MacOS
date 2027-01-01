@@ -21,8 +21,8 @@ enum LanguageController {
   }
 
   /// Closes the app and opens it again. The shell waits until this copy is gone: two copies at once would fight over
-  /// the shortcut, the menu bar icon and the overlays. False when it couldn't start, and the app stays open.
-  static func restart() -> Bool {
+  /// the shortcut, the menu bar icon and the overlays. Comes back only when the app stays open.
+  static func restart() {
     let reopen = Process()
     reopen.executableURL = URL(fileURLWithPath: "/bin/sh")
     reopen.arguments = [
@@ -31,8 +31,9 @@ enum LanguageController {
       String(ProcessInfo.processInfo.processIdentifier),
       Bundle.main.bundlePath,
     ]
-    do { try reopen.run() } catch { return false }
+    do { try reopen.run() } catch { return }
     NSApp.terminate(nil)
-    return true
+    // Still here: macOS refuses to quit an app while another of its windows has a sheet open.
+    reopen.terminate()
   }
 }

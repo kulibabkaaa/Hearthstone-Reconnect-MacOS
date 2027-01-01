@@ -385,7 +385,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
       return
     }
     AppMenus.makeLanguageAlert(in: newLanguage).beginSheetModal(for: window) { answer in
-      if answer == .alertFirstButtonReturn, LanguageController.restart() { return }
+      if answer == .alertFirstButtonReturn { LanguageController.restart() }
+      // After Later, and when the app couldn't close.
       completion(true)
     }
   }

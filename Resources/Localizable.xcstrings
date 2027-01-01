@@ -3602,7 +3602,7 @@
       }
     },
     "The language changes when you open HS Reconnect again." : {
-      "comment" : "Main window, status line and Settings page.",
+      "comment" : "Settings page: the line at the bottom, after the restart was put off.",
       "extractionState" : "manual",
       "localizations" : {
         "ru" : {

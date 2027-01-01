@@ -1292,11 +1292,16 @@ final class SettingsWindowController: NSWindowController {
   /// Says it on the Settings page and on the main page behind it.
   private func showSettingsFeedback(_ status: MainWindowStatus) {
     setStatus(status)
-    settingsStatusLabel.stringValue = status.text
+    showSettingsLine(status)
+  }
+
+  /// The line at the bottom of the Settings page only. Nil clears it.
+  private func showSettingsLine(_ status: MainWindowStatus?) {
+    settingsStatusLabel.stringValue = status?.text ?? ""
     settingsStatusLabel.textColor =
-      status.isError ? .systemRed : .secondaryLabelColor
-    settingsStatusLabel.toolTip = status.text
-    settingsStatusLabel.isHidden = false
+      status?.isError == true ? .systemRed : .secondaryLabelColor
+    settingsStatusLabel.toolTip = status?.text
+    settingsStatusLabel.isHidden = status == nil
     NSAccessibility.post(
       element: settingsStatusLabel,
       notification: .valueChanged
@@ -1431,12 +1436,8 @@ final class SettingsWindowController: NSWindowController {
       let choice = AppLanguage(rawValue: code)
     else { return }
     onLanguageChanged(choice) { [weak self] waitsForRestart in
-      if waitsForRestart {
-        self?.showSettingsFeedback(.languageChangesOnNextOpen)
-      } else {
-        // Back to the language on screen: an earlier "changes when you open it again" no longer holds.
-        self?.settingsStatusLabel.isHidden = true
-      }
+      // Back to the language on screen clears the line: an earlier "changes when you open it again" no longer holds.
+      self?.showSettingsLine(waitsForRestart ? .languageChangesOnNextOpen : nil)
     }
   }
 
