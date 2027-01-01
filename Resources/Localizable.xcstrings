@@ -98,7 +98,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Добавляет недавний журнал HS Reconnect и только строки о соединении из журналов Hearthstone, чтобы найти причину, не запрашивая у вас файлы. Ключи игры, BattleTag и ID аккаунтов скрыты."
+            "value" : "Добавляет недавний журнал HS Reconnect и только строки о соединении из журналов Hearthstone, чтобы мы могли найти причину, не запрашивая у вас файлы. Ключи подключения, BattleTag и ID аккаунтов скрыты."
           }
         },
         "zh-Hans" : {
@@ -710,7 +710,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Полностью удаляет приложение, расширение и сохранённые настройки. macOS может потребовать перезагрузку."
+            "value" : "Полностью удаляет приложение, расширение и сохранённые настройки. Может потребоваться перезагрузка Mac."
           }
         },
         "zh-Hans" : {
@@ -890,7 +890,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перетащено"
+            "value" : "Изображение"
           }
         },
         "zh-Hans" : {
@@ -1052,7 +1052,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Разрешение для расширения отклонено. Нажмите кнопку ниже и подтвердите запрос macOS."
+            "value" : "Расширение не разрешено. Нажмите кнопку ниже и подтвердите запрос macOS."
           }
         },
         "zh-Hans" : {
@@ -2450,19 +2450,19 @@
       }
     },
     "Ratings unavailable for this region" : {
-      "comment" : "Main window, lobby line: Blizzard publishes no leaderboard for it, for example China.",
+      "comment" : "Main window, lobby line: the app has no leaderboard for it, for example for the China server.",
       "extractionState" : "manual",
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для этого региона рейтингов нет"
+            "value" : "Для этого региона рейтинги недоступны"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "该地区暂无公开分数"
+            "value" : "暂不支持该地区的分数"
           }
         }
       }
@@ -2798,7 +2798,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Удалить %@"
+            "value" : "Удалить «%@»"
           }
         },
         "zh-Hans" : {
@@ -2960,7 +2960,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Перезапускает соединение текущего матча."
+            "value" : "Перезапускает соединение с текущим матчем."
           }
         },
         "zh-Hans" : {
@@ -3614,7 +3614,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Будут удалены приложение, расширение, настройки и ярлык на рабочем столе. Чтобы переустановить или обновить HS Reconnect, просто запустите установщик. После полного удаления macOS может потребовать перезагрузку."
+            "value" : "Будут удалены приложение, расширение, настройки и значок на рабочем столе. Чтобы переустановить или обновить HS Reconnect, просто запустите установщик. После полного удаления может потребоваться перезагрузка Mac."
           }
         },
         "zh-Hans" : {
@@ -3830,7 +3830,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пользуетесь HSTracker? Включите"
+            "value" : "Пользуетесь HSTracker? Включите опцию"
           }
         },
         "zh-Hans" : {

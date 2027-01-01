@@ -588,7 +588,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
         self.hasSavedProxyConfiguration = exists
         self.shouldPrepareProxyWhenAvailable = exists
       case .failure(let error):
-        NSLog("Could not inspect saved proxy configuration: %@", error as NSError)
+        NSLog("Could not inspect saved proxy configuration: %@", ErrorLogText.describe(error))
         self.hasSavedProxyConfiguration = false
         self.shouldPrepareProxyWhenAvailable = false
       }
@@ -629,7 +629,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
       switch result {
       case .failure(let error):
         self.openExtensionSettingsAfterSetup = false
-        NSLog("System extension activation failed: %@", error as NSError)
+        NSLog("System extension activation failed: %@", ErrorLogText.describe(error))
         if Self.isSystemExtensionApprovalDenial(error) {
           self.systemExtensionApprovalWasDenied = true
           UserDefaults.standard.set(
@@ -705,7 +705,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
           self.windowController.setStatus(.ready)
         }
       case .failure(let error):
-        NSLog("Reconnect preparation failed: %@", error as NSError)
+        NSLog("Reconnect preparation failed: %@", ErrorLogText.describe(error))
         let nsError = error as NSError
         DiagnosticLog.error(
           .reconnectTarget, "proxySetup=failed domain=\(nsError.domain) code=\(nsError.code)")
@@ -1030,7 +1030,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
       case .failure(let error):
         NSLog(
           "System extension state check failed: %@",
-          error as NSError
+          ErrorLogText.describe(error)
         )
         guard
           case .markUnavailable(let isNewStreak) =

@@ -5,7 +5,7 @@ import AppKit
 /// `-AppleLanguages "(ru)" -AppleLocale ru_RU`.
 ///
 /// On the way it shows every status line, setup button and bug report error and prints a `FAIL:` line for each text
-/// that is cut off, so a translation that is too long is found without looking at every picture.
+/// that is cut off or still English, so neither has to be found by looking at every picture.
 ///
 /// Nothing appears on screen (`OutOfSight`), except with `--menus`: a menu can only be captured while it is open.
 @MainActor
@@ -367,6 +367,7 @@ final class WindowCaptures {
       }
       // File names under image thumbnails are shortened on purpose.
       if inScrollView { continue }
+      if Self.looksUntranslated(text) { report(place, "\"\(text)\" isn't translated") }
       if needed.width > view.bounds.width + 1 || needed.height > view.bounds.height + 1 {
         report(place, "\"\(text)\" needs \(Int(needed.width))×\(Int(needed.height)) pt, has "
           + "\(Int(view.bounds.width))×\(Int(view.bounds.height))")
@@ -374,6 +375,20 @@ final class WindowCaptures {
       let frame = view.convert(view.bounds, to: root)
       if !root.bounds.insetBy(dx: -1, dy: -1).contains(frame) { report(place, "\"\(text)\" leaves the window") }
     }
+  }
+
+  /// Two or more Latin words and not one letter of this language. Catches a text the app asks for under another key
+  /// than the catalogue has, for example because a placeholder has the wrong type.
+  private static func looksUntranslated(_ text: String) -> Bool {
+    let letters: ClosedRange<Unicode.Scalar>
+    switch Bundle.main.preferredLocalizations.first {
+    case "ru": letters = "\u{0400}"..."\u{04FF}"
+    case "zh-Hans": letters = "\u{4E00}"..."\u{9FFF}"
+    default: return false
+    }
+    guard !text.unicodeScalars.contains(where: letters.contains) else { return false }
+    let rest = text.replacingOccurrences(of: AppConfiguration.appName, with: "")
+    return rest.split { !$0.isLetter }.filter { $0.count > 1 }.count >= 2 && !rest.contains("+") && !rest.contains("@")
   }
 
   /// What the whole text needs: a label that may wrap is measured at its own width, others on one line.

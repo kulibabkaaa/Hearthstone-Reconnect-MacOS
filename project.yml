@@ -59,6 +59,9 @@ targets:
       - path: Shared/AppCore
       - path: Resources/Localizable.xcstrings
         buildPhase: resources
+      # The app's icon, so captures look like the app.
+      - path: Resources/Assets.xcassets
+        buildPhase: resources
     info:
       path: Tools/LobbyUIHarness/Info.plist
       properties:
@@ -71,6 +74,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.kulibabkaaa.HSReconnect.LobbyUIHarness
         PRODUCT_NAME: HS Reconnect Lobby UI Harness
         INFOPLIST_FILE: Tools/LobbyUIHarness/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
 
   ProxyCore:
     type: framework

@@ -100,8 +100,9 @@ final class AppUninstaller {
     else {
       if let errorInfo {
         NSLog(
-          "Privileged uninstall cleanup failed: %@",
-          errorInfo
+          "Privileged uninstall cleanup failed: AppleScript error %@",
+          // The number only: its message is in the app's language.
+          String(describing: errorInfo[NSAppleScript.errorNumber] ?? "unknown")
         )
       }
       completion(

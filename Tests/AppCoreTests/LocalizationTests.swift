@@ -121,8 +121,13 @@ struct LocalizationTests {
     let catalogue = try Self.catalogue("Localizable")
     let english = Dictionary(uniqueKeysWithValues: catalogue.map { (Self.shape($0.key), $0.value.texts["en"]) })
     for use in try Self.uses() {
-      guard let defaultValue = use.defaultValue else { continue }
-      #expect(english[use.key].flatMap { $0 }.map(Self.shape) == defaultValue, "\(use.place): \(use.key)")
+      let listed = english[use.key].flatMap { $0 }.map(Self.shape)
+      if let defaultValue = use.defaultValue {
+        #expect(listed == defaultValue, "\(use.place): \(use.key)")
+      } else if let listed {
+        // Here the key is the English text, so a second one may only number its placeholders.
+        #expect(listed == use.key, "\(use.place): \(use.key)")
+      }
     }
     // Without any English entry the app would have no English folder, and a Mac set to English with Russian or
     // Chinese second in its language list would get that one.
@@ -242,6 +247,16 @@ struct StatusLineTests {
   func savedKeyNames() {
     #expect(ShortcutDisplay.spaceKeyName == "Space")
     #expect(ShortcutDisplay.numberedKeyName(122) == "Key 122")
+  }
+
+  @Test("An error in a log line is its domain and code, never macOS's translated description")
+  func errorLogText() {
+    let underlying = NSError(domain: "Inner", code: 7, userInfo: [NSLocalizedDescriptionKey: "Файл не существует."])
+    let error = NSError(domain: "Outer", code: -3, userInfo: [
+      NSLocalizedDescriptionKey: "Не удалось", NSUnderlyingErrorKey: underlying,
+    ])
+    #expect(ErrorLogText.describe(underlying) == "Inner 7")
+    #expect(ErrorLogText.describe(error) == "Outer -3 (underlying: Inner 7)")
   }
 
   @Test("The macOS version in reports stays in English")
