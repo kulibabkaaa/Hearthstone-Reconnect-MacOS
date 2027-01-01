@@ -104,7 +104,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "附上 HS Reconnect 的近期日志，以及炉石传说日志中与游戏连接有关的行，这样无需再向你要文件就能查明问题。游戏密钥、战网昵称和账号 ID 都会被隐去。"
+            "value" : "附上 HS Reconnect 的近期日志，炉石传说日志则只附上与游戏连接有关的行，这样无需再向你要文件就能查明问题。游戏密钥、战网昵称和账号 ID 都会被隐去。"
           }
         }
       }
@@ -410,7 +410,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "重连后，通过在炉石传说的加载日志中添加一行，让 HSTracker 的面板和“鲍勃之友”恢复。重连前记录的对手阵容无法恢复。"
+            "value" : "重连后，自动在炉石传说的加载日志中添加一行，恢复 HSTracker 的面板和“鲍勃之友”。重连前记录的对手阵容无法恢复。"
           }
         }
       }
@@ -914,7 +914,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "用于回复的邮箱"
+            "value" : "接收回复的邮箱"
           }
         }
       }
@@ -932,7 +932,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "用于回复的邮箱，必填"
+            "value" : "接收回复的邮箱，必填"
           }
         }
       }
@@ -1058,7 +1058,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "扩展授权已取消。请点击下方按钮，然后在 macOS 弹出的提示中允许。"
+            "value" : "扩展授权已取消。请点击下方按钮，然后按 macOS 的提示授权。"
           }
         }
       }
@@ -1238,7 +1238,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "HSTracker 自行处理了上次重连，未添加任何内容。"
+            "value" : "上次重连后，HSTracker 已自行恢复，无需写入日志。"
           }
         }
       }
@@ -1418,7 +1418,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "以前炉石传说重连后，HSTracker 会丢失当前对局。现在，它的面板和“鲍勃之友”很快就会恢复。"
+            "value" : "以前炉石传说重连后，HSTracker 会停止跟踪当前对局。现在，它的面板和“鲍勃之友”很快就会恢复。"
           }
         }
       }
@@ -1850,7 +1850,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "对局分数已就绪"
+            "value" : "玩家分数已就绪"
           }
         }
       }
@@ -2462,7 +2462,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "暂不支持该地区的分数"
+            "value" : "暂不支持该服务器的分数"
           }
         }
       }
@@ -2480,7 +2480,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "已准备好迎接下次重连。"
+            "value" : "已就绪，等待下次重连。"
           }
         }
       }
@@ -3038,7 +3038,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "重试设置"
+            "value" : "重试"
           }
         }
       }
@@ -3056,7 +3056,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "正在重试对局信息设置…"
+            "value" : "正在重新准备对局信息…"
           }
         }
       }
@@ -3836,7 +3836,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "在用 HSTracker？请打开它"
+            "value" : "在用 HSTracker？请打开此选项"
           }
         }
       }

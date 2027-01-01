@@ -365,5 +365,13 @@ if harnessArguments.contains(where: { $0.hasPrefix("--capture") || $0.hasPrefix(
   !harnessArguments.contains("--self-test"), !harnessArguments.contains("--fullscreen-test") {
   OutOfSight.turnOn(for: app)
 }
+// The app's own icon in the window header. macOS rounds an app's icon by itself; one set by hand is rounded here.
+if let icon = Bundle.main.image(forResource: "AppIcon") {
+  app.applicationIconImage = NSImage(size: NSSize(width: 256, height: 256), flipped: false) { rect in
+    NSBezierPath(roundedRect: rect, xRadius: rect.width * 0.2237, yRadius: rect.height * 0.2237).addClip()
+    icon.draw(in: rect)
+    return true
+  }
+}
 app.delegate = delegate
 app.run()
