@@ -10,7 +10,6 @@ import Foundation
 /// Everything here is pure: the app feeds it what the two log files hold and does what it answers.
 public enum TrackerRecovery {
   public static let trackerBundleIdentifier = "net.hearthsim.hstracker"
-  public static let trackerName = "HSTracker"
 }
 
 // MARK: - What Hearthstone has written since the reconnect
@@ -426,16 +425,16 @@ public enum TrackerRecoveryStatus: Equatable, Sendable {
   public var text: String? {
     switch self {
     case .off: nil
-    case .trackerNotRunning: "\(TrackerRecovery.trackerName) isn't running."
-    case .ready: "Ready for your next reconnect."
-    case .working: "Bringing \(TrackerRecovery.trackerName) back…"
+    case .trackerNotRunning: String(localized: "HSTracker isn't running.")
+    case .ready: String(localized: "Ready for your next reconnect.")
+    case .working: String(localized: "Bringing HSTracker back…")
     case .recovered(let seconds):
-      "Last reconnect: \(TrackerRecovery.trackerName) was back in \(Self.format(seconds)) s."
+      String(localized: "Last reconnect: HSTracker was back in \(Self.format(seconds)) s.")
     case .recoveredUnaided:
-      "\(TrackerRecovery.trackerName) handled the last reconnect itself. Nothing was added."
-    case .noResponse: "\(TrackerRecovery.trackerName) didn't respond after the last reconnect."
-    case .unverified: "Line added, but \(TrackerRecovery.trackerName) didn't confirm it."
-    case .writeFailed: "Couldn't write to Hearthstone's log."
+      String(localized: "HSTracker handled the last reconnect itself. Nothing was added.")
+    case .noResponse: String(localized: "HSTracker didn't respond after the last reconnect.")
+    case .unverified: String(localized: "Line added, but HSTracker didn't confirm it.")
+    case .writeFailed: String(localized: "Couldn't write to Hearthstone's log.")
     }
   }
 
@@ -459,7 +458,9 @@ public enum TrackerRecoveryStatus: Equatable, Sendable {
   }
 
   private static func format(_ seconds: TimeInterval) -> String {
-    guard seconds.isFinite else { return "0.0" }
-    return String(format: "%.1f", min(max(seconds, 0), 99.9))
+    let shown = seconds.isFinite ? min(max(seconds, 0), 99.9) : 0
+    // With the decimal sign of the language the app is shown in ("0,8" in Russian), whatever the Mac's region is.
+    let language = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
+    return String(format: "%.1f", locale: language, shown)
   }
 }

@@ -11,6 +11,7 @@ xcrun swiftc \
   -o "${build_dir}/LobbyConcurrencyTests" \
   "${project_dir}/Shared/AppCore/LobbyInfoCore.swift" \
   "${project_dir}/Shared/AppCore/LobbyReconnectCore.swift" \
+  "${project_dir}/Shared/AppCore/LobbyStatus.swift" \
   "${project_dir}/Shared/AppCore/ReconnectButtonCore.swift" \
   "${project_dir}/Shared/AppCore/ReconnectButtonVisibility.swift" \
   "${project_dir}/Shared/AppCore/ProcessLookupCache.swift" \

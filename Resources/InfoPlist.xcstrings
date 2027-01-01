@@ -1,0 +1,30 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSSystemExtensionUsageDescription" : {
+      "comment" : "macOS, extension approval: why the app installs a system extension.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HS Reconnect uses a local network extension to reconnect your current Battlegrounds game."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HS Reconnect использует локальное сетевое расширение, чтобы переподключать вас к текущему матчу на Полях сражений."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "HS Reconnect 使用本地网络扩展来重新连接你当前的酒馆战棋对局。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

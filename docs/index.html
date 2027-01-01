@@ -18,6 +18,10 @@
       rel="canonical"
       href="https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/"
     />
+    <link rel="alternate" hreflang="en" href="https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/zh/" />
+    <link rel="alternate" hreflang="ru" href="https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/ru/" />
+    <link rel="alternate" hreflang="x-default" href="https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/" />
     <link rel="icon" href="assets/app-icon.png" type="image/png" />
     <link
       rel="preload"
@@ -26,12 +30,15 @@
       type="font/ttf"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=2.1.0-1" />
+    <link rel="stylesheet" href="styles.css?v=2.2.1-languages" />
     <script src="site-config.js?v=2.2.2" defer></script>
-    <script src="site.js?v=2.1.0" defer></script>
+    <script src="site.js?v=2.2.1-languages" defer></script>
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="HS Reconnect" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:locale:alternate" content="ru_RU" />
     <meta
       property="og:title"
       content="HS Reconnect for Mac | Battlegrounds Reconnect & Lobby Ratings"
@@ -201,6 +208,11 @@
               >·</span
             >Apple silicon &amp; Intel
           </p>
+          <nav class="languages" aria-label="Language">
+            <a href="./" lang="en" hreflang="en" aria-current="page">English</a>
+            <a href="zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+            <a href="ru/" lang="ru" hreflang="ru">Русский</a>
+          </nav>
         </div>
         <div class="media-slot hero-media" data-media="overview">
           <video
@@ -235,7 +247,11 @@
             class="media-toggle"
             type="button"
             hidden
-            aria-label="Pause video"
+            data-play="Play"
+            data-pause="Pause"
+            data-play-label="Play overview video"
+            data-pause-label="Pause overview video"
+            aria-label="Pause overview video"
           >
             Pause
           </button>

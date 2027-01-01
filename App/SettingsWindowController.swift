@@ -28,12 +28,9 @@ private final class SettingsCardView: NSView {
 }
 
 final class SettingsWindowController: NSWindowController {
-  /// Also how What's New finds this switch.
-  static let trackerRecoveryAccessibilityLabel =
-    "Keep HSTracker working after a reconnect"
-  static let trackerRecoveryExplanation =
-    "Brings HSTracker's panels and Bob's Buddy back after a reconnect by adding one line to Hearthstone's "
-    + "loading log. Opponent boards from before the reconnect stay lost."
+  /// How What's New finds the "Keep HSTracker working" switch, whatever language its label is in.
+  static let trackerRecoverySwitchIdentifier =
+    NSUserInterfaceItemIdentifier("trackerRecoverySwitch")
   private let onReconnect: () -> Void
   private let onShortcutChanged: (UInt32, UInt32, String) -> Bool
   private let onShortcutRecordingChanged: (Bool) -> Void
@@ -71,16 +68,15 @@ final class SettingsWindowController: NSWindowController {
   private var resetLobbyFeedbackWorkItem: DispatchWorkItem?
   private var reconnectShortcutFeedbackWorkItem: DispatchWorkItem?
   private var lobbyShortcutFeedbackWorkItem: DispatchWorkItem?
-  private var reconnectStatusMessage = "Preparing the local proxy…"
-  private var reconnectStatusMessageIsError = false
-  private var lobbyStatusMessage = "Waiting for Hearthstone"
-  private var lobbyStatusCanRetry = false
+  /// What the two status lines say once any short shortcut feedback over them is gone.
+  private var reconnectStatus = MainWindowStatus.preparingProxy
+  private var lobbyStatus = LobbyStatus.waitingForHearthstone
 
   private let statusLabel = NSTextField(
-    wrappingLabelWithString: "Preparing the local proxy…"
+    wrappingLabelWithString: MainWindowStatus.preparingProxy.text
   )
   private let statusTitleLabel = NSTextField(
-    labelWithString: "Reconnect status"
+    labelWithString: String(localized: "Reconnect status")
   )
   private let settingsStatusLabel = NSTextField(
     wrappingLabelWithString: ""
@@ -92,27 +88,28 @@ final class SettingsWindowController: NSWindowController {
     action: nil
   )
   private let openWithHearthstoneCheckbox = NSButton(
-    checkboxWithTitle: "Open HS Reconnect with Hearthstone",
+    checkboxWithTitle: String(localized: "Open HS Reconnect with Hearthstone"),
     target: nil,
     action: nil
   )
   private let showInDockCheckbox = NSButton(
-    checkboxWithTitle: "Show HS Reconnect in Dock",
+    checkboxWithTitle: String(localized: "Show HS Reconnect in Dock"),
     target: nil,
     action: nil
   )
   private let reconnectButton = HoverButton(
-    title: "Reconnect Now",
+    title: String(localized: "Reconnect Now"),
     target: nil,
     action: nil
   )
+  /// Hidden, without a title, until `setReconnectSetupAction` has something to offer.
   private let systemExtensionSettingsButton = HoverButton(
-    title: "Open Login Items & Extensions",
+    title: "",
     target: nil,
     action: nil
   )
   private let uninstallButton = HoverButton(
-    title: "Uninstall HS Reconnect…",
+    title: String(localized: "Uninstall HS Reconnect…"),
     target: nil,
     action: nil
   )
@@ -137,30 +134,30 @@ final class SettingsWindowController: NSWindowController {
   )
   private let opacityLabel = NSTextField(labelWithString: "100%")
   private let lobbyStatusLabel = NSTextField(
-    wrappingLabelWithString: "Waiting for Hearthstone"
+    wrappingLabelWithString: LobbyStatus.waitingForHearthstone.text
   )
   private let resetLobbyButton = HoverButton(
-    title: "Reset Layout",
+    title: String(localized: "Reset Layout"),
     target: nil,
     action: nil
   )
   private let retryLobbySetupButton = HoverButton(
-    title: "Retry Setup",
+    title: String(localized: "Retry Setup"),
     target: nil,
     action: nil
   )
   private let checkForUpdatesButton = HoverButton(
-    title: "Check for Updates…",
+    title: String(localized: "Check for Updates…"),
     target: nil,
     action: nil
   )
   private let reportBugButton = HoverButton(
-    title: "Report a Bug…",
+    title: String(localized: "Report a Bug…"),
     target: nil,
     action: nil
   )
   private let automaticUpdateChecksCheckbox = NSButton(
-    checkboxWithTitle: "Automatically check for updates",
+    checkboxWithTitle: String(localized: "Automatically check for updates"),
     target: nil,
     action: nil
   )
@@ -253,10 +250,11 @@ final class SettingsWindowController: NSWindowController {
   }
 
   func refresh() {
-    shortcutButton.title =
+    shortcutButton.title = ShortcutDisplay.localized(
       UserDefaults.standard.string(
         forKey: DefaultsKey.hotkeyDisplay
       ) ?? AppConfiguration.defaultShortcutDisplay
+    )
     openWithHearthstoneCheckbox.state =
       UserDefaults.standard.bool(
         forKey: DefaultsKey.openWithHearthstone
@@ -277,10 +275,11 @@ final class SettingsWindowController: NSWindowController {
       UserDefaults.standard.bool(
         forKey: DefaultsKey.trackerRecoveryEnabled
       ) ? .on : .off
-    lobbyShortcutButton.title =
+    lobbyShortcutButton.title = ShortcutDisplay.localized(
       UserDefaults.standard.string(
         forKey: DefaultsKey.lobbyShortcutDisplay
       ) ?? AppConfiguration.defaultLobbyShortcutDisplay
+    )
     let opacity = UserDefaults.standard.double(
       forKey: DefaultsKey.lobbyOpacity
     )
@@ -291,15 +290,11 @@ final class SettingsWindowController: NSWindowController {
       automaticUpdateChecksEnabled() ? .on : .off
   }
 
-  func setStatus(
-    _ message: String,
-    isError: Bool = false
-  ) {
+  func setStatus(_ status: MainWindowStatus) {
     reconnectShortcutFeedbackWorkItem?.cancel()
     reconnectShortcutFeedbackWorkItem = nil
-    reconnectStatusMessage = message
-    reconnectStatusMessageIsError = isError
-    applyReconnectStatus(message, isError: isError)
+    reconnectStatus = status
+    applyReconnectStatus(status.text, isError: status.isError)
     scheduleMainWindowResize()
   }
 
@@ -320,15 +315,17 @@ final class SettingsWindowController: NSWindowController {
     )
   }
 
+  /// Changes the status only if it is still `expected`. Shortcut feedback showing over it stays until its own time
+  /// is up; the new status appears after it.
   func setStatus(
-    _ message: String,
-    ifCurrent expectedMessage: String
+    _ status: MainWindowStatus,
+    ifCurrent expected: MainWindowStatus
   ) {
-    if statusLabel.stringValue == expectedMessage {
-      setStatus(message)
-    } else if reconnectStatusMessage == expectedMessage {
-      reconnectStatusMessage = message
-      reconnectStatusMessageIsError = false
+    guard reconnectStatus == expected else { return }
+    if reconnectShortcutFeedbackWorkItem == nil {
+      setStatus(status)
+    } else {
+      reconnectStatus = status
     }
   }
 
@@ -338,15 +335,11 @@ final class SettingsWindowController: NSWindowController {
     updateStatusIndicator()
   }
 
-  func setLobbyStatus(
-    _ message: String,
-    canRetry: Bool = false
-  ) {
+  func setLobbyStatus(_ status: LobbyStatus) {
     lobbyShortcutFeedbackWorkItem?.cancel()
     lobbyShortcutFeedbackWorkItem = nil
-    lobbyStatusMessage = message
-    lobbyStatusCanRetry = canRetry
-    applyLobbyStatus(message, canRetry: canRetry)
+    lobbyStatus = status
+    applyLobbyStatus(status.text, canRetry: status.canRetry)
     scheduleMainWindowResize()
   }
 
@@ -394,23 +387,24 @@ final class SettingsWindowController: NSWindowController {
       title = ""
       accessibilityLabel = ""
     case .beginReconnectSetup:
-      title = "Set Up Reconnect"
-      accessibilityLabel = "Start reconnect extension and proxy approval"
+      title = String(localized: "Set Up Reconnect")
+      accessibilityLabel =
+        String(localized: "Start reconnect extension and proxy approval")
     case .openSystemExtensionSettings:
-      title = "Open Network Extension Settings"
+      title = String(localized: "Open Network Extension Settings")
       accessibilityLabel =
-        "Open Network Extensions to enable HS Reconnect"
+        String(localized: "Open Network Extensions to enable HS Reconnect")
     case .retrySystemExtensionApproval:
-      title = "Try Extension Approval Again"
+      title = String(localized: "Try Extension Approval Again")
       accessibilityLabel =
-        "Try reconnect extension approval again"
+        String(localized: "Try reconnect extension approval again")
     case .retryProxyConfiguration:
-      title = "Allow Proxy Configuration"
+      title = String(localized: "Allow Proxy Configuration")
       accessibilityLabel =
-        "Allow the reconnect proxy configuration"
+        String(localized: "Allow the reconnect proxy configuration")
     case .retryProxySetup:
-      title = "Try Again"
-      accessibilityLabel = "Try reconnect setup again"
+      title = String(localized: "Try Again")
+      accessibilityLabel = String(localized: "Try reconnect setup again")
     }
     systemExtensionSettingsButton.attributedTitle =
       NSAttributedString(
@@ -433,8 +427,8 @@ final class SettingsWindowController: NSWindowController {
   func setUninstalling(_ uninstalling: Bool) {
     uninstallButton.title =
       uninstalling
-      ? "Uninstalling…"
-      : "Uninstall HS Reconnect…"
+      ? String(localized: "Uninstalling…")
+      : String(localized: "Uninstall HS Reconnect…")
     uninstallButton.isEnabled = !uninstalling
     shortcutButton.isEnabled = !uninstalling
     openWithHearthstoneCheckbox.isEnabled = !uninstalling
@@ -456,18 +450,15 @@ final class SettingsWindowController: NSWindowController {
   private func configureControls() {
     shortcutButton.bezelStyle = .rounded
     shortcutButton.setAccessibilityLabel(
-      "Change reconnect shortcut"
+      String(localized: "Change reconnect shortcut")
     )
     shortcutButton.onRecordingStateChanged = {
       [weak self] isRecording in
       self?.onShortcutRecordingChanged(isRecording)
     }
     shortcutButton.onValidationMessage = {
-      [weak self] message in
-      self?.showTemporaryReconnectShortcutStatus(
-        message,
-        isError: message != "Shortcut change cancelled."
-      )
+      [weak self] feedback in
+      self?.showTemporaryReconnectShortcutStatus(feedback)
     }
     shortcutButton.onRecord = {
       [weak self] keyCode, modifiers, display in
@@ -479,9 +470,8 @@ final class SettingsWindowController: NSWindowController {
       )
       self.showTemporaryReconnectShortcutStatus(
         changed
-          ? "Shortcut changed to \(display)."
-          : "That shortcut is already in use. Choose another one.",
-        isError: !changed
+          ? .reconnectChanged(display: display)
+          : .alreadyInUse
       )
       return changed
     }
@@ -494,7 +484,7 @@ final class SettingsWindowController: NSWindowController {
     reconnectButton.bezelColor = .controlAccentColor
     reconnectButton.contentTintColor = .white
     reconnectButton.attributedTitle = NSAttributedString(
-      string: "Reconnect Now",
+      string: String(localized: "Reconnect Now"),
       attributes: [
         .foregroundColor: NSColor.white,
         .font: NSFont.systemFont(
@@ -503,7 +493,9 @@ final class SettingsWindowController: NSWindowController {
         ),
       ]
     )
-    reconnectButton.setAccessibilityLabel("Reconnect now")
+    reconnectButton.setAccessibilityLabel(
+      String(localized: "Reconnect now")
+    )
 
     systemExtensionSettingsButton.target = self
     systemExtensionSettingsButton.action =
@@ -511,36 +503,27 @@ final class SettingsWindowController: NSWindowController {
     systemExtensionSettingsButton.bezelStyle = .rounded
     systemExtensionSettingsButton.bezelColor = .controlAccentColor
     systemExtensionSettingsButton.contentTintColor = .white
-    systemExtensionSettingsButton.attributedTitle = NSAttributedString(
-      string: "Open Login Items & Extensions",
-      attributes: [
-        .foregroundColor: NSColor.white,
-        .font: NSFont.systemFont(
-          ofSize: NSFont.systemFontSize,
-          weight: .medium
-        ),
-      ]
-    )
     systemExtensionSettingsButton.isHidden = true
-    systemExtensionSettingsButton.setAccessibilityLabel(
-      "Open Login Items and Extensions settings"
-    )
 
     lobbySwitch.target = self
     lobbySwitch.action = #selector(lobbyEnabledChanged)
-    lobbySwitch.setAccessibilityLabel("Show lobby info")
+    lobbySwitch.setAccessibilityLabel(
+      String(localized: "Show lobby info")
+    )
     reconnectOverlaySwitch.target = self
     reconnectOverlaySwitch.action =
       #selector(reconnectOverlayEnabledChanged)
     reconnectOverlaySwitch.setAccessibilityLabel(
-      "Show Reconnect button over Hearthstone"
+      String(localized: "Show Reconnect button over Hearthstone")
     )
 
     trackerRecoverySwitch.target = self
     trackerRecoverySwitch.action =
       #selector(trackerRecoveryEnabledChanged)
+    trackerRecoverySwitch.identifier =
+      Self.trackerRecoverySwitchIdentifier
     trackerRecoverySwitch.setAccessibilityLabel(
-      Self.trackerRecoveryAccessibilityLabel
+      String(localized: "Keep HSTracker working after a reconnect")
     )
     trackerRecoveryStatusLabel.font = .systemFont(
       ofSize: NSFont.smallSystemFontSize
@@ -549,22 +532,23 @@ final class SettingsWindowController: NSWindowController {
     trackerRecoveryStatusLabel.isSelectable = false
     trackerRecoveryStatusLabel.isHidden = true
     trackerRecoveryStatusLabel.setAccessibilityLabel(
-      "HSTracker recovery status"
+      String(localized: "HSTracker recovery status")
     )
 
     lobbyShortcutButton.bezelStyle = .rounded
     lobbyShortcutButton.setAccessibilityLabel(
-      "Change overlay positioning shortcut"
+      String(localized: "Change overlay positioning shortcut")
     )
-    lobbyShortcutButton.toolTip =
+    lobbyShortcutButton.toolTip = String(localized:
       "Moves and resizes lobby info and the Reconnect button over Hearthstone."
+    )
     lobbyShortcutButton.onRecordingStateChanged = {
       [weak self] recording in
       self?.onShortcutRecordingChanged(recording)
     }
     lobbyShortcutButton.onValidationMessage = {
-      [weak self] message in
-      self?.showTemporaryLobbyShortcutStatus(message)
+      [weak self] feedback in
+      self?.showTemporaryLobbyLine(feedback.text)
     }
     lobbyShortcutButton.onRecord = {
       [weak self] key, modifiers, display in
@@ -574,24 +558,28 @@ final class SettingsWindowController: NSWindowController {
         modifiers,
         display
       )
-      self.showTemporaryLobbyShortcutStatus(
-        changed
-          ? "Position shortcut changed to \(display)."
-          : "That shortcut is already in use. Choose another one."
-      )
+      let feedback: ShortcutFeedback =
+        changed ? .positionChanged(display: display) : .alreadyInUse
+      self.showTemporaryLobbyLine(feedback.text)
       return changed
     }
 
     opacitySlider.target = self
     opacitySlider.action = #selector(opacityChanged)
-    opacitySlider.setAccessibilityLabel("Overlay opacity")
-    opacitySlider.toolTip =
+    opacitySlider.setAccessibilityLabel(
+      String(localized: "Overlay opacity")
+    )
+    opacitySlider.toolTip = String(localized:
       "Applies to lobby info and the Reconnect button over Hearthstone."
+    )
     resetLobbyButton.target = self
     resetLobbyButton.action = #selector(resetLobby)
-    resetLobbyButton.setAccessibilityLabel("Reset overlay layout")
-    resetLobbyButton.toolTip =
+    resetLobbyButton.setAccessibilityLabel(
+      String(localized: "Reset overlay layout")
+    )
+    resetLobbyButton.toolTip = String(localized:
       "Puts lobby info and the Reconnect button back in their default spots."
+    )
     retryLobbySetupButton.target = self
     retryLobbySetupButton.action =
       #selector(retryLobbySetup)
@@ -624,12 +612,12 @@ final class SettingsWindowController: NSWindowController {
     uninstallButton.contentTintColor = .systemRed
     uninstallButton.hasDestructiveAction = true
     uninstallButton.setAccessibilityLabel(
-      "Uninstall HS Reconnect"
+      String(localized: "Uninstall HS Reconnect")
     )
 
     statusIndicator.image = NSImage(
       systemSymbolName: "circle.fill",
-      accessibilityDescription: "Reconnect status"
+      accessibilityDescription: String(localized: "Reconnect status")
     )
     statusIndicator.symbolConfiguration =
       NSImage.SymbolConfiguration(
@@ -643,7 +631,9 @@ final class SettingsWindowController: NSWindowController {
 
     statusLabel.textColor = .secondaryLabelColor
     statusLabel.maximumNumberOfLines = 0
-    statusLabel.setAccessibilityLabel("Reconnect status")
+    statusLabel.setAccessibilityLabel(
+      String(localized: "Reconnect status")
+    )
     statusLabel.setContentCompressionResistancePriority(
       .defaultLow,
       for: .horizontal
@@ -654,7 +644,9 @@ final class SettingsWindowController: NSWindowController {
     )
     settingsStatusLabel.textColor = .secondaryLabelColor
     settingsStatusLabel.maximumNumberOfLines = 2
-    settingsStatusLabel.setAccessibilityLabel("Status")
+    settingsStatusLabel.setAccessibilityLabel(
+      String(localized: "Status")
+    )
     settingsStatusLabel.isHidden = true
 
     lobbyStatusLabel.textColor = .secondaryLabelColor
@@ -711,8 +703,9 @@ final class SettingsWindowController: NSWindowController {
       weight: .semibold
     )
     let subtitle = NSTextField(
-      labelWithString:
+      labelWithString: String(localized:
         "Command Center for Hearthstone Battlegrounds"
+      )
     )
     subtitle.textColor = .secondaryLabelColor
     subtitle.font = .systemFont(ofSize: 13)
@@ -747,7 +740,7 @@ final class SettingsWindowController: NSWindowController {
     let statusCard = makeCard(containing: statusTextStack)
 
     let reconnectTitle = makeLabel(
-      "Reconnect",
+      String(localized: "card.reconnect", defaultValue: "Reconnect"),
       size: 16,
       weight: .semibold
     )
@@ -760,15 +753,16 @@ final class SettingsWindowController: NSWindowController {
       spacing: 10
     )
     let reconnectDescription = NSTextField(
-      labelWithString:
+      labelWithString: String(localized:
         "Restart the current Battlegrounds connection."
+      )
     )
     reconnectDescription.textColor = .secondaryLabelColor
 
     // For people who run HSTracker next to the game: what the option does and what it can't, in the window
     // itself, because it writes to a file that isn't ours.
     let trackerRecoveryLabel = NSTextField(
-      labelWithString: "Keep \(TrackerRecovery.trackerName) working"
+      labelWithString: String(localized: "Keep HSTracker working")
     )
     let trackerRecoveryRow = makeHorizontalRow(
       [
@@ -779,7 +773,10 @@ final class SettingsWindowController: NSWindowController {
       spacing: 12
     )
     let trackerRecoveryDetail = NSTextField(
-      wrappingLabelWithString: Self.trackerRecoveryExplanation
+      wrappingLabelWithString: String(localized: """
+        Brings HSTracker's panels and Bob's Buddy back after a reconnect by adding one line to Hearthstone's \
+        loading log. Opponent boards from before the reconnect stay lost.
+        """)
     )
     trackerRecoveryDetail.font = .systemFont(
       ofSize: NSFont.smallSystemFontSize
@@ -814,11 +811,13 @@ final class SettingsWindowController: NSWindowController {
 
     // Everything that floats over Hearthstone: one switch per overlay, then the controls they share.
     let overlaysTitle = makeLabel(
-      "Overlays",
+      String(localized: "Overlays"),
       size: 16,
       weight: .semibold
     )
-    let lobbyLabel = NSTextField(labelWithString: "Lobby info")
+    let lobbyLabel = NSTextField(
+      labelWithString: String(localized: "Lobby info")
+    )
     let lobbyRow = makeHorizontalRow(
       [lobbyLabel, flexibleSpacer(), lobbySwitch],
       spacing: 12
@@ -830,7 +829,7 @@ final class SettingsWindowController: NSWindowController {
     // Indented so the status reads as part of the lobby info row above it.
     lobbyStatusRow.edgeInsets = NSEdgeInsets(top: 0, left: 12, bottom: 0, right: 0)
     let reconnectOverlayLabel = NSTextField(
-      labelWithString: "Reconnect button"
+      labelWithString: String(localized: "Reconnect button")
     )
     let reconnectOverlayRow = makeHorizontalRow(
       [
@@ -841,7 +840,7 @@ final class SettingsWindowController: NSWindowController {
       spacing: 12
     )
     let lobbyShortcutLabel = NSTextField(
-      labelWithString: "Position shortcut"
+      labelWithString: String(localized: "Position shortcut")
     )
     let lobbyShortcutRow = makeHorizontalRow(
       [
@@ -853,7 +852,7 @@ final class SettingsWindowController: NSWindowController {
     )
 
     let opacityText = NSTextField(
-      labelWithString: "Opacity"
+      labelWithString: String(localized: "Opacity")
     )
     opacitySlider.translatesAutoresizingMaskIntoConstraints =
       false
@@ -898,7 +897,7 @@ final class SettingsWindowController: NSWindowController {
     let lobbyCard = makeCard(containing: lobbyStack)
 
     let settingsButton = HoverButton(
-      title: "Settings…",
+      title: String(localized: "Settings…"),
       target: self,
       action: #selector(showSettings)
     )
@@ -907,7 +906,9 @@ final class SettingsWindowController: NSWindowController {
       accessibilityDescription: nil
     )
     settingsButton.imagePosition = .imageLeading
-    settingsButton.setAccessibilityLabel("Open settings")
+    settingsButton.setAccessibilityLabel(
+      String(localized: "Open settings")
+    )
     mainSettingsButton = settingsButton
     let footerRow = makeHorizontalRow(
       [
@@ -970,7 +971,7 @@ final class SettingsWindowController: NSWindowController {
     let page = NSView()
 
     let backButton = HoverButton(
-      title: "Back",
+      title: String(localized: "Back"),
       target: self,
       action: #selector(showMain)
     )
@@ -980,7 +981,9 @@ final class SettingsWindowController: NSWindowController {
     )
     backButton.imagePosition = .imageLeading
     backButton.bezelStyle = .rounded
-    backButton.setAccessibilityLabel("Back to main view")
+    backButton.setAccessibilityLabel(
+      String(localized: "Back to main view")
+    )
     settingsBackButton = backButton
 
     let headerRow = makeHorizontalRow(
@@ -989,7 +992,7 @@ final class SettingsWindowController: NSWindowController {
     )
 
     let generalTitle = makeLabel(
-      "General",
+      String(localized: "General"),
       size: 17,
       weight: .semibold
     )
@@ -1003,7 +1006,7 @@ final class SettingsWindowController: NSWindowController {
     let generalCard = makeCard(containing: generalContent)
 
     let updatesTitle = makeLabel(
-      "Updates",
+      String(localized: "Updates"),
       size: 17,
       weight: .semibold
     )
@@ -1018,14 +1021,14 @@ final class SettingsWindowController: NSWindowController {
     let updatesCard = makeCard(containing: updateActionRow)
 
     let uninstallTitle = makeLabel(
-      "Remove HS Reconnect",
+      String(localized: "Remove HS Reconnect"),
       size: 17,
       weight: .semibold
     )
     let uninstallDescription = NSTextField(
-      wrappingLabelWithString:
-        "Completely remove the app, reconnect extension, "
-          + "and saved settings. macOS may require a restart."
+      wrappingLabelWithString: String(localized: """
+        Completely remove the app, reconnect extension, and saved settings. macOS may require a restart.
+        """)
     )
     uninstallDescription.textColor = .secondaryLabelColor
     uninstallDescription.maximumNumberOfLines = 2
@@ -1045,7 +1048,7 @@ final class SettingsWindowController: NSWindowController {
         "CFBundleShortVersionString"
     ) as? String ?? "1.3.0"
     let versionLabel = NSTextField(
-      labelWithString: "HS Reconnect \(version)"
+      labelWithString: "\(AppConfiguration.appName) \(version)"
     )
     versionLabel.textColor = .tertiaryLabelColor
     versionLabel.alignment = .center
@@ -1222,41 +1225,40 @@ final class SettingsWindowController: NSWindowController {
   private func updateStatusIndicator() {
     switch reconnectSetupAction {
     case .beginReconnectSetup:
-      statusTitleLabel.stringValue = "Set up reconnect"
+      statusTitleLabel.stringValue = String(localized: "Set up reconnect")
       statusIndicator.contentTintColor = .systemOrange
     case .openSystemExtensionSettings:
-      statusTitleLabel.stringValue = "Enable the reconnect extension"
+      statusTitleLabel.stringValue = String(localized: "Enable the reconnect extension")
       statusIndicator.contentTintColor = .systemOrange
     case .retrySystemExtensionApproval:
-      statusTitleLabel.stringValue = "Approve the reconnect extension"
+      statusTitleLabel.stringValue = String(localized: "Approve the reconnect extension")
       statusIndicator.contentTintColor = .systemOrange
     case .retryProxyConfiguration:
-      statusTitleLabel.stringValue = "Allow proxy configuration"
+      statusTitleLabel.stringValue = String(localized: "Allow proxy configuration")
       statusIndicator.contentTintColor = .systemOrange
     case .retryProxySetup:
-      statusTitleLabel.stringValue = "Reconnect needs attention"
+      statusTitleLabel.stringValue = String(localized: "Reconnect needs attention")
       statusIndicator.contentTintColor = .systemRed
     case .none where statusIsError:
-      statusTitleLabel.stringValue = "Attention needed"
+      statusTitleLabel.stringValue = String(localized: "Attention needed")
       statusIndicator.contentTintColor = .systemRed
     case .none:
       statusTitleLabel.stringValue = reconnectIsEnabled
-        ? "Ready to reconnect"
-        : "Reconnect status"
+        ? String(localized: "Ready to reconnect")
+        : String(localized: "Reconnect status")
       statusIndicator.contentTintColor = reconnectIsEnabled
         ? .systemGreen
         : .systemOrange
     }
   }
 
-  private func setSettingsFeedback(
-    _ message: String,
-    isError: Bool = false
-  ) {
-    settingsStatusLabel.stringValue = message
+  /// Says it on the Settings page and on the main page behind it.
+  private func showSettingsFeedback(_ status: MainWindowStatus) {
+    setStatus(status)
+    settingsStatusLabel.stringValue = status.text
     settingsStatusLabel.textColor =
-      isError ? .systemRed : .secondaryLabelColor
-    settingsStatusLabel.toolTip = message
+      status.isError ? .systemRed : .secondaryLabelColor
+    settingsStatusLabel.toolTip = status.text
     settingsStatusLabel.isHidden = false
     NSAccessibility.post(
       element: settingsStatusLabel,
@@ -1316,7 +1318,7 @@ final class SettingsWindowController: NSWindowController {
     refresh()
     mainPageView.isHidden = true
     settingsPageView.isHidden = false
-    window?.title = "Settings"
+    window?.title = String(localized: "Settings")
     settingsStatusLabel.isHidden =
       settingsStatusLabel.stringValue.isEmpty
     window?.makeFirstResponder(settingsBackButton)
@@ -1362,17 +1364,11 @@ final class SettingsWindowController: NSWindowController {
       openWithHearthstoneCheckbox.state == .on
     switch onOpenWithHearthstoneChanged(enabled) {
     case .success:
-      let message =
-        enabled
-        ? "HS Reconnect will open with Hearthstone."
-        : "Automatic opening is off."
-      setStatus(message)
-      setSettingsFeedback(message)
+      showSettingsFeedback(
+        enabled ? .opensWithHearthstone : .automaticOpeningOff
+      )
     case .failure:
-      let message =
-        "Automatic opening couldn't be changed. Please try again."
-      setStatus(message, isError: true)
-      setSettingsFeedback(message, isError: true)
+      showSettingsFeedback(.automaticOpeningChangeFailed)
       refresh()
     }
   }
@@ -1383,17 +1379,11 @@ final class SettingsWindowController: NSWindowController {
       [weak self] succeeded in
       guard let self else { return }
       if succeeded {
-        let message =
-          enabled
-          ? "HS Reconnect is shown in the Dock."
-          : "HS Reconnect is hidden from the Dock. Use the menu bar icon to open it."
-        self.setStatus(message)
-        self.setSettingsFeedback(message)
+        self.showSettingsFeedback(
+          enabled ? .shownInDock : .hiddenFromDock
+        )
       } else {
-        let message =
-          "Dock visibility couldn't be changed. Please try again."
-        self.setStatus(message, isError: true)
-        self.setSettingsFeedback(message, isError: true)
+        self.showSettingsFeedback(.dockChangeFailed)
         self.refresh()
       }
     }
@@ -1432,11 +1422,13 @@ final class SettingsWindowController: NSWindowController {
     resetLobbyButton.disabledAlphaValue = 1
     resetLobbyButton.isInteractionAvailable = false
     transitionResetLobbyButton(
-      to: "Done!",
+      to: String(localized: "Done!"),
       color: .systemGreen,
       direction: .fromBottom
     )
-    resetLobbyButton.setAccessibilityLabel("Layout reset")
+    resetLobbyButton.setAccessibilityLabel(
+      String(localized: "Layout reset")
+    )
     NSAccessibility.post(
       element: resetLobbyButton,
       notification: .valueChanged
@@ -1445,12 +1437,12 @@ final class SettingsWindowController: NSWindowController {
     let workItem = DispatchWorkItem { [weak self] in
       guard let self else { return }
       self.transitionResetLobbyButton(
-        to: "Reset Layout",
+        to: String(localized: "Reset Layout"),
         color: .labelColor,
         direction: .fromTop
       )
       self.resetLobbyButton.setAccessibilityLabel(
-        "Reset overlay layout"
+        String(localized: "Reset overlay layout")
       )
       self.resetLobbyButton.isInteractionAvailable = true
       self.resetLobbyButton.disabledAlphaValue = 0.55
@@ -1462,20 +1454,19 @@ final class SettingsWindowController: NSWindowController {
     )
   }
 
+  /// Shows the feedback for a few seconds, then the status that was there. A new status cancels the work item, so it
+  /// only ever runs while its own feedback is still up.
   private func showTemporaryReconnectShortcutStatus(
-    _ message: String,
-    isError: Bool
+    _ feedback: ShortcutFeedback
   ) {
     reconnectShortcutFeedbackWorkItem?.cancel()
-    applyReconnectStatus(message, isError: isError)
+    applyReconnectStatus(feedback.text, isError: feedback.isError)
 
     let workItem = DispatchWorkItem { [weak self] in
-      guard let self, self.statusLabel.stringValue == message else {
-        return
-      }
+      guard let self else { return }
       self.applyReconnectStatus(
-        self.reconnectStatusMessage,
-        isError: self.reconnectStatusMessageIsError
+        self.reconnectStatus.text,
+        isError: self.reconnectStatus.isError
       )
       self.reconnectShortcutFeedbackWorkItem = nil
     }
@@ -1488,24 +1479,21 @@ final class SettingsWindowController: NSWindowController {
 
   /// A layout-mode message shown in the lobby card for a few seconds, then the lobby's own status returns.
   /// Used while lobby info is off, so it doesn't replace "Lobby info disabled" for good.
-  func showTemporaryOverlayStatus(_ message: String) {
-    showTemporaryLobbyShortcutStatus(message)
+  func showTemporaryOverlayStatus(_ status: LobbyStatus) {
+    showTemporaryLobbyLine(status.text)
     scheduleMainWindowResize()
   }
 
-  private func showTemporaryLobbyShortcutStatus(
-    _ message: String
-  ) {
+  /// Like `showTemporaryReconnectShortcutStatus`, on the lobby card's line.
+  private func showTemporaryLobbyLine(_ text: String) {
     lobbyShortcutFeedbackWorkItem?.cancel()
-    applyLobbyStatus(message, canRetry: false)
+    applyLobbyStatus(text, canRetry: false)
 
     let workItem = DispatchWorkItem { [weak self] in
-      guard let self, self.lobbyStatusLabel.stringValue == message else {
-        return
-      }
+      guard let self else { return }
       self.applyLobbyStatus(
-        self.lobbyStatusMessage,
-        canRetry: self.lobbyStatusCanRetry
+        self.lobbyStatus.text,
+        canRetry: self.lobbyStatus.canRetry
       )
       self.lobbyShortcutFeedbackWorkItem = nil
     }

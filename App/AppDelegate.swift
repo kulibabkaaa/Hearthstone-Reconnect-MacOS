@@ -87,7 +87,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
   private var isPreparingProxy = false
   private var shouldPrepareProxyWhenAvailable = false
   private var proxyConnectionStatus: NEVPNStatus = .invalid
-  private var systemExtensionActivationError: String?
+  private var systemExtensionActivationFailed = false
   private var systemExtensionRequiresReboot = false
   private var systemExtensionApprovalWasDenied = false
   private var proxyConfigurationPermissionWasDenied = false
@@ -147,10 +147,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
     buildMenuBar()
     buildWindow()
     autoLaunchController.onRepairLeftOptionOff = { [weak self] in
-      self?.windowController.setStatus(
-        "Automatic opening couldn't be set up. Try again in Settings.",
-        isError: true
-      )
+      self?.windowController.setStatus(.automaticOpeningSetupFailed)
       self?.windowController.refresh()
     }
     configureSystemExtensionStatusHandlers()
@@ -179,10 +176,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
         case .success:
           break
         case .failure:
-          windowController.setStatus(
-            "Automatic opening couldn't be set up. Try again in Settings.",
-            isError: true
-          )
+          windowController.setStatus(.automaticOpeningSetupFailed)
         }
         windowController.refresh()
       }
@@ -361,11 +355,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
     lobbyCoordinator.onMatchStateChanged = { [weak self] in self?.refreshReconnectButtonVisibility() }
     matchMonitor.onChange = { [weak self] in self?.refreshReconnectButtonVisibility() }
     lobbyCoordinator.onStatus = { [weak self] status in
-      self?.windowController.setLobbyStatus(
-        status,
-        canRetry: status == "Lobby access needs approval"
-          || status == "Lobby capture couldn't start"
-      )
+      self?.windowController.setLobbyStatus(status)
     }
     lobbyCoordinator.onLobbyDisplayed = { [weak self] in
       self?.analyticsController.signal(.lobbyDisplayed)
@@ -384,28 +374,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
     defaults.removeObject(forKey: DefaultsKey.lobbyAccessVerified)
   }
 
+  private static let menuActions = AppMenus.Actions(
+    reconnect: #selector(menuReconnect),
+    openWindow: #selector(menuOpenWindow),
+    checkForUpdates: #selector(checkForUpdates),
+    quit: #selector(menuQuit)
+  )
+
   private func buildMainMenu() {
-    let mainMenu = NSMenu()
-    let appMenuItem = NSMenuItem()
-    mainMenu.addItem(appMenuItem)
-    let appMenu = NSMenu()
-    appMenu.addItem(
-      NSMenuItem(
-        title: "Check for Updates…",
-        action: #selector(checkForUpdates),
-        keyEquivalent: ""
-      )
-    )
-    appMenu.addItem(.separator())
-    appMenu.addItem(
-      NSMenuItem(
-        title: "Quit \(AppConfiguration.appName)",
-        action: #selector(menuQuit),
-        keyEquivalent: "q"
-      )
-    )
-    appMenuItem.submenu = appMenu
-    NSApp.mainMenu = mainMenu
+    NSApp.mainMenu = AppMenus.makeMainMenu(Self.menuActions)
   }
 
   private func buildMenuBar() {
@@ -423,35 +400,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
     }
     statusItem.button?.toolTip = AppConfiguration.appName
 
-    let menu = NSMenu()
-    reconnectMenuItem = NSMenuItem(
-      title: "Reconnect",
-      action: #selector(menuReconnect),
-      keyEquivalent: ""
-    )
-    menu.addItem(reconnectMenuItem)
-    menu.addItem(
-      NSMenuItem(
-        title: "Open Window",
-        action: #selector(menuOpenWindow),
-        keyEquivalent: ""
-      )
-    )
-    menu.addItem(
-      NSMenuItem(
-        title: "Check for Updates…",
-        action: #selector(checkForUpdates),
-        keyEquivalent: ""
-      )
-    )
-    menu.addItem(.separator())
-    menu.addItem(
-      NSMenuItem(
-        title: "Quit",
-        action: #selector(menuQuit),
-        keyEquivalent: "q"
-      )
-    )
+    let (menu, reconnectItem) = AppMenus.makeMenuBarMenu(Self.menuActions)
+    reconnectMenuItem = reconnectItem
     statusItem.menu = menu
   }
 
@@ -494,8 +444,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
     }
   }
 
+  /// Found by Sparkle's own identifiers, because it translates the window's and the button's titles. Checked with
+  /// Sparkle 2.10.0; check again when its version changes.
   private func hideSparkleSkipButton() {
-    for window in NSApp.windows where window.title == "Software Update" {
+    for window in NSApp.windows where window.identifier?.rawValue == "SUUpdateAlert" {
       guard let contentView = window.contentView else { continue }
       _ = hideSparkleSkipButton(in: contentView)
     }
@@ -504,8 +456,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
   @discardableResult
   private func hideSparkleSkipButton(in view: NSView) -> Bool {
     if let button = view as? NSButton,
-       button.identifier?.rawValue == "SPUUserUpdateChoiceSkip"
-         || button.title == "Skip This Version"
+       button.cell?.accessibilityIdentifier() == "SPUUserUpdateChoiceSkip"
+         || button.action == NSSelectorFromString("skipThisVersion:")
     {
       button.isHidden = true
       return true
@@ -578,15 +530,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
       self.recomputeProxyReadiness()
       if status != .connected {
         if wasReady {
-          self.windowController.setStatus(
-            "Checking the reconnect extension…"
-          )
+          self.windowController.setStatus(.reconnect(.checkingExtension))
         }
         self.refreshSystemExtensionState()
       } else if !wasReady && self.isProxyReady {
-        self.windowController.setStatus(
-          "Ready. Start a Battlegrounds game."
-        )
+        self.windowController.setStatus(.ready)
       }
     }
     systemExtensionController.onApprovalRequired = {
@@ -595,9 +543,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
     }
     systemExtensionController.onDeactivationApprovalRequired = {
       [weak self] in
-      self?.windowController.setStatus(
-        "Approve removing HS Reconnect in System Settings, then return here."
-      )
+      self?.windowController.setStatus(.uninstallNeedsApproval)
     }
   }
 
@@ -608,11 +554,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
 
   private func showSystemExtensionEnablementHelp() {
     isAwaitingSystemExtensionApproval = true
-    windowController.setStatus(
-      "Reconnect is off. Open Network Extension Settings and turn on "
-        + "HS Reconnect. If the list opens instead, choose By Category, "
-        + "then Network Extensions."
-    )
+    windowController.setStatus(.extensionOff)
     windowController.setReconnectSetupAction(
       .openSystemExtensionSettings
     )
@@ -646,7 +588,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
         self.hasSavedProxyConfiguration = exists
         self.shouldPrepareProxyWhenAvailable = exists
       case .failure(let error):
-        NSLog("Could not inspect saved proxy configuration: %@", error as NSError)
+        NSLog("Could not inspect saved proxy configuration: %@", ErrorLogText.describe(error))
         self.hasSavedProxyConfiguration = false
         self.shouldPrepareProxyWhenAvailable = false
       }
@@ -659,7 +601,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
       !systemExtensionController.isOperationPending
     else { return }
     windowController.setReconnectSetupAction(.none)
-    windowController.setStatus("Getting ready…")
+    windowController.setStatus(.gettingReady)
     openExtensionSettingsAfterSetup =
       lastSystemExtensionState?.isEnabled != true
     if lastSystemExtensionState?.isEnabled == true {
@@ -671,7 +613,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
 
   private func prepareProxy() {
     isProxyReady = false
-    systemExtensionActivationError = nil
+    systemExtensionActivationFailed = false
     if systemExtensionApprovalWasDenied {
       shouldPrepareProxyWhenAvailable = false
       showSystemExtensionApprovalRetry()
@@ -680,16 +622,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
       return
     }
     shouldPrepareProxyWhenAvailable = true
-    windowController.setStatus(
-      "Getting ready…"
-    )
+    windowController.setStatus(.gettingReady)
     systemExtensionController.activate { [weak self] result in
       guard let self else { return }
       guard !self.isUninstalling else { return }
       switch result {
       case .failure(let error):
         self.openExtensionSettingsAfterSetup = false
-        NSLog("System extension activation failed: %@", error as NSError)
+        NSLog("System extension activation failed: %@", ErrorLogText.describe(error))
         if Self.isSystemExtensionApprovalDenial(error) {
           self.systemExtensionApprovalWasDenied = true
           UserDefaults.standard.set(
@@ -701,15 +641,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
           self.updateReconnectAvailability()
           return
         }
-        self.systemExtensionActivationError =
-          "macOS couldn’t activate the reconnect extension. "
-          + "Reinstall the latest verified installer. "
-          + "If this continues, report a bug."
+        self.systemExtensionActivationFailed = true
         if !Bundle.main.bundleURL.path.hasPrefix("/Applications/") {
-          self.windowController.setStatus(
-            "Move HS Reconnect to Applications, then open it again.",
-            isError: true
-          )
+          self.windowController.setStatus(.notInApplications)
           self.windowController
             .setReconnectSetupAction(.none)
         } else {
@@ -722,10 +656,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
         self.isProxyReady = false
         self.windowController
           .setReconnectSetupAction(.none)
-        self.windowController.setStatus(
-          "Restart your Mac to finish updating the reconnect extension.",
-          isError: true
-        )
+        self.windowController.setStatus(.restartToFinishUpdate)
         self.updateReconnectAvailability()
       case .success(.activated):
         self.openExtensionSettingsAfterSetup = false
@@ -771,12 +702,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
         )
         self.recomputeProxyReadiness()
         if self.isProxyReady {
-          self.windowController.setStatus(
-            "Ready. Start a Battlegrounds game."
-          )
+          self.windowController.setStatus(.ready)
         }
       case .failure(let error):
-        NSLog("Reconnect preparation failed: %@", error as NSError)
+        NSLog("Reconnect preparation failed: %@", ErrorLogText.describe(error))
         let nsError = error as NSError
         DiagnosticLog.error(
           .reconnectTarget, "proxySetup=failed domain=\(nsError.domain) code=\(nsError.code)")
@@ -796,10 +725,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
           self.windowController.setReconnectSetupAction(
             .retryProxySetup
           )
-          self.windowController.setStatus(
-            "Reconnect setup didn't finish. Click below to try again.",
-            isError: true
-          )
+          self.windowController.setStatus(.setupUnfinished)
         }
       }
       self.updateReconnectAvailability()
@@ -916,7 +842,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
       if status == .missingGame {
         showTemporaryMissingGameStatus()
       } else {
-        windowController.setStatus(status.text, isError: status.isError)
+        windowController.setStatus(.reconnect(status))
       }
     }
     if effects.refreshesExtensionState { refreshSystemExtensionState() }
@@ -1010,15 +936,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
       reconnectButtonEnabled: isReconnectButtonEnabled
     )
     guard !blocks.isEmpty else {
-      showLayoutStatus("Enable an overlay to position it", lobbyEnabled: false)
+      showLayoutStatus(.enableOverlayToPosition, lobbyEnabled: false)
       return
     }
     guard let frame = windowTracker.frame(includeOffscreen: true) else {
       if blocks.contains(.lobby) { lobbyCoordinator.closeOverlayForMissingGame() }
-      showLayoutStatus(
-        "Open Hearthstone to position the overlay",
-        lobbyEnabled: blocks.contains(.lobby)
-      )
+      showLayoutStatus(.openHearthstoneToPosition, lobbyEnabled: blocks.contains(.lobby))
       return
     }
     if blocks.contains(.lobby) { lobbyCoordinator.prepareForLayout(gameFrame: frame) }
@@ -1028,11 +951,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
 
   /// With lobby info on, layout messages replace the lobby status as they always did. With it off, they show
   /// briefly and "Lobby info disabled" comes back.
-  private func showLayoutStatus(_ message: String, lobbyEnabled: Bool) {
+  private func showLayoutStatus(_ status: LobbyStatus, lobbyEnabled: Bool) {
     if lobbyEnabled {
-      windowController.setLobbyStatus(message)
+      windowController.setLobbyStatus(status)
     } else {
-      windowController.showTemporaryOverlayStatus(message)
+      windowController.showTemporaryOverlayStatus(status)
     }
   }
 
@@ -1050,19 +973,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
   }
 
   private func showTemporaryMissingGameStatus() {
-    let message = ReconnectStatusMessage.missingGame.text
     transientStatusResetWorkItem?.cancel()
-    windowController.setStatus(message, isError: true)
+    windowController.setStatus(.reconnect(.missingGame))
 
     let reset = DispatchWorkItem { [weak self] in
       guard let self,
         self.isProxyReady,
         !self.isReconnectRunning
       else { return }
-      self.windowController.setStatus(
-        "Ready. Start a Battlegrounds game.",
-        ifCurrent: message
-      )
+      self.windowController.setStatus(.ready, ifCurrent: .reconnect(.missingGame))
     }
     transientStatusResetWorkItem = reset
     DispatchQueue.main.asyncAfter(
@@ -1108,7 +1027,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
       case .failure(let error):
         NSLog(
           "System extension state check failed: %@",
-          error as NSError
+          ErrorLogText.describe(error)
         )
         guard
           case .markUnavailable(let isNewStreak) =
@@ -1131,10 +1050,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
         }
         self.recomputeProxyReadiness()
         if !self.isProxyReady {
-          self.windowController.setStatus(
-            "Reconnect status couldn't be checked. If this keeps happening, restart your Mac.",
-            isError: true
-          )
+          self.windowController.setStatus(.stateCheckFailed)
         }
         self.updateReconnectAvailability()
       }
@@ -1169,13 +1085,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
         updateReconnectAvailability()
         return
       }
-      if let activationError = systemExtensionActivationError,
-        !state.isAwaitingUserApproval
-      {
+      if systemExtensionActivationFailed, !state.isAwaitingUserApproval {
         isProxyReady = false
         shouldPrepareProxyWhenAvailable = false
         windowController.setReconnectSetupAction(.none)
-        windowController.setStatus(activationError, isError: true)
+        windowController.setStatus(.activationFailed)
         updateReconnectAvailability()
         return
       }
@@ -1198,7 +1112,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
       return
     }
 
-    systemExtensionActivationError = nil
+    systemExtensionActivationFailed = false
     clearSystemExtensionApprovalDenial()
     systemExtensionRequiresReboot = false
     isAwaitingSystemExtensionApproval = false
@@ -1221,19 +1135,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
       return
     }
     if setupAction == .retryProxySetup {
-      windowController.setStatus(
-        "Reconnect setup didn't finish. Click below to try again.",
-        isError: true
-      )
+      windowController.setStatus(.setupUnfinished)
       recomputeProxyReadiness()
       return
     }
     let wasReady = isProxyReady
     recomputeProxyReadiness()
     if !wasReady && isProxyReady {
-      windowController.setStatus(
-        "Ready. Start a Battlegrounds game."
-      )
+      windowController.setStatus(.ready)
     }
     if wasEnabled != true {
       shouldPrepareProxyWhenAvailable = true
@@ -1248,7 +1157,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
       guard !systemExtensionController.isOperationPending,
         !isPreparingProxy
       else { return }
-      windowController.setStatus("Getting ready…")
+      windowController.setStatus(.gettingReady)
       finishPreparingProxy(allowRecreateConfiguration: false)
     }
   }
@@ -1273,10 +1182,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
   private func showReconnectSetupHelp() {
     windowController.setReconnectSetupAction(.beginReconnectSetup)
     windowController.setStatus(
-      lastSystemExtensionState?.isEnabled == true
-        ? "Reconnect needs proxy approval. Choose Set Up Reconnect to continue."
-        : "Reconnect needs approval for its network extension and proxy. "
-          + "Choose Set Up Reconnect to begin."
+      lastSystemExtensionState?.isEnabled == true ? .proxyNeedsApproval : .setupNeeded
     )
   }
 
@@ -1295,7 +1201,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
       forKey: DefaultsKey.proxyConfigurationPermissionWasDenied
     )
     windowController.setReconnectSetupAction(.none)
-    windowController.setStatus("Getting ready…")
+    windowController.setStatus(.gettingReady)
     finishPreparingProxy()
   }
 
@@ -1304,18 +1210,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
     windowController.setReconnectSetupAction(
       .retrySystemExtensionApproval
     )
-    windowController.setStatus(
-      "Extension approval was cancelled. Click below, then approve the macOS prompt."
-    )
+    windowController.setStatus(.extensionApprovalCancelled)
   }
 
   private func showProxyConfigurationRetry() {
     windowController.setReconnectSetupAction(
       .retryProxyConfiguration
     )
-    windowController.setStatus(
-      "Proxy permission was denied. Click below, then choose Allow."
-    )
+    windowController.setStatus(.proxyPermissionDenied)
   }
 
   private func clearSystemExtensionApprovalDenial() {
@@ -1357,10 +1259,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
       keyCode: shortcut.keyCode,
       modifiers: shortcut.modifiers
     ) != noErr {
-      windowController?.setStatus(
-        "That shortcut is already in use. Choose another one.",
-        isError: true
-      )
+      windowController?.setStatus(.shortcutInUse)
     }
     updateLayoutHotKeyRegistration()
   }
@@ -1394,10 +1293,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
     }
   }
 
-  private static let layoutHotKeyConflictMessage = "Position shortcut is already in use. Choose another one."
-
   private func showLayoutHotKeyConflict() {
-    showLayoutStatus(Self.layoutHotKeyConflictMessage, lobbyEnabled: lobbyCoordinator.enabled)
+    showLayoutStatus(.positionShortcutInUse, lobbyEnabled: lobbyCoordinator.enabled)
   }
 
   private func setShortcutRecordingActive(_ recording: Bool) {
@@ -1556,7 +1453,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
     if layoutHotKeyConflicts.isConflicting, !isRecordingShortcut, !isUninstalling {
       updateLayoutHotKeyRegistration(userInitiated: false)
       if layoutHotKeyConflicts.isConflicting {
-        windowController.showTemporaryOverlayStatus(Self.layoutHotKeyConflictMessage)
+        windowController.showTemporaryOverlayStatus(.positionShortcutInUse)
       }
     }
   }
@@ -1570,18 +1467,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
   private func confirmUninstall() {
     guard !isUninstalling else { return }
 
-    let alert = NSAlert()
-    alert.alertStyle = .warning
-    alert.messageText = "Uninstall HS Reconnect?"
-    alert.informativeText =
-      "This removes the app, reconnect extension, settings, "
-        + "and Desktop shortcut. To reinstall or update, run the installer "
-        + "instead. macOS may require a restart after full removal."
-    alert.addButton(withTitle: "Uninstall")
-    alert.addButton(withTitle: "Cancel")
-    alert.buttons.first?.hasDestructiveAction = true
-
-    guard alert.runModal() == .alertFirstButtonReturn else {
+    guard AppMenus.makeUninstallAlert().runModal() == .alertFirstButtonReturn else {
       return
     }
 
@@ -1592,9 +1478,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
     lobbyCoordinator.stop()
     stopReconnectButton()
     windowController.setUninstalling(true)
-    windowController.setStatus(
-      "Preparing to uninstall HS Reconnect…"
-    )
+    windowController.setStatus(.preparingUninstall)
     updateReconnectAvailability()
 
     let configuration = NSWorkspace.OpenConfiguration()
@@ -1625,10 +1509,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
         self.startReconnectButton()
         self.renderReconnectButton()
         self.windowController.setUninstalling(false)
-        self.windowController.setStatus(
-          "HS Reconnect couldn't begin uninstalling. Please try again.",
-          isError: true
-        )
+        self.windowController.setStatus(.uninstallStartFailed)
         self.updateReconnectAvailability()
       }
     }
@@ -1645,7 +1526,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
       )
     isProxyReady = false
     windowController.setUninstalling(true)
-    windowController.setStatus("Uninstalling HS Reconnect…")
+    windowController.setStatus(.uninstalling)
     updateReconnectAvailability()
     waitForOriginalProcessToExit(processIdentifier)
   }
@@ -1709,10 +1590,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
         }
         self.restoreAutoLaunchAfterFailedUninstall = false
         self.windowController.setUninstalling(false)
-        self.windowController.setStatus(
-          self.uninstallFailureMessage(error),
-          isError: true
-        )
+        self.windowController.setStatus(self.uninstallFailureStatus(error))
         self.updateReconnectAvailability()
         if shouldRestoreRuntime {
           self.startCooldownTimerIfNeeded()
@@ -1733,14 +1611,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
     )
   }
 
-  private func uninstallFailureMessage(_ error: Error) -> String {
+  private func uninstallFailureStatus(_ error: Error) -> MainWindowStatus {
     if let error = error as? AppUninstallerError,
       case .notInstalledInApplications = error
     {
-      return
-        "Open the installed copy from Applications, then try again."
+      return .uninstallNeedsInstalledCopy
     }
-    return "HS Reconnect couldn't be uninstalled. Please try again."
+    return .uninstallFailed
   }
 
   @objc private func menuReconnect() {

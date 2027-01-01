@@ -180,7 +180,7 @@ private final class BugReportAttachmentPreview: NSView {
     layer?.backgroundColor =
       NSColor.textBackgroundColor.withAlphaComponent(0.5).cgColor
     toolTip = attachment.name
-    setAccessibilityLabel("Attached image: \(attachment.name)")
+    setAccessibilityLabel(String(localized: "Attached image: \(attachment.name)"))
 
     let imageView = NSImageView(image: attachment.preview)
     imageView.imageScaling = .scaleProportionallyUpOrDown
@@ -206,8 +206,8 @@ private final class BugReportAttachmentPreview: NSView {
     )
     removeButton.bezelStyle = .circular
     removeButton.contentTintColor = .systemRed
-    removeButton.toolTip = "Remove \(attachment.name)"
-    removeButton.setAccessibilityLabel("Remove \(attachment.name)")
+    removeButton.toolTip = String(localized: "Remove \(attachment.name)")
+    removeButton.setAccessibilityLabel(String(localized: "Remove \(attachment.name)"))
 
     for view in [imageView, nameLabel, removeButton] {
       view.translatesAutoresizingMaskIntoConstraints = false
@@ -262,7 +262,7 @@ private final class BugReportDescriptionTextView: NSTextView {
   }
 
   override func paste(_ sender: Any?) {
-    if attachImages(from: .general, fallbackName: "Pasted Image") {
+    if attachImages(from: .general, fallbackName: String(localized: "Pasted Image")) {
       return
     }
     super.paste(sender)
@@ -279,7 +279,7 @@ private final class BugReportDescriptionTextView: NSTextView {
     }
     switch key {
     case "v":
-      if !attachImages(from: .general, fallbackName: "Pasted Image") {
+      if !attachImages(from: .general, fallbackName: String(localized: "Pasted Image")) {
         super.paste(nil)
       }
       return true
@@ -333,7 +333,7 @@ private final class BugReportDescriptionTextView: NSTextView {
     defer { isShowingImageDropTarget = false }
     return attachImages(
       from: sender.draggingPasteboard,
-      fallbackName: "Dropped Image"
+      fallbackName: String(localized: "Dropped Image")
     )
   }
 
@@ -354,7 +354,7 @@ private final class BugReportDescriptionTextView: NSTextView {
     targetPath.setLineDash([7, 5], count: 2, phase: 0)
     targetPath.stroke()
 
-    let message = "Drop images here" as NSString
+    let message = String(localized: "Drop images here") as NSString
     let attributes: [NSAttributedString.Key: Any] = [
       .font: NSFont.systemFont(ofSize: 14, weight: .semibold),
       .foregroundColor: NSColor.white,
@@ -399,7 +399,7 @@ private final class BugReportDescriptionTextView: NSTextView {
   }
 
   private func containsImages(_ pasteboard: NSPasteboard) -> Bool {
-    !imageInputs(from: pasteboard, fallbackName: "Image").isEmpty
+    !imageInputs(from: pasteboard, fallbackName: "").isEmpty
   }
 
   private func imageInputs(
@@ -457,33 +457,33 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
     labelWithString: "0 / \(BugReportContent.maximumDescriptionLength)"
   )
   private let emptyAttachmentLabel = NSTextField(
-    labelWithString: "No images selected"
+    labelWithString: String(localized: "No images selected")
   )
   private let attachmentPreviewStack = NSStackView()
   private let attachmentPreviewScrollView = NSScrollView()
   private let chooseImageButton = HoverButton(
-    title: "Add Images…",
+    title: String(localized: "Add Images…"),
     target: nil,
     action: nil
   )
   private let submitButton = HoverButton(
-    title: "Submit",
+    title: String(localized: "Submit Report"),
     target: nil,
     action: nil
   )
   private let cancelButton = HoverButton(
-    title: "Cancel",
+    title: String(localized: "Cancel"),
     target: nil,
     action: nil
   )
-  private let statusLabel = NSTextField(labelWithString: "")
+  private let statusLabel = NSTextField(wrappingLabelWithString: "")
   /// Spins next to "Sending report…" from the moment Submit is pressed until the send finishes.
   private let sendingIndicator = NSProgressIndicator()
   private let diagnosticsProvider: (@MainActor () async -> String)?
   private let diagnosticsSwitch = NSSwitch()
   private let diagnosticsSizeLabel = NSTextField(labelWithString: "")
   private let diagnosticsPreviewButton = HoverButton(
-    title: "Show What's Included…",
+    title: String(localized: "Show What's Included…"),
     target: nil,
     action: nil
   )
@@ -522,7 +522,7 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
       backing: .buffered,
       defer: false
     )
-    window.title = "Report a Bug"
+    window.title = String(localized: "Report a Bug")
     window.center()
     window.isReleasedWhenClosed = false
     super.init(window: window)
@@ -561,7 +561,7 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
       appIcon.heightAnchor.constraint(equalToConstant: 42),
     ])
 
-    let title = NSTextField(labelWithString: "Report a Bug")
+    let title = NSTextField(labelWithString: String(localized: "Report a Bug"))
     title.font = .systemFont(ofSize: 21, weight: .semibold)
 
     let header = NSStackView(views: [appIcon, title])
@@ -570,7 +570,7 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
     header.spacing = 12
 
     let descriptionTitle = NSTextField(
-      labelWithString: "What happened?"
+      labelWithString: String(localized: "What happened?")
     )
     descriptionTitle.font = .systemFont(
       ofSize: 16,
@@ -578,8 +578,9 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
     )
 
     let explanation = NSTextField(
-      wrappingLabelWithString:
+      wrappingLabelWithString: String(localized:
         "Describe what went wrong and what you expected instead."
+      )
     )
     explanation.textColor = .secondaryLabelColor
     explanation.maximumNumberOfLines = 2
@@ -590,7 +591,7 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
     descriptionTextView.isAutomaticDashSubstitutionEnabled = false
     descriptionTextView.delegate = self
     descriptionTextView.textContainerInset = NSSize(width: 8, height: 8)
-    descriptionTextView.setAccessibilityLabel("Bug description")
+    descriptionTextView.setAccessibilityLabel(String(localized: "Bug description"))
     descriptionTextView.canAcceptImages = { [weak self] in
       guard let self else { return false }
       return !self.isSubmitting
@@ -616,7 +617,7 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
       .isActive = true
 
     let minimumLengthLabel = NSTextField(
-      labelWithString: "Minimum \(BugReportContent.minimumDescriptionLength) characters"
+      labelWithString: String(localized: "Minimum \(BugReportContent.minimumDescriptionLength) characters")
     )
     minimumLengthLabel.font = .systemFont(ofSize: 11)
     minimumLengthLabel.textColor = .secondaryLabelColor
@@ -656,9 +657,9 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
       containing: descriptionStack
     )
 
-    let emailTitle = NSTextField(labelWithString: "Email for reply")
+    let emailTitle = NSTextField(labelWithString: String(localized: "Email for reply"))
     emailTitle.font = .systemFont(ofSize: 16, weight: .semibold)
-    let emailRequiredLabel = NSTextField(labelWithString: "Required")
+    let emailRequiredLabel = NSTextField(labelWithString: String(localized: "Required"))
     emailRequiredLabel.font = .systemFont(ofSize: 11, weight: .medium)
     emailRequiredLabel.textColor = .tertiaryLabelColor
     let emailHeader = NSStackView(views: [emailTitle, emailRequiredLabel])
@@ -667,7 +668,7 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
     emailHeader.spacing = 8
 
     replyEmailField.placeholderString = "you@example.com"
-    replyEmailField.setAccessibilityLabel("Email for reply, required")
+    replyEmailField.setAccessibilityLabel(String(localized: "Email for reply, required"))
     replyEmailField.delegate = self
     replyEmailField.heightAnchor.constraint(equalToConstant: 28)
       .isActive = true
@@ -713,13 +714,13 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
     attachmentPreviewScrollView.isHidden = true
 
     let attachmentTitle = NSTextField(
-      labelWithString: "Images"
+      labelWithString: String(localized: "Images")
     )
     attachmentTitle.font = .systemFont(
       ofSize: 16,
       weight: .semibold
     )
-    let optionalLabel = NSTextField(labelWithString: "Optional")
+    let optionalLabel = NSTextField(labelWithString: String(localized: "Optional"))
     optionalLabel.font = .systemFont(ofSize: 11, weight: .medium)
     optionalLabel.textColor = .tertiaryLabelColor
     let titleSpacer = NSView()
@@ -766,15 +767,21 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
     let privacyText = NSTextField(
       wrappingLabelWithString:
         diagnosticsProvider == nil
-          ? "Sends your description, email, app/macOS versions, and any images you add. Never include passwords or account details."
-          : "Sends your description, email, app/macOS versions, any images you add, and diagnostic logs if switched on. Never include passwords or account details."
+          ? String(localized: """
+            Sends your description, email, app/macOS versions, and any images you add. Never include passwords or \
+            account details.
+            """)
+          : String(localized: """
+            Sends your description, email, app/macOS versions, any images you add, and diagnostic logs if switched \
+            on. Never include passwords or account details.
+            """)
     )
     privacyText.textColor = .secondaryLabelColor
     privacyText.maximumNumberOfLines = 3
     let privacyIcon = NSImageView(
       image: NSImage(
         systemSymbolName: "lock.shield.fill",
-        accessibilityDescription: "Privacy"
+        accessibilityDescription: String(localized: "Privacy")
       ) ?? NSImage()
     )
     privacyIcon.contentTintColor = .systemGreen
@@ -790,15 +797,18 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
     privacyRow.spacing = 9
 
     statusLabel.textColor = .secondaryLabelColor
-    statusLabel.maximumNumberOfLines = 2
-    statusLabel.setAccessibilityLabel("Bug report status")
+    statusLabel.isSelectable = false
+    statusLabel.maximumNumberOfLines = 0
+    // Long messages wrap beside the buttons instead of widening the window.
+    statusLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+    statusLabel.setAccessibilityLabel(String(localized: "Bug report status"))
 
     sendingIndicator.style = .spinning
     sendingIndicator.controlSize = .small
     sendingIndicator.isIndeterminate = true
     sendingIndicator.isDisplayedWhenStopped = false
     sendingIndicator.isHidden = true
-    sendingIndicator.setAccessibilityLabel("Sending report")
+    sendingIndicator.setAccessibilityLabel(String(localized: "Sending report"))
 
     cancelButton.target = self
     cancelButton.action = #selector(cancel)
@@ -809,7 +819,7 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
     submitButton.keyEquivalent = "\r"
     submitButton.bezelStyle = .rounded
     submitButton.disabledAlphaValue = 1
-    updateSubmitButtonTitle("Submit Report")
+    updateSubmitButtonTitle(String(localized: "Submit Report"))
     updateSubmitButtonState()
 
     let buttonSpacer = NSView()
@@ -893,16 +903,16 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
   }
 
   private func makeDiagnosticsCard() -> NSView {
-    let title = NSTextField(labelWithString: "Include diagnostic logs")
+    let title = NSTextField(labelWithString: String(localized: "Include diagnostic logs"))
     title.font = .systemFont(ofSize: 16, weight: .semibold)
-    let recommendedLabel = NSTextField(labelWithString: "Recommended")
+    let recommendedLabel = NSTextField(labelWithString: String(localized: "Recommended"))
     recommendedLabel.font = .systemFont(ofSize: 11, weight: .medium)
     recommendedLabel.textColor = .tertiaryLabelColor
 
     diagnosticsSwitch.state = .on
     diagnosticsSwitch.target = self
     diagnosticsSwitch.action = #selector(diagnosticsSwitchChanged)
-    diagnosticsSwitch.setAccessibilityLabel("Include diagnostic logs")
+    diagnosticsSwitch.setAccessibilityLabel(String(localized: "Include diagnostic logs"))
 
     let titleSpacer = NSView()
     titleSpacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
@@ -914,8 +924,10 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
     headerRow.spacing = 8
 
     let explanation = NSTextField(
-      wrappingLabelWithString:
-        "Adds HS Reconnect's recent log and only the game-connection lines from Hearthstone's logs, so the problem can be found without asking you for files. Game keys, BattleTags and account IDs are blanked."
+      wrappingLabelWithString: String(localized: """
+        Adds HS Reconnect's recent log and only the game-connection lines from Hearthstone's logs, so the problem \
+        can be found without asking you for files. Game keys, BattleTags and account IDs are blanked.
+        """)
     )
     explanation.font = .systemFont(ofSize: 11)
     explanation.textColor = .secondaryLabelColor
@@ -932,7 +944,7 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
     diagnosticsSizeLabel.font = .systemFont(ofSize: 11)
     diagnosticsSizeLabel.textColor = .secondaryLabelColor
     diagnosticsSizeLabel.alignment = .right
-    diagnosticsSizeLabel.setAccessibilityLabel("Diagnostic logs status")
+    diagnosticsSizeLabel.setAccessibilityLabel(String(localized: "Diagnostic logs status"))
     let footerSpacer = NSView()
     footerSpacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
     let footerRow = NSStackView(
@@ -989,7 +1001,7 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
   private func updateDiagnosticsLabel() {
     guard diagnosticsProvider != nil else { return }
     guard includesDiagnostics else {
-      diagnosticsSizeLabel.stringValue = "Not included"
+      diagnosticsSizeLabel.stringValue = String(localized: "Not included")
       return
     }
     let generation = diagnosticsGeneration
@@ -997,12 +1009,12 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
       diagnosticsSizeLabel.stringValue = ""
       return
     }
-    diagnosticsSizeLabel.stringValue = "Collecting…"
+    diagnosticsSizeLabel.stringValue = String(localized: "Collecting…")
     Task { @MainActor [weak self] in
       let text = await task.value
       guard let self, generation == self.diagnosticsGeneration, self.includesDiagnostics else { return }
       self.diagnosticsSizeLabel.stringValue =
-        "\(BugReportDiagnostics.byteCountDescription(text)) text file"
+        String(localized: "\(BugReportDiagnostics.byteCountDescription(text)) text file")
     }
   }
 
@@ -1040,14 +1052,20 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
       backing: .buffered,
       defer: false
     )
-    sheet.title = "What's Included"
+    sheet.title = String(localized: "What's Included")
 
-    let title = NSTextField(labelWithString: "What's included")
+    let title = NSTextField(labelWithString: String(localized: "What's included"))
     title.font = .systemFont(ofSize: 16, weight: .semibold)
     let explanation = NSTextField(
       wrappingLabelWithString: includesDiagnostics
-        ? "This exact text is attached to your report as \(BugReportDiagnostics.attachmentFilename) (\(BugReportDiagnostics.byteCountDescription(text)))."
-        : "The switch is off, so this is not attached. Turn it on to attach this exact text (\(BugReportDiagnostics.byteCountDescription(text)))."
+        ? String(localized: """
+          This exact text is attached to your report as \(BugReportDiagnostics.attachmentFilename) \
+          (\(BugReportDiagnostics.byteCountDescription(text))).
+          """)
+        : String(localized: """
+          The switch is off, so this is not attached. Turn it on to attach this exact text \
+          (\(BugReportDiagnostics.byteCountDescription(text))).
+          """)
     )
     explanation.font = .systemFont(ofSize: 12)
     explanation.textColor = .secondaryLabelColor
@@ -1064,11 +1082,11 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
       textView.isRichText = false
       textView.font = .monospacedSystemFont(ofSize: 11, weight: .regular)
       textView.textContainerInset = NSSize(width: 6, height: 6)
-      textView.setAccessibilityLabel("Diagnostic logs that will be sent")
+      textView.setAccessibilityLabel(String(localized: "Diagnostic logs that will be sent"))
     }
 
     let doneButton = HoverButton(
-      title: "Done",
+      title: String(localized: "Done"),
       target: self,
       action: #selector(closeDiagnosticsPreview)
     )
@@ -1116,7 +1134,7 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
     let icon = NSImageView(
       image: NSImage(
         systemSymbolName: "checkmark.circle.fill",
-        accessibilityDescription: "Report sent"
+        accessibilityDescription: String(localized: "Report sent")
       ) ?? NSImage()
     )
     icon.contentTintColor = .systemGreen
@@ -1128,26 +1146,26 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
     ])
 
     let title = NSTextField(
-      labelWithString: "Report sent. Thank you!"
+      labelWithString: String(localized: "Report sent. Thank you!")
     )
     title.font = .systemFont(ofSize: 22, weight: .semibold)
     title.alignment = .center
 
     let closeButton = HoverButton(
-      title: "Close",
+      title: String(localized: "Close"),
       target: self,
       action: #selector(cancel)
     )
     closeButton.keyEquivalent = "\u{1b}"
 
     let anotherReportButton = HoverButton(
-      title: "Send Another Report",
+      title: String(localized: "Send Another Report"),
       target: self,
       action: #selector(sendAnotherReport)
     )
     anotherReportButton.bezelColor = .systemBlue
     anotherReportButton.attributedTitle = NSAttributedString(
-      string: "Send Another Report",
+      string: String(localized: "Send Another Report"),
       attributes: [
         .foregroundColor: NSColor.white,
         .font: NSFont.systemFont(
@@ -1238,15 +1256,15 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
     if email.isEmpty || BugReportContent.isValidReplyEmail(email) {
       statusLabel.stringValue = ""
     } else {
-      showError("Enter a valid email address.")
+      showError(String(localized: "Enter a valid email address."))
     }
     updateSubmitButtonState()
   }
 
   @objc private func chooseImage() {
     let panel = NSOpenPanel()
-    panel.title = "Choose Images"
-    panel.prompt = "Choose"
+    panel.title = String(localized: "Choose Images")
+    panel.prompt = String(localized: "Choose")
     panel.allowsMultipleSelection = true
     panel.canChooseDirectories = false
     panel.allowedContentTypes = [.image]
@@ -1275,7 +1293,7 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
       attachments.count + inputs.count
         <= BugReportContent.maximumImageCount
     else {
-      showError("You can attach up to 5 images.")
+      showError(String(localized: "You can attach up to 5 images."))
       return
     }
 
@@ -1296,9 +1314,9 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
       for attachment in newAttachments {
         try? FileManager.default.removeItem(at: attachment.url)
       }
-      showError(
+      showError(String(localized:
         "The image could not be attached. Choose a supported image no larger than 25 MB."
-      )
+      ))
     }
   }
 
@@ -1385,8 +1403,8 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
     chooseImageButton.isEnabled =
       !isSubmitting && count < BugReportContent.maximumImageCount
     chooseImageButton.toolTip = count == BugReportContent.maximumImageCount
-      ? "Maximum of 5 images attached"
-      : "Attach images"
+      ? String(localized: "Maximum of 5 images attached")
+      : String(localized: "Attach images")
   }
 
   private func resizeWindow(showingPreviews: Bool) {
@@ -1420,8 +1438,8 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
     updateAttachmentControls()
     statusLabel.textColor = .secondaryLabelColor
     statusLabel.stringValue = attachments.isEmpty
-      ? "Image removed."
-      : "Image removed — \(attachments.count) remaining."
+      ? String(localized: "Image removed.")
+      : String(localized: "Image removed — \(attachments.count) remaining.")
     NSAccessibility.post(
       element: statusLabel,
       notification: .valueChanged
@@ -1431,8 +1449,8 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
   private func showAttachmentFeedback() {
     statusLabel.textColor = .systemGreen
     statusLabel.stringValue = attachments.count == 1
-      ? "Image attached."
-      : "\(attachments.count) images attached."
+      ? String(localized: "Image attached.")
+      : String(localized: "\(attachments.count) images attached.")
     NSAccessibility.post(
       element: statusLabel,
       notification: .valueChanged
@@ -1451,7 +1469,7 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
         buildNumber: bundle.object(
           forInfoDictionaryKey: "CFBundleVersion"
         ) as? String ?? "Unknown",
-        macOSVersion: ProcessInfo.processInfo.operatingSystemVersionString
+        macOSVersion: MacOSVersionText.current
       )
       setSubmitting(true)
       submissionTask = Task { [weak self] in
@@ -1474,15 +1492,15 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
           guard !Task.isCancelled else { return }
           await MainActor.run {
             self.setSubmitting(false)
-            self.showError("Bug reporting is not configured yet.")
+            self.showError(String(localized: "Bug reporting is not configured yet."))
           }
         } catch {
           guard !Task.isCancelled else { return }
           await MainActor.run {
             self.setSubmitting(false)
-            self.showError(
+            self.showError(String(localized:
               "The report could not be sent. Check your connection and try again."
-            )
+            ))
           }
         }
       }
@@ -1491,15 +1509,15 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
     } catch BugReportValidationError.descriptionTooShort {
       showDescriptionTooShortError()
     } catch BugReportValidationError.descriptionTooLong {
-      showError(
-        "Keep the description under \(BugReportContent.maximumDescriptionLength) characters."
-      )
+      // As text, so 4000 isn't written "4,000" here and "4000" in the counter above.
+      let limit = String(BugReportContent.maximumDescriptionLength)
+      showError(String(localized: "Keep the description under \(limit) characters."))
     } catch BugReportValidationError.missingReplyEmail {
-      showError("Enter your email so we can reply.")
+      showError(String(localized: "Enter your email so we can reply."))
     } catch BugReportValidationError.invalidReplyEmail {
-      showError("Enter a valid email address.")
+      showError(String(localized: "Enter a valid email address."))
     } catch {
-      showError("The report could not be prepared. Please try again.")
+      showError(String(localized: "The report could not be prepared. Please try again."))
     }
   }
 
@@ -1551,23 +1569,40 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
       sendingIndicator.stopAnimation(nil)
     }
     statusLabel.textColor = .secondaryLabelColor
-    statusLabel.stringValue = submitting ? "Sending report…" : ""
+    statusLabel.stringValue = submitting ? String(localized: "Sending report…") : ""
     updateSubmitButtonTitle(
-      submitting ? "Sending…" : "Submit Report"
+      submitting ? String(localized: "Sending…") : String(localized: "Submit Report")
     )
     if submitting {
       NSAccessibility.post(
         element: statusLabel,
         notification: .announcementRequested,
-        userInfo: [.announcement: "Sending report", .priority: NSAccessibilityPriorityLevel.high.rawValue]
+        userInfo: [
+          .announcement: String(localized: "Sending report"),
+          .priority: NSAccessibilityPriorityLevel.high.rawValue,
+        ]
       )
     }
   }
 
 #if DEBUG
-  /// UI harness only: shows the sending state without sending anything.
-  func showSendingStateForPreview() {
-    setSubmitting(true)
+  /// UI harness only: states that otherwise need a real report, real images or a failure. Nothing is sent.
+  enum Preview {
+    case images([URL])
+    case error(String)
+    case sending
+    case sent
+  }
+
+  func showPreview(_ preview: Preview) {
+    switch preview {
+    case .images(let urls): selectImages(at: urls)
+    case .error(let message): showError(message)
+    case .sending: setSubmitting(true)
+    case .sent:
+      setSubmitting(false)
+      showSuccessState()
+    }
   }
 #endif
 
@@ -1606,9 +1641,9 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
   }
 
   private func showDescriptionTooShortError() {
-    showError(
+    showError(String(localized:
       "Enter at least \(BugReportContent.minimumDescriptionLength) characters."
-    )
+    ))
   }
 
   private func updateSubmitButtonState() {
@@ -1633,7 +1668,7 @@ final class BugReportWindowController: NSWindowController, NSTextViewDelegate, N
     submitButton.bezelColor = submitIsPrimary ? .systemBlue : .systemGray
     cancelButton.bezelColor = submitIsPrimary ? nil : .systemBlue
     cancelButton.attributedTitle = NSAttributedString(
-      string: "Cancel",
+      string: String(localized: "Cancel"),
       attributes: [
         .foregroundColor:
           submitIsPrimary ? NSColor.labelColor : NSColor.white,

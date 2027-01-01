@@ -117,14 +117,29 @@ public struct ReconnectButtonModel: Equatable, Sendable {
   }
 
   public static func appearance(for phase: ReconnectButtonPhase) -> ReconnectButtonAppearance {
+    let title = title(for: phase)
+    return switch phase {
+    case .ready: ReconnectButtonAppearance(title: title, tone: .normal, isClickable: true, spinsIcon: false)
+    case .unavailable: ReconnectButtonAppearance(title: title, tone: .dimmed, isClickable: false, spinsIcon: false)
+    case .reconnecting: ReconnectButtonAppearance(title: title, tone: .normal, isClickable: false, spinsIcon: true)
+    case .succeeded: ReconnectButtonAppearance(title: title, tone: .success, isClickable: false, spinsIcon: false)
+    case .noGameFound: ReconnectButtonAppearance(title: title, tone: .warning, isClickable: true, spinsIcon: false)
+    case .failed: ReconnectButtonAppearance(title: title, tone: .error, isClickable: true, spinsIcon: false)
+    case .cooldown: ReconnectButtonAppearance(title: title, tone: .dimmed, isClickable: false, spinsIcon: false)
+    }
+  }
+
+  /// The button has room for about ten letters, so its words have keys of their own: a translation can be shorter
+  /// here than the same English words elsewhere.
+  private static func title(for phase: ReconnectButtonPhase) -> String {
     switch phase {
-    case .ready: ReconnectButtonAppearance(title: "Reconnect", tone: .normal, isClickable: true, spinsIcon: false)
-    case .unavailable: ReconnectButtonAppearance(title: "Not ready", tone: .dimmed, isClickable: false, spinsIcon: false)
-    case .reconnecting: ReconnectButtonAppearance(title: "Reconnecting…", tone: .normal, isClickable: false, spinsIcon: true)
-    case .succeeded: ReconnectButtonAppearance(title: "Reconnected", tone: .success, isClickable: false, spinsIcon: false)
-    case .noGameFound: ReconnectButtonAppearance(title: "No game found", tone: .warning, isClickable: true, spinsIcon: false)
-    case .failed: ReconnectButtonAppearance(title: "Try again", tone: .error, isClickable: true, spinsIcon: false)
-    case .cooldown(let seconds): ReconnectButtonAppearance(title: "Wait \(seconds)s…", tone: .dimmed, isClickable: false, spinsIcon: false)
+    case .ready: String(localized: "overlayButton.ready", defaultValue: "Reconnect")
+    case .unavailable: String(localized: "overlayButton.unavailable", defaultValue: "Not ready")
+    case .reconnecting: String(localized: "overlayButton.reconnecting", defaultValue: "Reconnecting…")
+    case .succeeded: String(localized: "overlayButton.succeeded", defaultValue: "Reconnected")
+    case .noGameFound: String(localized: "overlayButton.noGameFound", defaultValue: "No game found")
+    case .failed: String(localized: "overlayButton.failed", defaultValue: "Try again")
+    case .cooldown(let seconds): String(localized: "overlayButton.cooldown", defaultValue: "Wait \(seconds)s…")
     }
   }
 }

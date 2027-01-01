@@ -42,7 +42,7 @@ enum BugReportDiagnosticsCollector {
       let input = BugReportDiagnosticsInput(
         appVersion: appVersion,
         buildNumber: buildNumber,
-        macOSVersion: ProcessInfo.processInfo.operatingSystemVersionString,
+        macOSVersion: MacOSVersionText.current,
         architecture: architecture,
         extensionState: status.extensionState,
         proxyState: status.proxyState,

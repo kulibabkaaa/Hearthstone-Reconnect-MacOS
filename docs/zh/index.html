@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HS Reconnect for Mac：炉石传说酒馆战棋一键重连（拔线）与对手分数</title>
+    <meta
+      name="description"
+      content="HS Reconnect 是一款免费的 Mac App：用快捷键一键重连（拔线）炉石传说酒馆战棋，并显示单人对局中玩家的公开分数、排名和预估平均分。"
+    />
+    <meta
+      name="google-site-verification"
+      content="8z1elsLAVRPXaMeKHieP73QIsLSUKKptPkEFViuY-so"
+    />
+    <meta name="theme-color" content="#0b1018" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link
+      rel="canonical"
+      href="https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/zh/"
+    />
+    <link rel="alternate" hreflang="en" href="https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/zh/" />
+    <link rel="alternate" hreflang="ru" href="https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/ru/" />
+    <link rel="alternate" hreflang="x-default" href="https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/" />
+    <link rel="icon" href="../assets/app-icon.png" type="image/png" />
+    <link
+      rel="preload"
+      href="../assets/fonts/inter-semibold.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../styles.css?v=2.2.1-languages" />
+    <script src="../site-config.js?v=2.2.2" defer></script>
+    <script src="../site.js?v=2.2.1-languages" defer></script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HS Reconnect" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta
+      property="og:title"
+      content="HS Reconnect for Mac：炉石传说酒馆战棋一键重连（拔线）与对手分数"
+    />
+    <meta
+      property="og:description"
+      content="在 Mac 上用快捷键一键重连（拔线）炉石传说酒馆战棋，并查看单人对局中玩家的公开分数、排名和预估平均分。"
+    />
+    <meta
+      property="og:url"
+      content="https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/zh/"
+    />
+    <meta
+      property="og:image"
+      content="https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/assets/app-icon.png"
+    />
+    <meta property="og:image:alt" content="HS Reconnect 图标" />
+    <meta name="twitter:card" content="summary" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "HS Reconnect",
+            "alternateName": "Hearthstone Reconnect Tool for Mac",
+            "url": "https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/",
+            "@id": "https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/#website"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "HS Reconnect",
+            "alternateName": "Hearthstone Reconnect Tool for Mac",
+            "description": "用于炉石传说酒馆战棋重连的 Mac App，并显示单人对局中玩家的公开分数、排名和预估平均分。",
+            "url": "https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/",
+            "softwareVersion": "2.2.2",
+            "downloadUrl": "https://github.com/kulibabkaaa/Hearthstone-Reconnect-MacOS/releases/download/v2.2.2/HS-Reconnect-2.2.2.dmg",
+            "operatingSystem": "macOS 13 or later",
+            "applicationCategory": "UtilitiesApplication",
+            "license": "https://github.com/kulibabkaaa/Hearthstone-Reconnect-MacOS/blob/main/LICENSE",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "@id": "https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/#app",
+            "mainEntityOfPage": {
+              "@id": "https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/zh/#webpage"
+            },
+            "image": "https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/assets/app-icon.png"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/zh/#webpage",
+            "url": "https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/zh/",
+            "name": "HS Reconnect for Mac：炉石传说酒馆战棋一键重连（拔线）与对手分数",
+            "description": "在 Mac 上用快捷键一键重连（拔线）炉石传说酒馆战棋，并查看单人对局中玩家的公开分数、排名和预估平均分。",
+            "isPartOf": {
+              "@id": "https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/#website"
+            },
+            "mainEntity": {
+              "@id": "https://kulibabkaaa.github.io/Hearthstone-Reconnect-MacOS/#app"
+            },
+            "inLanguage": "zh-Hans"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="HS Reconnect 首页"
+          ><img src="../assets/app-icon.png" width="28" height="28" alt="" /><span
+            >HS Reconnect</span
+          ></a
+        >
+        <nav aria-label="主导航">
+          <a href="#features">功能</a><a href="#faq">常见问题</a
+          ><a href="mailto:hsreconnect@gmail.com">联系我们</a>
+        </nav>
+        <div class="header-actions">
+          <a
+            class="kofi-button"
+            href="https://ko-fi.com/kulibabka"
+            target="_blank"
+            rel="noopener"
+            aria-label="在 Ko-fi 上支持 HS Reconnect（在新标签页中打开）"
+            ><svg
+              viewBox="0 0 24 24"
+              class="icon"
+              width="20"
+              height="20"
+              aria-hidden="true"
+            >
+              <path
+                class="kofi-steam"
+                d="M8 4.5q-1.6-1.6 0-3.2M12 4.5q-1.6-1.6 0-3.2"
+              />
+              <path
+                d="M2.5 7.5h14v6.5a5.5 5.5 0 0 1-5.5 5.5H8a5.5 5.5 0 0 1-5.5-5.5z"
+                fill="currentColor"
+              />
+              <path
+                d="M16.5 9.5h1.7a3 3 0 0 1 0 6h-2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path
+                class="kofi-heart"
+                d="M9.5 16.8l-2.9-2.8a1.8 1.8 0 0 1 2.9-2.1 1.8 1.8 0 0 1 2.9 2.1z"
+              /></svg
+            ><span>赞助</span></a
+          >
+          <a
+            class="github-button"
+            href="https://github.com/kulibabkaaa/Hearthstone-Reconnect-MacOS"
+            target="_blank"
+            rel="noopener"
+            aria-label="在 GitHub 上为 HS Reconnect 加星（在新标签页中打开）"
+            ><svg
+              viewBox="0 0 24 24"
+              class="icon"
+              width="20"
+              height="20"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1 1.58 2.06 3.3 1.18.1-.73.4-1.23.72-1.51-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.7 10.7 0 0 1 5.62 0c2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.08v2.86c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"
+              /></svg
+            ><span>GitHub <span class="star-count">(13)</span></span></a
+          >
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">跳过战斗，看清对手。</h1>
+          <p class="hero-summary">
+            HS Reconnect 是一款免费的 Mac App，专为炉石传说酒馆战棋打造。<br class="desktop-break" />用快捷键一键重连（拔线），并在悬浮窗中查看单人对局的玩家分数。
+          </p>
+          <a
+            class="download-button"
+            data-download
+            href="https://github.com/kulibabkaaa/Hearthstone-Reconnect-MacOS/releases/download/v2.2.2/HS-Reconnect-2.2.2.dmg"
+            ><svg
+              class="icon apple-icon"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M16.6 12.9c0-2 1.6-3 1.7-3.1-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.7-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.7 1.1 8.9.7 1 1.5 2.1 2.6 2 1 0 1.4-.6 2.7-.6s1.7.6 2.8.6 1.8-1 2.5-2c.8-1.2 1.1-2.3 1.2-2.4-.1 0-2.3-.9-2.3-4.1h.4ZM14.6 6.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1.1 2.9 1.1.1 2.2-.5 2.9-1.3Z"
+              /></svg
+            ><span>下载 Mac 版</span></a
+          >
+          <p class="compatibility">
+            <span data-release-label>v2.2.2</span
+            ><span aria-hidden="true">·</span>macOS 13+<span aria-hidden="true"
+              >·</span
+            >Apple 芯片和 Intel
+          </p>
+          <nav class="languages" aria-label="语言">
+            <a href="../" lang="en" hreflang="en">English</a>
+            <a href="./" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a>
+            <a href="../ru/" lang="ru" hreflang="ru">Русский</a>
+          </nav>
+        </div>
+        <div class="media-slot hero-media" data-media="overview">
+          <video
+            hidden
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="../assets/videos/hs-reconnect-overview.jpg"
+            aria-label="HS Reconnect 功能演示"
+          ></video>
+          <div class="media-fallback">
+            <div class="overview-poster">
+              <img
+                src="../assets/app-icon.png"
+                width="96"
+                height="96"
+                alt=""
+              /><strong>HS Reconnect</strong
+              ><span>重连，看清对手，继续游戏。</span>
+              <div class="poster-shortcuts">
+                <span>⌘ ⇧ W <small>重连</small></span
+                ><span>⌘ ⇧ L <small>布局模式</small></span>
+              </div>
+            </div>
+            <span class="video-caption"
+              >重连，看清对手，继续游戏。</span
+            >
+          </div>
+          <button
+            class="media-toggle"
+            type="button"
+            hidden
+            data-play="播放" data-pause="暂停" data-play-label="播放演示视频" data-pause-label="暂停演示视频" aria-label="暂停演示视频" > 暂停
+          </button>
+        </div>
+      </section>
+      <div class="community">
+        <span>免费使用，向所有人开放。</span
+        ><a href="https://github.com/kulibabkaaa/Hearthstone-Reconnect-MacOS"
+          ><svg
+            viewBox="0 0 24 24"
+            class="icon"
+            width="20"
+            height="20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1 1.58 2.06 3.3 1.18.1-.73.4-1.23.72-1.51-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.7 10.7 0 0 1 5.62 0c2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.08v2.86c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"
+            />
+          </svg>
+          源代码公开 <span aria-hidden="true">↗</span></a
+        >
+      </div>
+      <section
+        class="features section-width"
+        id="features"
+        aria-label="HS Reconnect 功能"
+      >
+        <div class="feature-stack">
+          <article class="feature-card" id="feature-reconnect">
+            <div class="media-slot feature-media">
+              <img
+                class="feature-still"
+                src="../assets/reconnect-still.jpg"
+                width="1088"
+                height="612"
+                loading="lazy"
+                decoding="async"
+                alt="炉石传说提示你已重新连接到对局。"
+              />
+            </div>
+            <div class="feature-copy">
+              <h2>一键触发<br />重连</h2>
+              <p>
+                按下快捷键，或点击游戏画面上的重连按钮，即可让当前的酒馆战棋对局重连。无需退出炉石传说，也不用断开 Wi-Fi。
+              </p>
+              <p class="feature-note">
+                触发约需 0.17 秒，重新进入对局需要更长时间。
+              </p>
+            </div>
+          </article>
+          <article class="feature-card feature-reverse" id="feature-lobby">
+            <div class="feature-copy">
+              <h2>看清<br />本局对手</h2>
+              <p>
+                查看对手的公开分数、他们在当前服务器排行榜上的排名，以及本局的预估平均分。
+              </p>
+              <p class="feature-note">
+                支持欧服、美服和亚服的酒馆战棋单人模式，仅显示已公开的分数和排名。暂不支持国服的分数和排名。
+              </p>
+            </div>
+            <div class="media-slot feature-media">
+              <img
+                class="feature-still"
+                src="../assets/lobby-still.jpg"
+                width="1000"
+                height="562"
+                loading="lazy"
+                decoding="async"
+                alt="HS Reconnect 对局信息悬浮窗，显示玩家、公开分数、排名和预估平均分。"
+              />
+            </div>
+          </article>
+          <article class="feature-card" id="feature-layout">
+            <div class="media-slot feature-media">
+              <img
+                class="feature-still"
+                src="../assets/layout-still.jpg"
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+                alt="布局模式下，可在炉石传说画面上移动对局信息悬浮窗。"
+              />
+            </div>
+            <div class="feature-copy">
+              <h2>布局模式</h2>
+              <p>
+                按 <kbd>⌘ ⇧ L</kbd> 调整对局信息和重连按钮的位置。拖动、缩放，再按 Enter 保存你顺手的布局。
+              </p>
+              <p class="feature-note">
+                可在 App 中调整不透明度。游戏时，对局信息悬浮窗不会挡住你的点击。
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section
+        class="statistics section-width"
+        aria-label="HS Reconnect 数据"
+      >
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-value" data-stat="downloads" data-number="500+">
+              <span class="number-readable">500+</span>
+            </div>
+            <p>次下载</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" data-stat="reconnects" data-number="15,000+"> <span class="number-readable">15,000+</span>
+            </div>
+            <p>次成功重连</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" data-stat="trigger-time" data-number="0.17"> <span class="number-readable">0.17</span>
+            </div>
+            <p>秒触发</p>
+          </div>
+        </div>
+        <p class="stats-note">
+          数据已取整。0.17 秒是触发重连的中位时间，不包括重新进入对局所需的时间。
+        </p>
+      </section>
+      <section class="faq section-width" id="faq" aria-labelledby="faq-title">
+        <div class="faq-intro">
+          <p class="eyebrow">// 常见问题</p>
+          <h2 id="faq-title">
+            开始之前，<br /><span>先看几个问题。</span>
+          </h2>
+          <p>
+            需要帮助？
+            <a
+              href="https://github.com/kulibabkaaa/Hearthstone-Reconnect-MacOS/issues"
+              >在 GitHub 上提交 issue。</a
+            >
+          </p>
+        </div>
+        <div class="faq-list">
+          <details id="install">
+            <summary>我的 Mac 能用吗？</summary>
+            <div class="faq-answer">
+              <p>
+                可以，需要 macOS 13 或更高版本和 Mac 原生版炉石传说，支持 Apple 芯片和 Intel。用 DMG 安装，再按 macOS 的两次提示授权即可。对局信息可以和 HSTracker 一起使用。
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>多久可以重连一次？</summary>
+            <div class="faq-answer">
+              <p>
+                每次重连后有 5 秒冷却，App 不限制每局的重连次数。快捷键约 0.17 秒即可触发，但炉石传说重新进入对局需要更长时间。
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>玩家分数从哪里来？</summary>
+            <div class="faq-answer">
+              <p>
+                App 在你的 Mac 上读取单人对局的玩家名单，并与暴雪公开的排行榜比对。仅显示上榜玩家的分数和排名，平均分为预估值。暂不支持国服的分数和排名。
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>免费吗？会保护隐私吗？</summary>
+            <div class="faq-answer">
+              <p>
+                是的，免费且开源。对局数据只保留在你的 Mac 上。TelemetryDeck 会记录匿名的安装和功能使用次数。
+                <a
+                  href="https://github.com/kulibabkaaa/Hearthstone-Reconnect-MacOS/blob/main/PRIVACY.md"
+                  >查看隐私声明（英文）。</a
+                >
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner section-width">
+        <div class="footer-about">
+          <a class="brand" href="#top"
+            ><img
+              src="../assets/app-icon.png"
+              width="28"
+              height="28"
+              alt=""
+            /><span>HS Reconnect</span></a
+          >
+          <p>下一局酒馆战棋，<br />多一点掌控。</p>
+          <a
+            class="footer-star"
+            href="https://github.com/kulibabkaaa/Hearthstone-Reconnect-MacOS"
+            ><svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="m12 3 2.8 5.6 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.5l6.2-.9Z"
+              />
+            </svg>
+            在 GitHub 上加星 <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="footer-navigation">
+          <p>导航</p>
+          <a href="#features">功能</a><a href="#faq">常见问题与安装</a
+          ><a
+            href="https://github.com/kulibabkaaa/Hearthstone-Reconnect-MacOS/releases/download/v2.2.2/HS-Reconnect-2.2.2.dmg"
+            data-download
+            >下载</a
+          ><a href="mailto:hsreconnect@gmail.com">联系我们</a>
+        </div>
+        <div class="footer-project">
+          <p>项目</p>
+          <a href="https://github.com/kulibabkaaa/Hearthstone-Reconnect-MacOS"
+            >GitHub <span aria-hidden="true">↗</span></a
+          ><a
+            href="https://github.com/kulibabkaaa/Hearthstone-Reconnect-MacOS/blob/main/PRIVACY.md"
+            >隐私</a
+          ><a
+            href="https://github.com/kulibabkaaa/Hearthstone-Reconnect-MacOS/blob/main/LICENSE"
+            >MIT 许可证</a
+          >
+        </div>
+        <p class="footer-legal">
+          独立软件，与暴雪娱乐无关，也未获其认可。
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
