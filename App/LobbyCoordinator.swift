@@ -92,7 +92,7 @@ final class LobbyLeaderboardRetryLoop {
 }
 
 final class LobbyCoordinator {
-  var onStatus: ((String) -> Void)?
+  var onStatus: ((LobbyStatus) -> Void)?
   var onLobbyDisplayed: (() -> Void)?
   /// Called when `isInMatch` or `matchDetectorState` changes.
   var onMatchStateChanged: (() -> Void)?
@@ -160,7 +160,7 @@ final class LobbyCoordinator {
   var enabled: Bool { UserDefaults.standard.bool(forKey: DefaultsKey.lobbyEnabled) }
   func setEnabled(_ value: Bool) {
     UserDefaults.standard.set(value, forKey: DefaultsKey.lobbyEnabled)
-    if value { _ = resumeCache.load() } else { deactivate(status: "Lobby info disabled") }
+    if value { _ = resumeCache.load() } else { deactivate(status: .disabled) }
     refreshReaderMode()
   }
   /// Starts or stops the reader for lobby info. Only lobby info runs it: with it off, nothing asks for
@@ -177,8 +177,8 @@ final class LobbyCoordinator {
     if wanted != .off { reader.start() }
   }
   func retrySetup() {
-    guard enabled else { onStatus?("Enable lobby info first"); return }
-    onStatus?("Retrying lobby setup…")
+    guard enabled else { onStatus?(.enableFirst); return }
+    onStatus?(.retryingSetup)
     reader.retrySetup()
   }
   /// Readies the lobby block before the shared layout session begins: places it on the game and shows the
@@ -194,14 +194,14 @@ final class LobbyCoordinator {
   func closeOverlayForMissingGame() { overlay.cancelAndClose() }
 
   private func accept(_ capture: LobbyCapture) {
-    guard enabled else { deactivate(status: "Lobby info disabled"); return }
+    guard enabled else { deactivate(status: .disabled); return }
     guard capture.gameUUID != nil else {
       isInMatch = false
       if lifecycle.handleMenuTick(isEditingPreview: overlay.isEditing,
                                   hasGameWindow: hearthstoneFrame() != nil) {
-        onStatus?("Positioning sample lobby overlay")
+        onStatus?(.positioningSample)
       } else {
-        clearAfterLifecycleChange(status: "Waiting for a Solo match")
+        clearAfterLifecycleChange(status: .waitingForSoloMatch)
       }
       return
     }
@@ -209,10 +209,10 @@ final class LobbyCoordinator {
     case .publish:
       break
     case .waitForMode:
-      suspend(status: "Waiting for lobby details…")
+      suspend(status: .waitingForDetails)
       return
     case .unsupported:
-      deactivate(status: "Lobby info supports Solo",
+      deactivate(status: .supportsSoloOnly,
                  inMatch: ReconnectButtonVisibilityPolicy.countsAsMatch(.unsupported))
       return
     }
@@ -230,8 +230,8 @@ final class LobbyCoordinator {
       lastReportedGameUUID = uuid
       onLobbyDisplayed?()
     }
-    guard ["EU", "US", "AP"].contains(capture.region) else { onStatus?("Ratings unavailable for this region"); return }
-    onStatus?(snapshot == nil ? "Loading ratings…" : "Cached ratings")
+    guard ["EU", "US", "AP"].contains(capture.region) else { onStatus?(.ratingsUnavailableForRegion); return }
+    onStatus?(snapshot == nil ? .loadingRatings : .cachedRatings)
     let region = capture.region
     let request = LobbyLeaderboardRequest(
       gameUUID: uuid, region: region, lifecycleGeneration: generation
@@ -245,18 +245,18 @@ final class LobbyCoordinator {
           self.lastCapture, gameUUID: request.gameUUID, region: request.region
         ) else { return false }
         self.snapshot = value
-        self.onStatus?("Lobby ratings ready")
+        self.onStatus?(.ratingsReady)
         self.publish(latest)
         return false
       }
-      if self.snapshot == nil { self.onStatus?("Current ratings unavailable; retrying…") }
+      if self.snapshot == nil { self.onStatus?(.ratingsUnavailableRetrying) }
       return true
     }
   }
-  private func readerStatus(_ text: String) {
+  private func readerStatus(_ status: LobbyStatus) {
     guard isRunning, readerMode == .lobby else { return }
-    if text == "Waiting for Hearthstone" { suspend(status: text) }
-    else { onStatus?(text) }
+    if status == .waitingForHearthstone { suspend(status: status) }
+    else { onStatus?(status) }
   }
   private func readerCapture(_ capture: LobbyCapture) {
     guard isRunning, readerMode == .lobby else { return }
@@ -294,26 +294,26 @@ final class LobbyCoordinator {
     guard isRunning, readerMode != .off, isHearthstoneRunning() else { return }
     readerDetectorSignal(.timedOut)
   }
-  private func deactivate(status: String, inMatch: Bool = false) {
+  private func deactivate(status: LobbyStatus, inMatch: Bool = false) {
     lifecycle.deactivate(); clearAfterLifecycleChange(status: status, inMatch: inMatch)
   }
   // The match signal changes before the overlay closes: closing may end a layout session, and the button
   // decides then whether it stays up.
-  private func suspend(status: String) {
+  private func suspend(status: LobbyStatus) {
     isInMatch = false
     lifecycle.deactivate(); snapshot = nil; lastCapture = nil; estimator.reset()
     leaderboardRetry.cancel(); store.cancel(); overlay.cancelAndClose(); onStatus?(status)
   }
   private func restoreInterruptedMatch() {
     guard enabled, let capture = resumeCache.load() else {
-      onStatus?("Lobby names unavailable after reconnect")
+      onStatus?(.namesUnavailable)
       return
     }
     accept(capture)
-    onStatus?("Lobby info restored")
+    onStatus?(.restored)
   }
   /// `inMatch`: a match goes on that the lobby doesn't draw (Duos), so `isInMatch` stays true without a blip.
-  private func clearAfterLifecycleChange(status: String, inMatch: Bool = false) {
+  private func clearAfterLifecycleChange(status: LobbyStatus, inMatch: Bool = false) {
     isInMatch = inMatch
     snapshot = nil; lastCapture = nil; estimator.reset(); leaderboardRetry.cancel()
     store.cancel(); overlay.cancelAndClose()
@@ -333,7 +333,7 @@ final class LobbyCoordinator {
   #if DEBUG
   /// Reader events as the reader delivers them, for `Tests/LobbyConcurrency`.
   func diagnosticCapture(_ capture: LobbyCapture) { readerCapture(capture) }
-  func diagnosticStatus(_ text: String) { readerStatus(text) }
+  func diagnosticStatus(_ status: LobbyStatus) { readerStatus(status) }
   func diagnosticReconnectDetected() { readerReconnectDetected() }
   func diagnosticDetectorSignal(_ signal: MatchDetectorSignal) { readerDetectorSignal(signal) }
   func diagnosticConnectingTimedOut() { connectingTimedOut() }

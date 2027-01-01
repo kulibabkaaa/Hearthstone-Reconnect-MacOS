@@ -15,7 +15,7 @@ enum HearthstoneApp {
 }
 
 final class LobbyOverlayController {
-  var onStatus: ((String) -> Void)?
+  var onStatus: ((LobbyStatus) -> Void)?
   var isEditing = false
   private(set) var gameWindowUpdates = 0
   private(set) var previews = 0
@@ -370,7 +370,7 @@ private func testReaderOffWithoutLobbyInfo() throws {
   let overlay = LobbyOverlayController()
   let lobby = LobbyCoordinator(overlay: overlay, windowTracker: HearthstoneWindowTracker())
   lobby.isHearthstoneRunning = { true }
-  var statuses: [String] = []
+  var statuses: [LobbyStatus] = []
   var displayed = 0
   lobby.onStatus = { statuses.append($0) }
   lobby.onLobbyDisplayed = { displayed += 1 }
@@ -384,7 +384,7 @@ private func testReaderOffWithoutLobbyInfo() throws {
   lobby.diagnosticDetectorSignal(.attached)
   lobby.diagnosticCapture(capture("solo-1"))
   lobby.diagnosticReconnectDetected()
-  lobby.diagnosticStatus("Lobby access needs approval")
+  lobby.diagnosticStatus(.needsApproval)
   try require(!lobby.isInMatch, "a stopped reader reported a match")
   try require(overlay.shows == 0 && overlay.previews == 0 && displayed == 0 && statuses.isEmpty,
               "a stopped reader drew, reported or said something")

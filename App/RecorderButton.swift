@@ -4,7 +4,7 @@ import Carbon
 final class RecorderButton: HoverButton {
   var onRecord: ((UInt32, UInt32, String) -> Bool)?
   var onRecordingStateChanged: ((Bool) -> Void)?
-  var onValidationMessage: ((String) -> Void)?
+  var onValidationMessage: ((ShortcutFeedback) -> Void)?
 
   private var isRecordingShortcut = false
   private var previousTitle = ""
@@ -45,7 +45,7 @@ final class RecorderButton: HoverButton {
     guard !isRecordingShortcut else { return }
     isRecordingShortcut = true
     previousTitle = title
-    title = "Press shortcut…"
+    title = String(localized: "Press shortcut…")
     onRecordingStateChanged?(true)
     window?.makeFirstResponder(self)
     startKeyMonitor()
@@ -69,14 +69,15 @@ final class RecorderButton: HoverButton {
       return
     }
 
+    // Saved as it is; only what the button shows is translated.
     let display =
       "\(displayModifiers(from: relevantFlags))+\(keyName(for: event))"
     isRecordingShortcut = false
     stopKeyMonitor()
 
     if onRecord?(UInt32(event.keyCode), modifiers, display) == true {
-      title = display
-      previousTitle = display
+      title = ShortcutDisplay.localized(display)
+      previousTitle = title
     } else {
       title = previousTitle
     }
@@ -111,7 +112,7 @@ final class RecorderButton: HoverButton {
     stopKeyMonitor()
     title = previousTitle
     onRecordingStateChanged?(false)
-    onValidationMessage?("Shortcut change cancelled.")
+    onValidationMessage?(.cancelled)
   }
 
   deinit {

@@ -27,9 +27,12 @@ enum WhatsNewDiagnostics {
     // The text says what the option does, how, what it can't do and who it is for.
     let content = WhatsNewContent.current
     let words = content.rows.map { $0.title + " " + $0.detail }.joined(separator: " ")
-    check(content.rows.count == 4 && words.contains("HSTracker") && words.contains("loading log")
-      && words.contains("stay lost") && words.contains("off until you turn it on"),
-      "the text must name HSTracker, the log it writes to, the limit and the default: \(words)")
+    check(content.rows.count == 4 && words.contains("HSTracker"), "the text must name HSTracker: \(words)")
+    // The English words; a translation is read by people.
+    if Bundle.main.preferredLocalizations.first == "en" {
+      check(words.contains("loading log") && words.contains("stay lost") && words.contains("off until you turn it on"),
+        "the text must name the log it writes to, the limit and the default: \(words)")
+    }
     print("PASS: the text explains the fix, how it works, its limit and that it is off by default")
 
     // Waits for setup, then shows once; Return = Done; never again after that.
@@ -125,9 +128,9 @@ enum WhatsNewDiagnostics {
     guard let spotlight = presenter.diagnosticSpotlight, let root = host.contentView else {
       return check(false, "no spotlight")
     }
-    check(spotlight.doneButton.title == "Done", "Done must exist")
+    check(spotlight.doneButton.title == String(localized: "Done"), "Done must exist")
     check(host.firstResponder === spotlight, "the spotlight must take the keyboard so Return/Esc reach it")
-    check(spotlight.accessibilityLabel()?.hasPrefix("What's New") == true, "the spotlight needs a VoiceOver label")
+    check(spotlight.accessibilityLabel() == WhatsNewContent.current.title, "the spotlight needs a VoiceOver label")
     guard let spot = spotlight.spotlightRect else { return check(false, "the spotlight didn't find the switch") }
     let card = allViews(in: spotlight).first { $0 is WhatsNewCalloutView }
     check(spotlight.isCardBelowSpotlight && (card.map { $0.frame.minY > spot.maxY } ?? false),
@@ -137,7 +140,7 @@ enum WhatsNewDiagnostics {
     check(allViews(in: spotlight).contains { ($0 as? NSTextField)?.stringValue == WhatsNewContent.switchAbove },
       "with the card below the row, the last line must say the switch is above")
     let hit = root.hitTest(root.convert(NSPoint(x: spot.maxX - 30, y: spot.midY), from: spotlight))
-    check(hit is NSSwitch && hit?.accessibilityLabel() == SettingsWindowController.trackerRecoveryAccessibilityLabel,
+    check(hit is NSSwitch && hit?.identifier == SettingsWindowController.trackerRecoverySwitchIdentifier,
       "the highlighted switch must stay clickable (hit \(String(describing: hit)))")
     let outside = root.hitTest(root.convert(NSPoint(x: spot.midX, y: spot.minY - 40), from: spotlight))
     check(outside === spotlight, "controls outside the spotlight must be blocked (hit \(String(describing: outside)))")
@@ -165,14 +168,11 @@ enum WhatsNewDiagnostics {
 
   private static func allViews(in view: NSView) -> [NSView] { [view] + view.subviews.flatMap(allViews) }
 
-  /// Captures the screen area of the main window only. The harness is frontmost, so nothing else is in that area.
+  /// Captures this window alone, wherever it is and whatever is in front of it.
   static func capture(host: NSWindow, to path: String) {
-    let screenHeight = NSScreen.screens.first?.frame.height ?? 0
-    let frame = host.frame
     let process = Process()
     process.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
-    process.arguments = ["-x", "-R\(Int(frame.minX)),\(Int(screenHeight - frame.maxY)),\(Int(frame.width)),\(Int(frame.height))",
-      path]
+    process.arguments = ["-x", "-o", "-l\(host.windowNumber)", path]
     try? process.run()
     process.waitUntilExit()
     print(FileManager.default.fileExists(atPath: path) ? "Wrote \(path)" : "FAIL: couldn't capture \(path)")

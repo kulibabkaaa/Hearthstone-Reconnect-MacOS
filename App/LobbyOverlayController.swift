@@ -19,12 +19,13 @@ private final class LobbyCanvas: NSView {
     background.lineWidth = 1
     background.stroke()
     let titleFont = NSFont.systemFont(ofSize: 13, weight: .semibold)
-    text("Lobby info", rect: NSRect(x: 12, y: 10, width: 70, height: 18), font: titleFont, color: .white)
+    let title = String(localized: "overlay.lobbyTitle", defaultValue: "Lobby info")
+    text(title, rect: NSRect(x: 12, y: 10, width: 70, height: 18), font: titleFont, color: .white)
     if let summary {
       let font = NSFont.monospacedDigitSystemFont(ofSize: 9, weight: .semibold)
-      let average = "· AVG \(summary.average.formatted())"
+      let average = "· " + String(localized: "AVG \(summary.average.formatted())")
       let difference = "· \(summary.difference >= 0 ? "+" : "")\(summary.difference.formatted())"
-      let titleWidth = ("Lobby info" as NSString).size(withAttributes: [.font: titleFont]).width
+      let titleWidth = (title as NSString).size(withAttributes: [.font: titleFont]).width
       let averageWidth = (average as NSString).size(withAttributes: [.font: font]).width
       let x = 12 + titleWidth + 8
       text(average, rect: NSRect(x: x, y: 10, width: averageWidth, height: 18), font: font, color: gold)
@@ -71,7 +72,7 @@ final class LobbyOverlayController: NSObject {
   private let canvas = LobbyCanvas(frame: NSRect(origin: .zero, size: baseSize))
   private var hasContent = false
   private var isPreview = false
-  var onStatus: ((String) -> Void)?
+  var onStatus: ((LobbyStatus) -> Void)?
   /// Whether Hearthstone is frontmost. The harness swaps this to simulate focus changes.
   var isGameFrontmost: () -> Bool = { HearthstoneApp.isFrontmost }
   var isEditing: Bool { block.isEditing }
@@ -120,7 +121,7 @@ final class LobbyOverlayController: NSObject {
     isPreview = true
     hasContent = true
     block.gameFrame = gameFrame
-    let names = ["Your player", "Opponent 2", "Opponent 3", "Opponent 4", "Opponent 5", "Opponent 6", "Opponent 7", "Opponent 8"]
+    let names = [String(localized: "Your player")] + (2...8).map { String(localized: "Opponent \($0)") }
     let rows = names.enumerated().map { index, name in
       LobbyRatingRow(position: index, name: name,
         rating: index == 7 ? .belowCutoff(8000) : .exact(9_932 - index * 300),
@@ -179,7 +180,8 @@ final class LobbyOverlayController: NSObject {
   private func render(_ rows: [LobbyRatingRow], _ summary: LobbyAverageSummary?) {
     canvas.rows = rows
     canvas.summary = summary
-    canvas.setAccessibilityLabel("Lobby info. " + rows.map { $0.name }.joined(separator: ", "))
+    canvas.setAccessibilityLabel(
+      String(localized: "Lobby info. \(rows.map { $0.name }.joined(separator: ", "))"))
     applyContentScale()
   }
   private func applyContentScale() { canvas.needsDisplay = true }

@@ -82,7 +82,7 @@ final class LobbyReader {
   private let logger = Logger(subsystem: "io.github.kulibabkaaa.HSReconnect", category: "LobbyCapture")
   var onCapture: ((LobbyCapture) -> Void)?
   var onReconnectDetected: (() -> Void)?
-  var onStatus: ((String) -> Void)?
+  var onStatus: ((LobbyStatus) -> Void)?
   /// How attaching goes, so the coordinator can tell "still connecting" from "won't attach"
   /// (`MatchDetectorTracker`).
   var onDetectorSignal: ((MatchDetectorSignal) -> Void)?
@@ -173,7 +173,7 @@ final class LobbyReader {
     if process?.isRunning == true { process?.terminate() }
     process = nil
     detector(.starting, token: runToken)
-    status("Restarting lobby capture…", token: runToken)
+    status(.restarting, token: runToken)
     queue.asyncAfter(deadline: .now() + 0.5) { [weak self] in
       self?.launchIfNeeded(runToken: runToken)
     }
@@ -192,7 +192,7 @@ final class LobbyReader {
       .appendingPathComponent("Contents/MacOS/HS Reconnect Lobby Capture Probe")
     guard FileManager.default.isExecutableFile(atPath: helper.path) else {
       detector(.gaveUp, token: runToken)
-      status("Lobby capture helper is missing", token: runToken)
+      status(.helperMissing, token: runToken)
       return
     }
 
@@ -230,7 +230,7 @@ final class LobbyReader {
         self.outputBuffer.removeAll(keepingCapacity: false)
         guard self.shouldRun, self.deliveryGeneration.accepts(runToken) else { return }
         self.detector(.helperFailed, token: runToken)
-        self.status("Restarting lobby capture…", token: runToken)
+        self.status(.restarting, token: runToken)
         self.queue.asyncAfter(deadline: .now() + 2) {
           self.launchIfNeeded(runToken: runToken)
         }
@@ -247,7 +247,7 @@ final class LobbyReader {
       deliveryGeneration.invalidateProcess(for: runToken)
       activeProcessToken = nil
       detector(.helperFailed, token: runToken)
-      status("Lobby capture could not start", token: runToken)
+      status(.couldNotLaunch, token: runToken)
       queue.asyncAfter(deadline: .now() + 2) { [weak self] in
         self?.launchIfNeeded(runToken: runToken)
       }
@@ -259,7 +259,7 @@ final class LobbyReader {
           deliveryGeneration.accepts(token) else { return }
     guard data.count <= Self.maximumEventBytes else {
       outputBuffer.removeAll(keepingCapacity: false)
-      status("Lobby capture returned invalid data", token: token)
+      status(.invalidData, token: token)
       return
     }
     outputBuffer.append(data)
@@ -275,7 +275,7 @@ final class LobbyReader {
     }
     if outputBuffer.count > Self.maximumEventBytes {
       outputBuffer.removeAll(keepingCapacity: false)
-      status("Lobby capture returned invalid data", token: token)
+      status(.invalidData, token: token)
     }
   }
 
@@ -308,20 +308,19 @@ final class LobbyReader {
     if let signal = Self.detectorSignal(forEvent: event.event) { detector(signal, token: token) }
     switch event.event {
     case "probe_started", "waiting_for_hearthstone", "match_suspended":
-      status("Waiting for Hearthstone", token: token)
+      status(.waitingForHearthstone, token: token)
     case "permission_failed", "attachment_failed":
       logger.error("\(event.event, privacy: .public): \(event.detail ?? "No detail", privacy: .public)")
       emitEmptyCaptureIfNeeded(for: event, token: token)
-      status(event.event == "permission_failed"
-        ? "Lobby access needs approval" : "Lobby capture couldn't start", token: token)
+      status(event.event == "permission_failed" ? .needsApproval : .couldNotAttach, token: token)
     case "attachment_retrying":
       logger.warning("\(event.event, privacy: .public): \(event.detail ?? "No detail", privacy: .public)")
       emitEmptyCaptureIfNeeded(for: event, token: token)
-      status("Getting lobby info ready…", token: token)
+      status(.gettingReady, token: token)
     case "attached":
-      status("Waiting for a Solo match", token: token)
+      status(.waitingForSoloMatch, token: token)
     case "reconnecting_match":
-      status("Restoring lobby info…", token: token)
+      status(.restoring, token: token)
       deliver(token: token) { $0.onReconnectDetected?() }
     case "match_started", "match_snapshot", "waiting_for_match", "match_ended":
       emitCapture(event, token: token)
@@ -378,8 +377,8 @@ final class LobbyReader {
     deliver(token: token) { $0.onDetectorSignal?(signal) }
   }
 
-  private func status(_ text: String, token: LobbyReaderDeliveryToken) {
-    deliver(token: token) { $0.onStatus?(text) }
+  private func status(_ status: LobbyStatus, token: LobbyReaderDeliveryToken) {
+    deliver(token: token) { $0.onStatus?(status) }
   }
 
   private func deliver(token: LobbyReaderDeliveryToken,

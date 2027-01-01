@@ -223,8 +223,8 @@ final class AutoLaunchController {
         try service.unregister()
       } catch {
         DiagnosticLog.error(
-        .loginItem,
-          "Couldn't unregister the helper for repair: \(error.localizedDescription)"
+          .loginItem,
+          "Couldn't unregister the helper for repair: \(Self.logDescription(of: error))"
         )
       }
     }
@@ -257,9 +257,15 @@ final class AutoLaunchController {
     } catch {
       DiagnosticLog.error(
         .loginItem,
-        "Couldn't register the helper again: \(error.localizedDescription)"
+        "Couldn't register the helper again: \(Self.logDescription(of: error))"
       )
     }
+  }
+
+  /// The error's domain and code. Its own description is in the app's language, and log lines stay in English.
+  private static func logDescription(of error: Error) -> String {
+    let error = error as NSError
+    return "\(error.domain) \(error.code)"
   }
 
   private var registration: LoginItemRegistration {

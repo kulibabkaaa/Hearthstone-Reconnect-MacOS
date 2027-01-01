@@ -55,7 +55,10 @@ targets:
       - path: App/OverlayLayoutDiagnostics.swift
       - path: App/ReconnectButtonOverlay.swift
       - path: App/WhatsNewWindowController.swift
+      - path: App/AppMenus.swift
       - path: Shared/AppCore
+      - path: Resources/Localizable.xcstrings
+        buildPhase: resources
     info:
       path: Tools/LobbyUIHarness/Info.plist
       properties:
@@ -201,6 +204,11 @@ targets:
       - path: Resources/Assets.xcassets
         buildPhase: resources
       - path: Resources/Sounds/BugReportSuccess.mp3
+        buildPhase: resources
+      # Every text the app shows, in English, Simplified Chinese and Russian.
+      - path: Resources/Localizable.xcstrings
+        buildPhase: resources
+      - path: Resources/InfoPlist.xcstrings
         buildPhase: resources
     info:
       path: App/Info.plist
