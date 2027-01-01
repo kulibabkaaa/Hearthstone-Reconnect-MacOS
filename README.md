@@ -33,6 +33,7 @@
 - **Lobby ratings:** See player names, public leaderboard ranks and ratings, and an estimated Solo lobby average.
 - **Layout mode:** Press **Command-Shift-L** to move or resize the lobby overlay and the Reconnect button. Press Enter to save or Esc to cancel.
 - **Stay ready:** Open with Hearthstone and keep the app in the menu bar, the Dock, or both.
+- **Languages:** English, Simplified Chinese, and Russian. The app follows your Mac, or choose one under **Language** in Settings.
 
 HS Reconnect requires **macOS 13 or later** and the **native Mac version of Hearthstone**. It supports Apple silicon and Intel Macs.
 

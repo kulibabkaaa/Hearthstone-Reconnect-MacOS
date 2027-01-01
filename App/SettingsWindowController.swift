@@ -55,6 +55,9 @@ final class SettingsWindowController: NSWindowController {
   private let onCheckForUpdates: () -> Void
   private let automaticUpdateChecksEnabled: () -> Bool
   private let onAutomaticUpdateChecksChanged: (Bool) -> Void
+  private let language: () -> AppLanguage
+  /// Hands back whether the new language waits for a restart.
+  private let onLanguageChanged: (AppLanguage, @escaping (Bool) -> Void) -> Void
 
   private var reconnectIsEnabled = false
   private var statusIsError = false
@@ -97,6 +100,7 @@ final class SettingsWindowController: NSWindowController {
     target: nil,
     action: nil
   )
+  private let languageMenu = NSPopUpButton()
   private let reconnectButton = HoverButton(
     title: String(localized: "Reconnect Now"),
     target: nil,
@@ -187,7 +191,9 @@ final class SettingsWindowController: NSWindowController {
     onReportBug: @escaping () -> Void,
     onCheckForUpdates: @escaping () -> Void,
     automaticUpdateChecksEnabled: @escaping () -> Bool,
-    onAutomaticUpdateChecksChanged: @escaping (Bool) -> Void
+    onAutomaticUpdateChecksChanged: @escaping (Bool) -> Void,
+    language: @escaping () -> AppLanguage = { .systemDefault },
+    onLanguageChanged: @escaping (AppLanguage, @escaping (Bool) -> Void) -> Void = { _, done in done(false) }
   ) {
     self.onReconnect = onReconnect
     self.onShortcutChanged = onShortcutChanged
@@ -217,6 +223,8 @@ final class SettingsWindowController: NSWindowController {
       automaticUpdateChecksEnabled
     self.onAutomaticUpdateChecksChanged =
       onAutomaticUpdateChecksChanged
+    self.language = language
+    self.onLanguageChanged = onLanguageChanged
 
     let window = NSWindow(
       contentRect: NSRect(
@@ -288,6 +296,9 @@ final class SettingsWindowController: NSWindowController {
       "\(Int(opacitySlider.doubleValue.rounded()))%"
     automaticUpdateChecksCheckbox.state =
       automaticUpdateChecksEnabled() ? .on : .off
+    languageMenu.selectItem(
+      at: languageMenu.indexOfItem(withRepresentedObject: language().rawValue)
+    )
   }
 
   func setStatus(_ status: MainWindowStatus) {
@@ -433,6 +444,7 @@ final class SettingsWindowController: NSWindowController {
     shortcutButton.isEnabled = !uninstalling
     openWithHearthstoneCheckbox.isEnabled = !uninstalling
     showInDockCheckbox.isEnabled = !uninstalling
+    languageMenu.isEnabled = !uninstalling
     reconnectButton.isEnabled =
       !uninstalling && reconnectIsEnabled
     systemExtensionSettingsButton.isEnabled = !uninstalling
@@ -599,6 +611,16 @@ final class SettingsWindowController: NSWindowController {
     showInDockCheckbox.target = self
     showInDockCheckbox.action =
       #selector(showInDockChanged)
+    languageMenu.addItem(withTitle: String(localized: "System Default"))
+    languageMenu.lastItem?.representedObject = AppLanguage.systemDefault.rawValue
+    languageMenu.menu?.addItem(.separator())
+    for language in AppLanguage.translations {
+      languageMenu.addItem(withTitle: language.ownName ?? language.rawValue)
+      languageMenu.lastItem?.representedObject = language.rawValue
+    }
+    languageMenu.target = self
+    languageMenu.action = #selector(languageChanged)
+    languageMenu.setAccessibilityLabel(String(localized: "Language"))
 
     checkForUpdatesButton.target = self
     checkForUpdatesButton.action = #selector(checkForUpdates)
@@ -996,13 +1018,28 @@ final class SettingsWindowController: NSWindowController {
       size: 17,
       weight: .semibold
     )
+    // The globe says "language" to someone who can't read the label.
+    let globe = NSImageView()
+    globe.image = NSImage(systemSymbolName: "globe", accessibilityDescription: nil)
+    globe.contentTintColor = .secondaryLabelColor
+    let languageRow = makeHorizontalRow(
+      [
+        globe,
+        NSTextField(labelWithString: String(localized: "Language")),
+        flexibleSpacer(),
+        languageMenu,
+      ],
+      spacing: 6
+    )
     let generalContent = makeVerticalStack(
       [
         openWithHearthstoneCheckbox,
         showInDockCheckbox,
+        languageRow,
       ],
       spacing: 10
     )
+    constrainFullWidth([languageRow], in: generalContent)
     let generalCard = makeCard(containing: generalContent)
 
     let updatesTitle = makeLabel(
@@ -1385,6 +1422,20 @@ final class SettingsWindowController: NSWindowController {
       } else {
         self.showSettingsFeedback(.dockChangeFailed)
         self.refresh()
+      }
+    }
+  }
+
+  @objc private func languageChanged() {
+    guard let code = languageMenu.selectedItem?.representedObject as? String,
+      let choice = AppLanguage(rawValue: code)
+    else { return }
+    onLanguageChanged(choice) { [weak self] waitsForRestart in
+      if waitsForRestart {
+        self?.showSettingsFeedback(.languageChangesOnNextOpen)
+      } else {
+        // Back to the language on screen: an earlier "changes when you open it again" no longer holds.
+        self?.settingsStatusLabel.isHidden = true
       }
     }
   }

@@ -28,6 +28,8 @@ public enum MainWindowStatus: Equatable, Sendable {
   case shownInDock
   case hiddenFromDock
   case dockChangeFailed
+  /// A new language was chosen and the restart put off.
+  case languageChangesOnNextOpen
   // Uninstalling
   case preparingUninstall
   case uninstalling
@@ -79,6 +81,8 @@ public enum MainWindowStatus: Equatable, Sendable {
     case .hiddenFromDock:
       String(localized: "HS Reconnect is hidden from the Dock. Use the menu bar icon to open it.")
     case .dockChangeFailed: String(localized: "Dock visibility couldn't be changed. Please try again.")
+    case .languageChangesOnNextOpen:
+      String(localized: "The language changes when you open HS Reconnect again.")
     case .preparingUninstall: String(localized: "Preparing to uninstall HS Reconnect…")
     case .uninstalling: String(localized: "Uninstalling HS Reconnect…")
     case .uninstallNeedsApproval:
@@ -100,7 +104,8 @@ public enum MainWindowStatus: Equatable, Sendable {
       true
     case .preparingProxy, .gettingReady, .ready, .setupNeeded, .proxyNeedsApproval, .extensionOff,
       .extensionApprovalCancelled, .proxyPermissionDenied, .opensWithHearthstone, .automaticOpeningOff,
-      .shownInDock, .hiddenFromDock, .preparingUninstall, .uninstalling, .uninstallNeedsApproval:
+      .shownInDock, .hiddenFromDock, .languageChangesOnNextOpen, .preparingUninstall, .uninstalling,
+      .uninstallNeedsApproval:
       false
     }
   }

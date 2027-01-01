@@ -69,6 +69,18 @@ enum AppMenus {
     return (menu, reconnectItem)
   }
 
+  /// In the language that was just chosen: whoever picks it may not read the current one. The first button restarts,
+  /// the second one waits.
+  static func makeLanguageAlert(in language: AppLanguage) -> NSAlert {
+    let folder = Bundle.main.path(forResource: language.rawValue, ofType: "lproj")
+    let bundle = folder.flatMap(Bundle.init(path:)) ?? .main
+    let alert = NSAlert()
+    alert.messageText = String(localized: "Restart HS Reconnect to change the language?", bundle: bundle)
+    alert.addButton(withTitle: String(localized: "Restart Now", bundle: bundle))
+    alert.addButton(withTitle: String(localized: "Later", bundle: bundle))
+    return alert
+  }
+
   /// The first button uninstalls, the second one cancels.
   static func makeUninstallAlert() -> NSAlert {
     let alert = NSAlert()

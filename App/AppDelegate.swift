@@ -327,6 +327,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
       },
       onAutomaticUpdateChecksChanged: { [weak self] enabled in
         self?.updaterController.updater.automaticallyChecksForUpdates = enabled
+      },
+      language: { LanguageController.choice },
+      onLanguageChanged: { [weak self] language, completion in
+        self?.changeLanguage(to: language, completion: completion)
       }
     )
 
@@ -372,6 +376,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate,
       defaults.removeObject(forKey: DefaultsKey.lobbyEnabled)
     }
     defaults.removeObject(forKey: DefaultsKey.lobbyAccessVerified)
+  }
+
+  /// `completion`: whether the new language waits until the app is opened again.
+  private func changeLanguage(to choice: AppLanguage, completion: @escaping (Bool) -> Void) {
+    guard let newLanguage = LanguageController.choose(choice), let window = windowController.window else {
+      completion(false)
+      return
+    }
+    AppMenus.makeLanguageAlert(in: newLanguage).beginSheetModal(for: window) { answer in
+      if answer == .alertFirstButtonReturn, LanguageController.restart() { return }
+      completion(true)
+    }
   }
 
   private static let menuActions = AppMenus.Actions(

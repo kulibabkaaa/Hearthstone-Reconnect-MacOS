@@ -62,7 +62,7 @@ strings = json.loads((root / "Resources/Localizable.xcstrings").read_text(encodi
 english = (root / "README.md").read_text(encoding="utf-8")
 buttons = [
     "Set Up Reconnect", "Keep HSTracker working", "Overlays", "Lobby info", "Reconnect button", "Reset Layout",
-    "Check for Updates…", "Report a Bug…", "Uninstall HS Reconnect…",
+    "Language", "Check for Updates…", "Report a Bug…", "Uninstall HS Reconnect…",
 ]
 
 

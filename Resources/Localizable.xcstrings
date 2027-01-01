@@ -1549,6 +1549,24 @@
         }
       }
     },
+    "Language" : {
+      "comment" : "Settings page: label of the language menu.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Язык"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "语言"
+          }
+        }
+      }
+    },
     "Last reconnect: HSTracker was back in %@ s." : {
       "comment" : "Main window, HSTracker line: seconds with one decimal, like 0.8.",
       "extractionState" : "manual",
@@ -1563,6 +1581,24 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "上次重连：HSTracker 在 %@ 秒后恢复。"
+          }
+        }
+      }
+    },
+    "Later" : {
+      "comment" : "Language alert: button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Позже"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "稍后"
           }
         }
       }
@@ -2953,6 +2989,42 @@
         }
       }
     },
+    "Restart HS Reconnect to change the language?" : {
+      "comment" : "Language alert: title. Shown in the language that was just chosen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перезапустить HS Reconnect, чтобы сменить язык?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "要重新启动 HS Reconnect 以切换语言吗？"
+          }
+        }
+      }
+    },
+    "Restart Now" : {
+      "comment" : "Language alert: button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перезапустить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "立即重新启动"
+          }
+        }
+      }
+    },
     "Restart the current Battlegrounds connection." : {
       "comment" : "Main window, Reconnect card: what the button does.",
       "extractionState" : "manual",
@@ -3457,6 +3529,24 @@
         }
       }
     },
+    "System Default" : {
+      "comment" : "Settings page, language menu: first item, the app follows the Mac's language.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как в системе"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "跟随系统"
+          }
+        }
+      }
+    },
     "That key can't be used. Choose another one." : {
       "comment" : "Shortcut recording: error.",
       "extractionState" : "manual",
@@ -3507,6 +3597,24 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "无法添加这张图片。请选择受支持且不超过 25 MB 的图片。"
+          }
+        }
+      }
+    },
+    "The language changes when you open HS Reconnect again." : {
+      "comment" : "Main window, status line and Settings page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Язык сменится, когда вы снова откроете HS Reconnect."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "下次打开 HS Reconnect 时会切换语言。"
           }
         }
       }

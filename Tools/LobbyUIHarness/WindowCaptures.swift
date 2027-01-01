@@ -38,7 +38,7 @@ final class WindowCaptures {
       await captureWhatsNew()
       await captureSettingsPage()
       await captureBugReport()
-      await captureAlert()
+      await captureAlerts()
       if includesMenus { await captureMenus() }
       await captureOverlays()
       completion(problems.count)
@@ -199,13 +199,17 @@ final class WindowCaptures {
 
   // MARK: - Alert and menus
 
-  private func captureAlert() async {
-    let alert = AppMenus.makeUninstallAlert()
-    alert.layout()
-    alert.window.center()
-    alert.window.makeKeyAndOrderFront(nil)
-    await capture(alert.window, "alert-uninstall")
-    alert.window.orderOut(nil)
+  private func captureAlerts() async {
+    let shown = AppLanguage.shown(for: Bundle.main.preferredLocalizations)
+    for (alert, name) in [
+      (AppMenus.makeUninstallAlert(), "alert-uninstall"), (AppMenus.makeLanguageAlert(in: shown), "alert-language"),
+    ] {
+      alert.layout()
+      alert.window.center()
+      alert.window.makeKeyAndOrderFront(nil)
+      await capture(alert.window, name)
+      alert.window.orderOut(nil)
+    }
   }
 
   private func captureMenus() async {
