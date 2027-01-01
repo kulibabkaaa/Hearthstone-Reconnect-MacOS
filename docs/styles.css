@@ -658,7 +658,7 @@ h1 {
 }
 .stat-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 36px;
 }
 .stat-card {
@@ -685,6 +685,7 @@ h1 {
   color: var(--muted);
   font-size: 18px;
   margin-top: 12px;
+  text-align: center;
 }
 .stat-value {
   font-size: 56px;
@@ -994,6 +995,10 @@ details.is-closing .faq-answer {
   .stat-grid {
     gap: 24px;
   }
+  /* Scales so that "120,000+" fits a third of the page. */
+  .stat-value {
+    font-size: clamp(38px, calc(7vw - 18px), 56px);
+  }
 }
 /* Below ~830px the Support label pushes "GitHub (13)" onto two lines;
    the coffee cup carries the button alone. */
@@ -1090,7 +1095,7 @@ details.is-closing .faq-answer {
     border-radius: 16px;
   }
   .stat-value {
-    font-size: 46px;
+    font-size: clamp(27px, calc(7vw - 12px), 46px);
   }
   .stat-card p {
     font-size: 14px;
@@ -1249,7 +1254,7 @@ details.is-closing .faq-answer {
     padding: 28px;
   }
   .stat-value {
-    font-size: 56px;
+    font-size: min(56px, 15vw);
   }
   .stat-card p {
     font-size: 17px;
