@@ -60,3 +60,48 @@ jobs:
 
       - name: Run Swift tests
         run: swift test
+
+  # The UI harness opens real windows, takes the keyboard and goes full screen. Here that disturbs nobody.
+  ui-tests:
+    name: ui-tests
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Build the UI harness without signing
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild build \
+            -project HSReconnect.xcodeproj \
+            -scheme LobbyUIHarness \
+            -configuration Debug \
+            -destination 'platform=macOS' \
+            -derivedDataPath "${RUNNER_TEMP}/ui-harness" \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Prepare the screen
+        run: |
+          swift Tests/UIHarness/use-large-screen.swift
+          # After a crash, "quit unexpectedly" would otherwise open over the next run.
+          defaults write com.apple.CrashReporter DialogType none
+          # Shows a dialog that a new runner image left open, as one did in May 2026.
+          mkdir -p "${RUNNER_TEMP}/ui-pictures"
+          screencapture -x "${RUNNER_TEMP}/ui-pictures/screen before the tests.png" || true
+
+      - name: Run the UI harness
+        run: |
+          Tests/UIHarness/run-tests.sh \
+            "${RUNNER_TEMP}/ui-harness/Build/Products/Debug/HS Reconnect Lobby UI Harness.app" \
+            "${RUNNER_TEMP}/ui-pictures"
+
+      - name: Keep the pictures for a week
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ui-pictures
+          path: ${{ runner.temp }}/ui-pictures
+          if-no-files-found: ignore
+          retention-days: 7
